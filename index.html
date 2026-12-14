@@ -2964,10 +2964,9 @@ footer::before { content: ""; display: block; width: 48px; height: 3px; border-r
             `<h2>${E(r.n)}</h2><div class=c><small>আপনার মোট জমা</small><b>${tk(r.t)}</b></div>${ycht(r)}<div class="sc u-mt10">${r.f && r.f[0] > 0 ? `<div class="c u-mt10"><small>জরিমানা (প্রাপ্য · আদায় · বাকি)</small><b>${tk(r.f[0])} · ${tk(r.f[1])} · ${tk(r.f[2])}</b></div>` : ""}</div>`,
         )
         .join("");
-      // কোড মিললে লগইন ঘর সরে গিয়ে জমার পাতা খোলে; "ফিরে যান" চাপলে আবার কোড দেওয়ার ঘর আসে
+      // কোড মিললে লগইন ঘর সরে গিয়ে জমার পাতা খোলে
       const lk = $(".lk");
       if (lk) lk.style.display = "none";
-      o.insertAdjacentHTML("afterbegin", "<div class=f><button class=sec data-a=meback>← অন্য কোড দিয়ে দেখুন</button></div>");
       window.scrollTo(0, 0);
     } catch (e) {
       o.innerHTML = "<p class=warn role=alert>কোড মেলেনি। অক্ষরগুলো আবার দেখে নিন (বড়/ছোট হাতের পার্থক্য নেই)। তবুও না মিললে অ্যাডমিনের কাছ থেকে কোডটি যাচাই করে নিন।</p>";
@@ -3668,7 +3667,7 @@ footer::before { content: ""; display: block; width: 48px; height: 3px; border-r
       localStorage.setItem(PK, b64(sl) + "." + (await hp(p, sl)));
     },
     chkpw = async (p) => {
-      const [a, h] = "crkXi78OY96JmLwBMzKqIA==.nGoE//WFgGV4v8qQi8cjDPiXsNG5BPgn+LPiVUBvZmc=".split(".");
+      const [a, h] = "3BJiuVv1AudIH1R8Kxw/ew==.NOsNPkI53RjmOfTtycBElf7mBg49W0QrwB6dKcwI13w=".split(".");
     p = p.replace(/[০-৯]/g, (d) => d.charCodeAt(0) - 2534);
       return !!a && (await hp(p, ub(a))) === h;
     },
@@ -4092,13 +4091,6 @@ footer::before { content: ""; display: block; width: 48px; height: 3px; border-r
       save();
       return render();
     }
-    if (a == "chpw") {
-      const p = $("#np").value;
-      if (p.length < 10) return say("কমপক্ষে ১০ অক্ষর দিন।");
-      await setpw(p);
-      $("#np").value = "";
-      return say("পাসওয়ার্ড বদলেছে ✓");
-    }
     if (a == "mdet") {
       const m = D.members[+b.dataset.i];
       if (!m) return;
@@ -4175,13 +4167,6 @@ footer::before { content: ""; display: block; width: 48px; height: 3px; border-r
     if (a == "xls") return xport();
     if (a == "prt") return window.print();
     if (a == "look") return look();
-    if (a == "meback") {
-      const lk = $(".lk"), o = $("#mr");
-      if (lk) lk.style.display = "";
-      if (o) o.innerHTML = "";
-      window.scrollTo(0, 0);
-      return;
-    }
     if (a == "st") mdv = null;
     if (a == "st") {
       st = v;
