@@ -1965,6 +1965,15 @@ footer::before { content: ""; display: block; width: 48px; height: 3px; border-r
 .app .hm .hm-pri .hm-pr{grid-template-columns:1fr}
 .app .hm h2{font-size:21px}
 }
+/* আমার জমা: বছরের চার্ট */
+.yc { margin: 14px 0; padding: 14px 14px 8px; background: var(--sf); border: 1px solid var(--ln); border-radius: var(--r2, 18px); }
+.yc h3 { margin: 0 0 10px; font-size: 16px; }
+.yc .yr { display: grid; grid-template-columns: 86px 1fr 72px; align-items: center; gap: 10px; padding: 6px 0; }
+.yc .yn { font-size: 14px; color: var(--mu); }
+.yc .yr.on .yn { color: var(--ink); font-weight: 600; }
+.yc .bar { display: block; }
+.yc .ya { text-align: right; font-size: 14px; color: var(--mu); font-weight: 500; }
+.yc .yr.on .ya { color: var(--ink); font-weight: 700; }
 </style></head><body><div id="root"></div><script id="pub" type="application/json">
 {
 "s": {
@@ -2753,7 +2762,7 @@ footer::before { content: ""; display: block; width: 48px; height: 3px; border-r
       fd = (d) => {
         const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");
         if (!m) return "";
-        return en ? `${+m[3]} ${EM[+m[2] - 1]} ${m[1]}` : `${bn(+m[3])} ${MN[+m[2] - 1]} ${bn(m[1])}`;
+        return en ? `${+m[3]} ${EM[+m[2] - 1]} ${m[1]}` : `${bn(+m[3])} ${MN[+m[2] - 1]} ${(+m[1]).toLocaleString("bn-BD", { useGrouping: false })}`;
       },
       list = NOTICES.filter((n) => n && n.on !== false && !(n.until && n.until < today));
     if (!list.length) return "";
@@ -2807,6 +2816,105 @@ footer::before { content: ""; display: block; width: 48px; height: 3px; border-r
     } catch (e) { /* মনে রাখা কোড পড়া যায়নি: ঘর ফাঁকা থাকবে */ }
     return `<div class=lk><h1>আমার জমা</h1><p class=m>আপনার গোপন কোড দিন। কোড অ্যাডমিনের কাছ থেকে নিন।</p><div class=f><input id=mc placeholder="গোপন কোড" aria-label="গোপন কোড" autocapitalize=characters autocomplete=off value="${E(sv)}"></div><label class=rm><input type=checkbox id=mrm ${sv ? "checked" : ""}> এই ডিভাইসে কোড মনে রাখুন</label><p class=m>শুধু নিজের ফোন বা কম্পিউটারে চালু করুন। টিক তুলে "দেখুন" চাপলে সেভ করা কোড মুছে যাবে।</p><button data-a=look>দেখুন</button></div><div id=mr class=u-mt14 aria-live=polite></div>`;
   }
+  // "আমার জমা": জানুয়ারি–ডিসেম্বর বছরের চার্ট। জমা না থাকলে বা মাস না আসলে ৳০ দেখায়
+  function ycht(r) {
+    const d = r.d || {},
+      v = KS.map((k) => +d[k] || 0),
+      mx = Math.max(...v, 1);
+    return `<div class=yc role=group aria-label="${E(yb(KS[0].slice(0, 4)))} সালের মাসভিত্তিক জমা"><h3>${yb(KS[0].slice(0, 4))} সালের জমার চার্ট</h3>${KS.map(
+      (k, i) =>
+        `<div class="yr${v[i] ? " on" : ""}"><span class=yn>${MN[i]}</span><span class=bar><i style="width:${v[i] ? Math.max(3, Math.round((v[i] / mx) * 100)) : 0}%"></i></span><b class=ya>${tk(v[i])}</b></div>`,
+    ).join("")}</div>`;
+  }
+  // ============================================================
+  // সদস্য তালিকা (সরাসরি HTML-এ): [ক্রমিক, নাম, গোপন কোড]
+  // ------------------------------------------------------------
+  // "আমার জমা" পাতায় কোড দিলে এই তালিকা থেকে সদস্য খুঁজে নেওয়া হয় — অ্যাডমিন প্রকাশ ছাড়াই কাজ করে।
+  // জমা দেখাতে নিচের ROSTER_DEP-তে সদস্যের ক্রমিক নম্বরের পাশে মাস ও টাকা লিখুন, যেমন:
+  //   3: { "2027-01": 500, "2027-02": 500 }
+  // না লিখলে সব মাস ৳০ দেখাবে। অ্যাডমিন থেকে "প্রকাশ করুন" দিলে প্রকাশিত তথ্যই আগে দেখানো হয়।
+  // ============================================================
+  const ROSTER = [
+    [1, "Md Nazrul Islam-1", "220222"],
+    [2, "Md Nazrul Islam-2", "220222"],
+    [3, "Md. Baker Ali", "250773"],
+    [4, "Md. Rokonur Jaman", "2501103"],
+    [5, "Md Nahid Hassan", "2501032"],
+    [6, "Md. Abu Hasan Sarkar", "4023"],
+    [7, "Md Zakir Hossain", "2501049"],
+    [8, "Md. Rezaul Karim", "250760"],
+    [9, "Mamunur Rashid", "250164"],
+    [10, "Dulal Chandra Sarker", "250298"],
+    [11, "Md. Golam Mustafa", "250425"],
+    [12, "Sopon Sarkar", "250546"],
+    [13, "Prokash Sarker", "250569"],
+    [14, "Md. Abul Kalam", "250671"],
+    [15, "Md. Faridul Islam", "250767"],
+    [16, "Md. Rasel Rana", "250908"],
+    [17, "Choyon Kumar Roy", "250996"],
+    [18, "Md Atikur Rhaman", "250997"],
+    [19, "Md Mitoo Mia", "520088"],
+    [20, "Md Sanower Hossen", "2501053"],
+    [21, "Md. Refayet Asmain", "2101207"],
+    [22, "Md Rakibul Hasan", "2501061"],
+    [23, "Md Badsha Mia", "2501084"],
+    [24, "Md Shamim Molla", "2501114"],
+    [25, "Md Sohag", "2501115"],
+    [26, "Md Shahin Islam", "2501124"],
+    [27, "Md Sumon Ahmed", "2501131"],
+    [28, "Md Shamim Uddin", "2501133"],
+    [29, "Abu Saheh Siam", "2501134"],
+    [30, "Md Rahul Mia", "2501138"],
+    [31, "Md Monjurl Mawla", "2501109"],
+    [32, "Md Foisal Shake joi", "2501140"],
+    [33, "Rabbi Islam", "2501143"],
+    [34, "Md Rahmotullah", "2501145"],
+    [35, "Md Sabbir Hossain", "2501106"],
+    [36, "Md Mahamudul Hasan", "2501112"],
+    [37, "Md Shihab Uddin", "2501123"],
+    [38, "Debashis Acharjee", "2501127"],
+    [39, "Ayat Ahmed Sayeem", "2501130"],
+    [40, "Md. Aminul Islam", "210014"],
+    [41, "Md. Ahammad Ali", "250454"],
+    [42, "Md. Jahedul", "250518"],
+    [43, "Md. Aminur Rahman", "250520"],
+    [44, "Md. Robiul Islam", "250605"],
+    [45, "Mohammad Raza Mia", "250674"],
+    [46, "Emran Hasan", "250952"],
+    [47, "Md. Manik Hossen", "250973"],
+    [48, "Md Shamsul Alam", "2501108"],
+    [49, "Md Zahirul Islam", "2501136"],
+    [50, "Md Al Mamun", "2501139"],
+    [51, "Md. Sumon Ali Khan", "250924"],
+    [52, "Md. Habibur Rahman", "250297"],
+    [53, "Md Anowaral Islam", "2501028"],
+    [54, "Md Romjan Ali", "2501096"],
+    [55, "Md. Shafiqul Islam", "250269"],
+    [56, "Dhananjay Kumar Ray", "250739"],
+    [57, "Md. Abdur Rahim", "250944"],
+    [58, "Nasir Uddin", "250962"],
+    [59, "Vaskor Bormon", "250975"],
+    [60, "Md Shakile Mia", "2501014"],
+    [61, "Md Mukshadur Rahaman", "2501043"],
+    [62, "Md Shazalal", "2501082"],
+    [63, "Md Shurov Mondol", "2501101"],
+    [64, "Mostafizur Rahman", "2501110"],
+    [65, "Md. Sazeduzzaman", "2501117"],
+    [66, "Md.Jamil Shak", "2501119"],
+    [67, "Md. Sojib molla", "2501141"],
+    [68, "Md.Asadujjaman", "2501146"],
+    [69, "Rubel Mahmud", "250922"],
+    [70, "Md Ferdous Chowdhary", "2501086"]
+  ];
+  const ROSTER_DEP = {};
+  function rosterFind(c) {
+    const k = cd(c);
+    if (!k) return [];
+    return ROSTER.filter((x) => cd(x[2]) === k).map((x) => {
+      const dep = ROSTER_DEP[x[0]] || {};
+      return { n: x[1], t: sum(dep), d: dep, dd: {} };
+    });
+  }
   async function look() {
     const c = $("#mc").value.trim(),
       o = $("#mr"),
@@ -2815,7 +2923,7 @@ footer::before { content: ""; display: block; width: 48px; height: 3px; border-r
       o.textContent = "কোড লিখুন।";
       return;
     }
-    if (!bs.length) {
+    if (!bs.length && !ROSTER.length) {
       o.textContent = "তথ্য এখনো প্রকাশিত হয়নি।";
       return;
     }
@@ -2843,6 +2951,7 @@ footer::before { content: ""; display: block; width: 48px; height: 3px; border-r
           } catch (e) { /* এই ব্লবে কোড মেলেনি: পরের ব্লব চেষ্টা (ভুল কোড = স্বাভাবিক) */ }
         }
       }
+      if (!rs.length) rs.push(...rosterFind(c));
       if (!rs.length) throw 0;
       try {
         const cb = $("#mrm");
@@ -2852,17 +2961,14 @@ footer::before { content: ""; display: block; width: 48px; height: 3px; border-r
       o.innerHTML = rs
         .map(
           (r) =>
-            `<h2>${E(r.n)}</h2><div class=c><small>আপনার মোট জমা</small><b>${tk(r.t)}</b></div><div class="sc u-mt10">${r.f && r.f[0] > 0 ? `<div class="c u-mt10"><small>জরিমানা (প্রাপ্য · আদায় · বাকি)</small><b>${tk(r.f[0])} · ${tk(r.f[1])} · ${tk(r.f[2])}</b></div>` : ""}<table><tr><th>মাস<th class=num>জমা<th>জমার তারিখ</tr>${[
-              ...new Set([...KS, ...Object.keys(r.d)]),
-            ]
-              .sort()
-              .map(
-                (k) =>
-                  `<tr><td>${MN[+k.slice(5) - 1]} ${yb(k.slice(0, 4))}<td class=num>${r.d[k] ? tk(r.d[k]) : "—"}<td>${r.dd && r.dd[k] ? bd(r.dd[k]) + (r.d[k] > 0 && r.dd[k] > k + "-10" ? " (দেরি)" : "") : ""}</tr>`,
-              )
-              .join("")}</table></div>`,
+            `<h2>${E(r.n)}</h2><div class=c><small>আপনার মোট জমা</small><b>${tk(r.t)}</b></div>${ycht(r)}<div class="sc u-mt10">${r.f && r.f[0] > 0 ? `<div class="c u-mt10"><small>জরিমানা (প্রাপ্য · আদায় · বাকি)</small><b>${tk(r.f[0])} · ${tk(r.f[1])} · ${tk(r.f[2])}</b></div>` : ""}</div>`,
         )
         .join("");
+      // কোড মিললে লগইন ঘর সরে গিয়ে জমার পাতা খোলে; "ফিরে যান" চাপলে আবার কোড দেওয়ার ঘর আসে
+      const lk = $(".lk");
+      if (lk) lk.style.display = "none";
+      o.insertAdjacentHTML("afterbegin", "<div class=f><button class=sec data-a=meback>← অন্য কোড দিয়ে দেখুন</button></div>");
+      window.scrollTo(0, 0);
     } catch (e) {
       o.innerHTML = "<p class=warn role=alert>কোড মেলেনি। অক্ষরগুলো আবার দেখে নিন (বড়/ছোট হাতের পার্থক্য নেই)। তবুও না মিললে অ্যাডমিনের কাছ থেকে কোডটি যাচাই করে নিন।</p>";
     }
@@ -4069,6 +4175,13 @@ footer::before { content: ""; display: block; width: 48px; height: 3px; border-r
     if (a == "xls") return xport();
     if (a == "prt") return window.print();
     if (a == "look") return look();
+    if (a == "meback") {
+      const lk = $(".lk"), o = $("#mr");
+      if (lk) lk.style.display = "";
+      if (o) o.innerHTML = "";
+      window.scrollTo(0, 0);
+      return;
+    }
     if (a == "st") mdv = null;
     if (a == "st") {
       st = v;
