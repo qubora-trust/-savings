@@ -2261,7 +2261,7 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
   }
   /* ===== এক্সেল (.xlsx) থেকে ইমপোর্ট — শুধু যোগ করা অংশ (বিদ্যমান ফাংশন অপরিবর্তিত) ===== */
   function xlimp() {
-    return `<h2>এক্সেল থেকে ইমপোর্ট</h2><label>QUBORA_Trust_Society.xlsx<input id=xl type=file accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><p class=m>সদস্য ও জমা, ব্যাংক, ঋণ, ব্যয় ও বিনিয়োগ এক্সেলের ডেটায় বদলে যাবে। সদস্যদের কোড, জমার তারিখ, জরিমানা ও সংগ্রাহক হিসাব অপরিবর্তিত থাকবে। ইমপোর্টের আগে ব্যাকআপ নামবে। তারপর "প্রকাশ করুন" চাপতে হবে।</p>`;
+    return `<h2>এক্সেল আপলোড করে সাইট আপডেট</h2><label>QUBORA_Trust_Society.xlsx<input id=xl type=file accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><p class=m>প্রতি মাসে আপডেট করা এক্সেল এখানে দিন। সদস্য ও জমা, ব্যাংক, ঋণ, ব্যয় ও বিনিয়োগ এক্সেলের ডেটায় বদলে যাবে; সদস্যদের গোপন কোড, জমার তারিখ ও জরিমানা অপরিবর্তিত থাকবে। ইমপোর্টের আগে ব্যাকআপ নামবে এবং নিশ্চিত করার পর সাইটে নিজে থেকেই প্রকাশ হবে।</p>`;
   }
   const XNS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
   async function xzip(buf) {
@@ -2368,41 +2368,49 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
       put = (o, k, v) => {
         if (v !== undefined && v !== "") o[k] = v;
         return o;
-      };
+      },
+      nm = (s) => txt(s).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]/g, "");
     const miss = [
-      ["সদস্য ও জমা", "A3", "ক্রমিক"],
       ["সদস্য ও জমা", "B3", "সদস্যের নাম"],
-      ["ব্যাংক হিসাব", "B4", "তারিখ"],
+      ["ব্যাংক হিসাব", "B4", "জমার তারিখ"],
       ["ব্যাংক হিসাব", "E4", "জমা"],
-      ["ঋণ রেজিস্টার", "E3", "মূল ঋণ"],
-      ["মাসিক ব্যয়", "G5", "পরিমাণ"],
-      ["বিনিয়োগ রেজিস্টার", "F5", "মূলধন"],
-      ["বিনিয়োগ লেনদেন", "B5", "Investment ID"],
-      ["বিনিয়োগ লেনদেন", "G5", "পরিমাণ"],
+      ["ঋণ রেজিস্টার", "D3", "মূল ঋণ"],
+      ["মাসিক ব্যয়", "E5", "পরিমাণ"],
+      ["বিনিয়োগ রেজিস্টার", "E3", "মূলধন"],
     ]
       .filter(([s, r, w]) => !txt(g(s, r)).startsWith(w))
       .map(([s]) => s);
     if (miss.length) throw { code: "এক্সেলের কাঠামো মেলেনি: " + [...new Set(miss)].join(", ") + "। QUBORA_Trust_Society.xlsx-এর শিট ব্যবহার করুন" };
-    const y0 = nv(g("মাসিক রিপোর্ট", "B4")),
-      yr = Number.isInteger(y0) && y0 > 2000 && y0 < 2100 ? y0 : (D && +D.set.year) || 2027,
+    // বছর: C3 = "জানুয়ারি-২৭" → ২০২৭
+    const ym = txt(g("সদস্য ও জমা", "C3")).replace(/[০-৯]/g, (d) => d.charCodeAt(0) - 2534).match(/(\d{2,4})$/),
+      y0 = ym ? +ym[1] : 0,
+      yr = y0 > 2000 ? y0 : y0 > 0 ? 2000 + y0 : (D && +D.set.year) || 2027,
       per = nv(g("সদস্য ও জমা", "F2")),
       bo = nv(g("ব্যাংক হিসাব", "G2")),
       members = [],
-      seen = new Set();
+      seen = new Set(),
+      byName = new Map((D ? D.members : []).map((m) => [nm(m.name), m.no]));
+    let mx = Math.max(0, ...(D ? D.members : []).map((m) => +m.no || 0));
+    // সদস্য চেনা হয় নাম দিয়ে (আগের কোড/জরিমানা ঠিক থাকে); নতুন নাম = নতুন সদস্য নম্বর
     for (let r = 4; r < 400; r++) {
-      const nm = txt(g("সদস্য ও জমা", "B" + r));
-      if (nm == "সর্বমোট") break;
-      const no = nv(g("সদস্য ও জমা", "A" + r));
-      if (!nm || !Number.isInteger(no) || no < 1 || seen.has(no)) continue;
-      seen.add(no);
+      const name = txt(g("সদস্য ও জমা", "B" + r));
+      if (name == "সর্বমোট") break;
+      if (!name) continue;
+      const key = nm(name);
+      let no = seen.has(key) ? undefined : byName.get(key);
+      if (no === undefined) no = ++mx;
+      seen.add(key);
       const dep = {};
       for (let m = 1; m <= 12; m++) {
         const v = nv(g("সদস্য ও জমা", "CDEFGHIJKLMN"[m - 1] + r));
         if (v > 0) dep[yr + "-" + String(m).padStart(2, "0")] = v;
       }
-      members.push({ no, name: nm, dep });
+      members.push({ no, name, dep, xc: txt(g("সদস্য ও জমা", "A" + r)), _k: key });
     }
     if (!members.length) throw { code: "এক্সেলে কোনো সদস্য পাওয়া যায়নি" };
+    const noOf = new Map(members.map((m) => [m._k, m.no])),
+      unk = [];
+    members.forEach((m) => delete m._k);
     const rows = (sh, a, z, f) => {
       const o = [];
       for (let r = a; r <= z; r++) {
@@ -2414,7 +2422,7 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
     const bank = rows("ব্যাংক হিসাব", 5, 504, (r, c) => {
         const dep = nv(c("E")),
           wd = nv(c("F"));
-        if (txt(c("C")) == "সর্বমোট" || (!(dep > 0) && !(wd > 0))) return null; // ৫০৫ নম্বর সারি মোট-সারি, লেনদেন নয়
+        if (!(dep > 0) && !(wd > 0)) return null;
         const o = { id: pad4("QBX-BNK", r - 4) };
         put(o, "date", dt(c("B")));
         put(o, "desc", txt(c("C")));
@@ -2423,62 +2431,47 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
         if (wd > 0) o.wd = wd;
         return put(o, "note", txt(c("H")));
       }),
-      loans = rows("ঋণ রেজিস্টার", 4, 503, (r, c) => {
-        const p = nv(c("E"));
+      loans = rows("ঋণ রেজিস্টার", 4, 190, (r, c) => {
+        const p = nv(c("D"));
         if (!(p > 0)) return null;
-        const o = { id: pad4("QBX-L", r - 3) };
+        const o = { id: pad4("QBX-L", r - 3) },
+          who = txt(c("C"));
         put(o, "date", dt(c("B")));
-        put(o, "no", nv(c("C")));
+        if (noOf.has(nm(who))) o.no = noOf.get(nm(who));
+        else unk.push(who || "ঋণ #" + (r - 3));
         o.p = p;
-        put(o, "term", nv(c("F")));
-        put(o, "cp", nv(c("I")));
-        put(o, "cc", nv(c("J")));
-        return put(o, "note", txt(c("M")));
-      }),
-      exp = rows("মাসিক ব্যয়", 6, 505, (r, c) => {
-        const a = nv(c("G"));
-        if (!(a > 0)) return null;
-        const o = { id: pad4("EXP-", r - 5) };
-        put(o, "date", dt(c("B")));
-        put(o, "cat", txt(c("D")));
-        put(o, "desc", txt(c("E")));
-        put(o, "party", txt(c("F")));
-        o.amt = a;
-        put(o, "method", txt(c("H")));
-        put(o, "acct", txt(c("I")));
-        put(o, "appr", txt(c("J")));
-        put(o, "ref", txt(c("K")));
+        put(o, "term", nv(c("E")));
+        put(o, "cp", nv(c("H")));
+        put(o, "cc", nv(c("I")));
         return put(o, "note", txt(c("L")));
       }),
-      inv = rows("বিনিয়োগ রেজিস্টার", 6, 305, (r, c) => {
-        const d = dt(c("B"));
-        if (!d) return null;
-        const o = { id: pad4("INV-", r - 5), date: d };
-        put(o, "type", txt(c("C")));
-        put(o, "party", txt(c("D")));
-        put(o, "purpose", txt(c("E")));
-        put(o, "cap", nv(c("F")));
-        put(o, "term", nv(c("G")));
-        put(o, "rate", nv(c("H")));
-        put(o, "mat", dt(c("J")));
-        put(o, "ret", nv(c("K")));
-        return put(o, "inc", nv(c("L")));
+      exp = rows("মাসিক ব্যয়", 6, 505, (r, c) => {
+        const a = nv(c("E"));
+        if (!(a > 0)) return null;
+        const o = { id: pad4("EXP-", r - 5) };
+        put(o, "date", dt(c("A")));
+        put(o, "cat", txt(c("C")));
+        put(o, "desc", txt(c("D")));
+        o.amt = a;
+        put(o, "appr", txt(c("F")));
+        return put(o, "note", txt(c("G")));
       }),
-      itx = rows("বিনিয়োগ লেনদেন", 6, 505, (r, c) => {
-        const d = dt(c("D"));
-        if (!d) return null;
-        const o = { date: d };
-        put(o, "iid", txt(c("B")));
-        put(o, "type", txt(c("C")));
-        put(o, "desc", txt(c("E")));
-        put(o, "ref", txt(c("F")));
-        put(o, "amt", nv(c("G")));
-        put(o, "method", txt(c("H")));
-        put(o, "appr", txt(c("I")));
-        put(o, "head", txt(c("J")));
-        return put(o, "note", txt(c("K")));
+      inv = rows("বিনিয়োগ রেজিস্টার", 4, 66, (r, c) => {
+        const d = dt(c("A"));
+        if (!d || !(nv(c("E")) > 0)) return null;
+        const o = { id: pad4("INV-", r - 3), date: d };
+        put(o, "type", txt(c("B")));
+        put(o, "party", txt(c("C")));
+        put(o, "purpose", txt(c("D")));
+        put(o, "cap", nv(c("E")));
+        put(o, "term", nv(c("F")));
+        { const rv = nv(c("G")); put(o, "rate", rv === undefined ? rv : +(rv <= 1 ? rv * 100 : rv).toFixed(4)); } // এক্সেলে % ঘর (০.১ = ১০%), অ্যাপে শতাংশ সংখ্যা
+        put(o, "mat", dt(c("I")));
+        put(o, "ret", nv(c("J")));
+        return put(o, "inc", nv(c("K")));
       });
-    return { yr, per, bo, members, bank, loans, exp, inv, itx };
+    // এই এক্সেলে "বিনিয়োগ লেনদেন" শিট নেই: noItx = অ্যাপের আগের লেনদেন অপরিবর্তিত থাকবে
+    return { yr, per, bo, members, bank, loans, exp, inv, itx: [], noItx: true, unk };
   }
   async function ximp(t) {
     const f = t.files[0];
@@ -2490,10 +2483,12 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
         total = by(P.members, (m) => sum(m.dep)),
         was = D ? D.members.filter((m) => !P.members.some((x) => x.no === m.no)).length : 0,
         thin = P.loans.filter((r) => +r.term !== 1).length,
+        unk = P.unk || [],
         w = [
           D && +D.set.year !== P.yr ? "বছর " + yb(D.set.year) + " থেকে " + yb(P.yr) + " হবে।" : "",
           was ? "এক্সেলে নেই এমন " + bn(was) + " জন সদস্য অপরিবর্তিত থাকবে।" : "",
           P.exp.length ? "ব্যয়ের সারি সভার অনুমোদন ছাড়া আসবে (অ্যাপে অনুমোদন দিলে নিট আয়ে ধরা হবে)।" : "",
+          unk.length ? "সদস্য-তালিকায় নাম মেলেনি, তাই এই ঋণ বাদ পড়বে না কিন্তু সদস্য নম্বর ফাঁকা থাকবে: " + unk.slice(0, 5).join(", ") + "।" : "",
           thin ? bn(thin) + "টি ঋণের মেয়াদ ১ মাস নয় (অ্যাপের নিয়মে সর্বোচ্চ ১ মাস)।" : "",
         ].filter(Boolean);
       ask(
@@ -2521,7 +2516,7 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
             nd.set = Object.assign({}, old.set, { year: P.yr });
             if (P.per > 0) nd.set.per = P.per;
             if (P.bo !== undefined) nd.set.bo = P.bo;
-            nd.members = P.members.map((x) => Object.assign({}, om.get(x.no) || {}, { no: x.no, name: x.name, dep: x.dep }));
+            nd.members = P.members.map((x) => { const o = om.get(x.no) || {}; return Object.assign({}, o, { no: x.no, name: x.name, dep: x.dep, xc: x.xc, code: o.code || gen() }); });
             (old.members || []).forEach((m) => {
               if (!P.members.some((x) => x.no === m.no)) nd.members.push(m);
             });
@@ -2532,7 +2527,7 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
             nd.loans = P.loans.map((r) => Object.assign(r, { chg: (+r.p || 0) * rr * (+r.term || 0) }));
             nd.exp = keep(P.exp, old.exp, (r) => r.id);
             nd.inv = P.inv;
-            nd.itx = keep(P.itx, old.itx, (r) => [r.iid, r.date, r.amt, r.type].join("|"));
+            nd.itx = P.noItx ? old.itx || [] : keep(P.itx, old.itx, (r) => [r.iid, r.date, r.amt, r.type].join("|"));
             D = nd;
             KS = mk(+D.set.year || 2027);
             mon = KS[0];
@@ -2546,6 +2541,7 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
             });
             msg = ok;
             render();
+            setTimeout(() => { const t = document.createElement("button"); t.dataset.a = "pub"; t.hidden = true; root.append(t); t.click(); t.remove(); }, 80);
           } catch (err) {
             say("ইমপোর্ট হয়নি: " + ((err && err.code) || "ত্রুটি"));
           }
@@ -3667,11 +3663,11 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
     if (loadErr) return `<p class=warn>${loadErr}</p>`;
     if (!D)
       return `<p>ডেটা পাওয়া যায়নি। ব্যাকআপ ফাইল থেকে ফিরিয়ে আনতে পারেন।</p><button data-a=init>নতুন খালি ডেটা দিয়ে শুরু করুন</button>${seedBtn()}${restore()}${xlimp()}<p class=m id=msg>${E(msg)}</p>`;
-    return `<h1>অ্যাডমিন প্যানেল</h1>${LOC ? "<button class=sec data-a=logout>লগআউট</button>" : ""}${bkw()}<div class=sub>${[["m", "সদস্য ও জমা"], ["mb", "সদস্য"], ["loans", "ঋণ রেজিস্টার"], ["bank", "ব্যাংক হিসাব"], ["dd", "জমার তারিখ ও জরিমানা"], ["mr", "মাসিক রিপোর্ট"], ["ml", "সদস্য খতিয়ান"], ["fs", "আর্থিক সারসংক্ষেপ"], ["exp", "মাসিক ব্যয়"], ["fine", "জরিমানা"], ["col", "সংগ্রাহক হিসাব"], ["inv", "বিনিয়োগ রেজিস্টার"], ["itx", "বিনিয়োগ লেনদেন"], ["pub", "প্রকাশ"]]
+    return `<h1>অ্যাডমিন প্যানেল</h1>${LOC ? "<button class=sec data-a=logout>লগআউট</button>" : ""}${bkw()}${xlimp()}<div class=sub>${[["m", "সদস্য ও জমা"], ["mb", "সদস্য"], ["loans", "ঋণ রেজিস্টার"], ["bank", "ব্যাংক হিসাব"], ["dd", "জমার তারিখ ও জরিমানা"], ["mr", "মাসিক রিপোর্ট"], ["ml", "সদস্য খতিয়ান"], ["fs", "আর্থিক সারসংক্ষেপ"], ["exp", "মাসিক ব্যয়"], ["fine", "জরিমানা"], ["col", "সংগ্রাহক হিসাব"], ["inv", "বিনিয়োগ রেজিস্টার"], ["itx", "বিনিয়োগ লেনদেন"], ["pub", "প্রকাশ"]]
       .map((x) => `<button data-a=st data-v=${x[0]} class="${st == x[0] ? "on" : ""}">${x[1]}</button>`)
       .join(
         "",
-      )}</div>${st == "m" ? mem() : st == "mb" ? mbv() : st == "pub" ? pubv() + xlimp() + (LOC ? `<div class=f><button data-a=site>আপডেটেড index.html ডাউনলোড</button></div><p class=m>আগে "প্রকাশ" চাপুন, তারপর ডাউনলোড করে GitHub-এ আপলোড করুন।</p>` : "") : st == "dd" ? ddv() : st == "mr" ? mrv() : st == "ml" ? mlv() : st == "fs" ? fsv() : (st == "loans" ? ovd() : "") + xg(st)}<div class="f nop"><button data-a=xls>Excel-এ এক্সপোর্ট</button><button class=sec data-a=prt>প্রিন্ট রিপোর্ট</button></div><p id=msg role=status data-k=${kind(msg)}>${msg}</p>`;
+      )}</div>${st == "m" ? mem() : st == "mb" ? mbv() : st == "pub" ? pubv() + (LOC ? `<div class=f><button data-a=site>আপডেটেড index.html ডাউনলোড</button></div><p class=m>আগে "প্রকাশ" চাপুন, তারপর ডাউনলোড করে GitHub-এ আপলোড করুন।</p>` : "") : st == "dd" ? ddv() : st == "mr" ? mrv() : st == "ml" ? mlv() : st == "fs" ? fsv() : (st == "loans" ? ovd() : "") + xg(st)}<div class="f nop"><button data-a=xls>Excel-এ এক্সপোর্ট</button><button class=sec data-a=prt>প্রিন্ট রিপোর্ট</button></div><p id=msg role=status data-k=${kind(msg)}>${msg}</p>`;
   }
   const LOC = !window.claude,
     PK = "qb-pw",
