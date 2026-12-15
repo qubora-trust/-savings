@@ -2362,8 +2362,13 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
       },
       dt = (v) => {
         if (typeof v == "number" && v > 20000 && v < 80000) return new Date(Math.round((v - 25569) * 86400) * 1000).toISOString().slice(0, 10);
-        const s = txt(v);
-        return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : "";
+        const s = txt(v).replace(/[০-৯]/g, (d) => d.charCodeAt(0) - 2534),
+          z = (n) => String(n).padStart(2, "0");
+        if (/^\d{5}(\.\d+)?$/.test(s) && +s > 20000 && +s < 80000) return new Date(Math.round((+s - 25569) * 86400) * 1000).toISOString().slice(0, 10);
+        let m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+        if (m) return m[1] + "-" + z(m[2]) + "-" + z(m[3]);
+        m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/); // দিন/মাস/বছর
+        return m ? m[3] + "-" + z(m[2]) + "-" + z(m[1]) : "";
       },
       put = (o, k, v) => {
         if (v !== undefined && v !== "") o[k] = v;
@@ -2977,8 +2982,8 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
         // নতুন ফরম্যাট: একবার কী বানিয়ে tag মিলিয়ে সরাসরি নিজের ব্লব খুঁজে নেওয়া
         try {
           const { tag } = await k3(c, PUB.g),
-            mine = bs.find((x) => x.startsWith("3." + tag + "."));
-          if (mine) rs.push(await dec(mine, c, PUB.g));
+            mines = bs.filter((x) => x.startsWith("3." + tag + "."));
+          for (const mine of mines) rs.push(await dec(mine, c, PUB.g));
         } catch (e) { /* নতুন ফরম্যাটে এই কোডের ব্লব মেলেনি: নিচে পুরনো ফরম্যাটে খোঁজা হবে */ }
       }
       if (!rs.length) {
@@ -4394,6 +4399,9 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
           g = b64(crypto.getRandomValues(new Uint8Array(16)));
         for (const x of D.members)
           if (x.code) m[x.no] = await enc({ n: x.name, d: x.dep || {}, t: sum(x.dep), dd: x.dd || {}, f: fdue(x) }, x.code, g);
+        // এক্সেলের নিজস্ব সদস্য কোড (যেমন ২২০২২২) দিয়েও "আমার জমা" খোলার জন্য আলাদা ব্লব
+        for (const x of D.members)
+          if (x.xc && cd(x.xc) !== cd(x.code)) m[x.no + "x"] = await enc({ n: x.name, d: x.dep || {}, t: sum(x.dep), dd: x.dd || {}, f: fdue(x) }, x.xc, g);
         // প্রকাশের আগে যাচাই: প্রতিটি সদস্যের ডেটা তার কোড দিয়ে আবার খুলে মিলিয়ে দেখা
         for (const x of D.members)
           if (x.code) {
@@ -4404,7 +4412,7 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
         for (const [k, nm] of [["bank", "ব্যাংক"], ["loans", "ঋণ"], ["exp", "ব্যয়"], ["inv", "বিনিয়োগ"]])
           (D[k] || []).forEach((r, i) => {
             const e = bad(k, r);
-            if (e) issues.push(nm + " #" + bn(i + 1));
+            if (e) issues.push(nm + " #" + bn(i + 1) + " (" + e.replace(/[।.]$/, "") + ")");
           });
         await q;
         if (LOC) {
