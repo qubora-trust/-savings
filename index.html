@@ -2169,6 +2169,9 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
 @keyframes gv-arc { from { stroke-dasharray: 0 100; } }
 @keyframes gv-line { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @media print { .gviz.wait .gv-arc, .gviz.wait .gv-line, .gviz.wait .gv-dot { opacity: 1; } }
+/* গোপন কোডের পাতায় "Q"-এর জায়গায় লোগো */
+.lk::before { content: ""; background: #fff var(--logo) center / 92% no-repeat; }
+a.cdl { display: block; width: 100%; text-align: center; padding: 14px; border-radius: 12px; background: #0b4938; color: #fff; font-weight: 700; text-decoration: none; }
 </style></head><body><div id="root"></div><script id="pub" type="application/json">
 {
 "s": {
@@ -2192,6 +2195,7 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
 "m": {}
 }
 </script><script id="app">
+{ const l = document.querySelector('link[rel="icon"]'); if (l) document.documentElement.style.setProperty("--logo", `url("${l.href}")`); }
 (function () {
   let LN = "bn";
   try {
@@ -2893,6 +2897,7 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
     home: "M3 11l9-8 9 8M5 10v10h14V10",
     rules: "M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7",
     me: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6",
+    card: "M3 5h18v14H3zM7 10h4M7 14h7M16 10h2",
     admin: "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z",
     menu: "M4 6h16M4 12h16M4 18h16",
     theme: "M20 14A8 8 0 0110 4a8 8 0 1010 10z",
@@ -3379,87 +3384,243 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
   // না লিখলে সব মাস ৳০ দেখাবে। অ্যাডমিন থেকে "প্রকাশ করুন" দিলে প্রকাশিত তথ্যই আগে দেখানো হয়।
   // ============================================================
   const ROSTER = [
-    [1, "Md Nazrul Islam-1", "220222"],
-    [2, "Md Nazrul Islam-2", "220222"],
-    [3, "Md. Baker Ali", "250773"],
-    [4, "Md. Rokonur Jaman", "2501103"],
-    [5, "Md Nahid Hassan", "2501032"],
-    [6, "Md. Abu Hasan Sarkar", "4023"],
-    [7, "Md Zakir Hossain", "2501049"],
-    [8, "Md. Rezaul Karim", "250760"],
-    [9, "Mamunur Rashid", "250164"],
-    [10, "Dulal Chandra Sarker", "250298"],
-    [11, "Md. Golam Mustafa", "250425"],
-    [12, "Sopon Sarkar", "250546"],
-    [13, "Prokash Sarker", "250569"],
-    [14, "Md. Abul Kalam", "250671"],
-    [15, "Md. Faridul Islam", "250767"],
-    [16, "Md. Rasel Rana", "250908"],
-    [17, "Choyon Kumar Roy", "250996"],
-    [18, "Md Atikur Rhaman", "250997"],
-    [19, "Md Mitoo Mia", "520088"],
-    [20, "Md Sanower Hossen", "2501053"],
-    [21, "Md. Refayet Asmain", "2101207"],
-    [22, "Md Rakibul Hasan", "2501061"],
-    [23, "Md Badsha Mia", "2501084"],
-    [24, "Md Shamim Molla", "2501114"],
-    [25, "Md Sohag", "2501115"],
-    [26, "Md Shahin Islam", "2501124"],
-    [27, "Md Sumon Ahmed", "2501131"],
-    [28, "Md Shamim Uddin", "2501133"],
-    [29, "Abu Saheh Siam", "2501134"],
-    [30, "Md Rahul Mia", "2501138"],
-    [31, "Md Monjurl Mawla", "2501109"],
-    [32, "Md Foisal Shake joi", "2501140"],
-    [33, "Rabbi Islam", "2501143"],
-    [34, "Md Rahmotullah", "2501145"],
-    [35, "Md Sabbir Hossain", "2501106"],
-    [36, "Md Mahamudul Hasan", "2501112"],
-    [37, "Md Shihab Uddin", "2501123"],
-    [38, "Debashis Acharjee", "2501127"],
-    [39, "Ayat Ahmed Sayeem", "2501130"],
-    [40, "Md. Aminul Islam", "210014"],
-    [41, "Md. Ahammad Ali", "250454"],
-    [42, "Md. Jahedul", "250518"],
-    [43, "Md. Aminur Rahman", "250520"],
-    [44, "Md. Robiul Islam", "250605"],
-    [45, "Mohammad Raza Mia", "250674"],
-    [46, "Emran Hasan", "250952"],
-    [47, "Md. Manik Hossen", "250973"],
-    [48, "Md Shamsul Alam", "2501108"],
-    [49, "Md Zahirul Islam", "2501136"],
-    [50, "Md Al Mamun", "2501139"],
-    [51, "Md. Sumon Ali Khan", "250924"],
-    [52, "Md. Habibur Rahman", "250297"],
-    [53, "Md Anowaral Islam", "2501028"],
-    [54, "Md Romjan Ali", "2501096"],
-    [55, "Md. Shafiqul Islam", "250269"],
-    [56, "Dhananjay Kumar Ray", "250739"],
-    [57, "Md. Abdur Rahim", "250944"],
-    [58, "Nasir Uddin", "250962"],
-    [59, "Vaskor Bormon", "250975"],
-    [60, "Md Shakile Mia", "2501014"],
-    [61, "Md Mukshadur Rahaman", "2501043"],
-    [62, "Md Shazalal", "2501082"],
-    [63, "Md Shurov Mondol", "2501101"],
-    [64, "Mostafizur Rahman", "2501110"],
-    [65, "Md. Sazeduzzaman", "2501117"],
-    [66, "Md.Jamil Shak", "2501119"],
-    [67, "Md. Sojib molla", "2501141"],
-    [68, "Md.Asadujjaman", "2501146"],
-    [69, "Rubel Mahmud", "250922"],
-    [70, "Md Ferdous Chowdhary", "2501086"]
+    [1, "Md Nazrul Islam-1", ""],
+    [2, "Md Nazrul Islam-2", ""],
+    [3, "Md. Baker Ali", ""],
+    [4, "Md. Rokonur Jaman", ""],
+    [5, "Md Nahid Hassan", ""],
+    [6, "Md. Abu Hasan Sarkar", ""],
+    [7, "Md Zakir Hossain", ""],
+    [8, "Md. Rezaul Karim", ""],
+    [9, "Mamunur Rashid", ""],
+    [10, "Dulal Chandra Sarker", ""],
+    [11, "Md. Golam Mustafa", ""],
+    [12, "Sopon Sarkar", ""],
+    [13, "Prokash Sarker", ""],
+    [14, "Md. Abul Kalam", ""],
+    [15, "Md. Faridul Islam", ""],
+    [16, "Md. Rasel Rana", ""],
+    [17, "Choyon Kumar Roy", ""],
+    [18, "Md Atikur Rhaman", ""],
+    [19, "Md Mitoo Mia", ""],
+    [20, "Md Sanower Hossen", ""],
+    [21, "Md. Refayet Asmain", ""],
+    [22, "Md Rakibul Hasan", ""],
+    [23, "Md Badsha Mia", ""],
+    [24, "Md Shamim Molla", ""],
+    [25, "Md Sohag", ""],
+    [26, "Md Shahin Islam", ""],
+    [27, "Md Sumon Ahmed", ""],
+    [28, "Md Shamim Uddin", ""],
+    [29, "Abu Saheh Siam", ""],
+    [30, "Md Rahul Mia", ""],
+    [31, "Md Monjurl Mawla", ""],
+    [32, "Md Foisal Shake joi", ""],
+    [33, "Rabbi Islam", ""],
+    [34, "Md Rahmotullah", ""],
+    [35, "Md Sabbir Hossain", ""],
+    [36, "Md Mahamudul Hasan", ""],
+    [37, "Md Shihab Uddin", ""],
+    [38, "Debashis Acharjee", ""],
+    [39, "Ayat Ahmed Sayeem", ""],
+    [40, "Md. Aminul Islam", ""],
+    [41, "Md. Ahammad Ali", ""],
+    [42, "Md. Jahedul", ""],
+    [43, "Md. Aminur Rahman", ""],
+    [44, "Md. Robiul Islam", ""],
+    [45, "Mohammad Raza Mia", ""],
+    [46, "Emran Hasan", ""],
+    [47, "Md. Manik Hossen", ""],
+    [48, "Md Shamsul Alam", ""],
+    [49, "Md Zahirul Islam", ""],
+    [50, "Md Al Mamun", ""],
+    [51, "Md. Sumon Ali Khan", ""],
+    [52, "Md. Habibur Rahman", ""],
+    [53, "Md Anowaral Islam", ""],
+    [54, "Md Romjan Ali", ""],
+    [55, "Md. Shafiqul Islam", ""],
+    [56, "Dhananjay Kumar Ray", ""],
+    [57, "Md. Abdur Rahim", ""],
+    [58, "Nasir Uddin", ""],
+    [59, "Vaskor Bormon", ""],
+    [60, "Md Shakile Mia", ""],
+    [61, "Md Mukshadur Rahaman", ""],
+    [62, "Md Shazalal", ""],
+    [63, "Md Shurov Mondol", ""],
+    [64, "Mostafizur Rahman", ""],
+    [65, "Md. Sazeduzzaman", ""],
+    [66, "Md.Jamil Shak", ""],
+    [67, "Md. Sojib molla", ""],
+    [68, "Md.Asadujjaman", ""],
+    [69, "Rubel Mahmud", ""],
+    [70, "Md Ferdous Chowdhary", ""]
   ];
   const ROSTER_DEP = {};
-  function rosterFind(c) {
-    const k = cd(c);
-    if (!k) return [];
-    return ROSTER.filter((x) => cd(x[2]) === k).map((x) => {
-      const dep = ROSTER_DEP[x[0]] || {};
-      return { n: x[1], no: x[0], t: sum(dep), d: dep, dd: {} };
-    });
+  const CARDS = {"s":"WJyNaEL+Qm+yHfnH6jlQjQ==","b":["pioAIVYlH8SoQwUk9HyyJw==.0lF6QHaB2OJb17Is.1hiJO1/oFwh9pN7po5ZUq0dMrfgPHd8xzziaGbjv2U6uCQ3JYigDvxNnXm5ARv1l9V4GijUy6j4SXPbPXELyKqPZjqHBMXkvCZVw","pioAIVYlH8SoQwUk9HyyJw==.fBAQ88FkXg25E+8U.LvLm1Am0Eaf6MYLwMnf3oK7qJhh5tKmA3aZ9XGxBcNh2GyV3FY8Uy2aH5zzgbNmVgR4hMkh1qkUFoVZ+MY1X3JugS2TtOnsBrKri","sQqUG6CNpgKo7dTScbeJUg==.IHwyQC9B1oVGPDwR.1LclpN6qO6ZHriN5jARaltcFmNa5nEiXQWQRiIQ8VutFfELIPrRJ6+jvmzEtYwyoXy4yqjAojDo+uEGyIUop8dpXezrRKdljVw==","r+igoU3PNroZ488Z7wISwQ==.+2OqcyrLEr3B6hGF.Mbr6mKLDQjx6RD7YgOjhwzPKdiJFwO8rjPTdfzuj1AZ5Ama8XLs1P4nPMKPU6ukrA1NzWP3Ni13qxvGMxRtcyN3G0VKVDCG5btEThCk=","e+REciCJBP70rtFf+y8Xmw==.sNV8QpfvsoHg+vyK.yZRMNEPTWXRrHQWYIuTXe64MP2o/pbfOnYSPGLZbH/5BOo5+kihx3+jZL3JBGXK47trnCOKf/wHAasL0r/+vcye8u/JMxjZn+UCd","8pVQ6SW3n4J7qn5xbND34A==.cEMG9JQSpZfsJE3N.Nv3D9j0aptfM4LNw0m94D1/Qa/PAtJwUxpZIC8wja6qFMvXRfP2y4uFewyrz+PLKTI2HlIVTy37NgG5E1COlZC/ma7qKjp3yrnOclLXZrcg=","tKJ8ph1cY2eWrL3qgcJkWA==.1QsrWBo+s5NPPHoo.eHHGZK2+YM6Vqx/2h3bkcOAhBuyXk5oc9Olc86/2CutC+J3uuv+wAB44AzLDzrSXlhON2lfTkKXkYAZ+i9EtLfpSUF71K/GTeDgITw==","oa8llKml3UVaujU5mVMb4g==.i3MjnQ+9fULAotpP.KMDhHRiXf1voMN6CoT3XJdeuM+TieReezFLJwGyGkwrQG8CDLwe0zOM0SKRhJ+Ez4s7EjjSMhsJL3tNEsvbm/vgUCLB74CBAoQCoGw==","v09IdSxiULe2UjjIjGTO/w==.bMeTWECd4xZQ4HbP.g7m5BrW55lpoKENnVDXZnqsoXLGikWi5sUVr8o53SpPxLWaYEXKbIHIgM2HnsS3ADIhSoo+HM1A+hEdZ9B9jdB49MMmRW8/qhYs=","itNzZDs2eA1eM0iQgreg6g==.HhbD3IByEy3E0qAb.PWNZOW9pL3Aw2FmpYuhs7h8ysjzEBY2d6kPk9c0f344ky7IGqoTUTvoPQvzjgrCcGQ00eij+ifhbNbXB+fFEgLfZIkpPMNgGlUMGoFnkb0iQ","RtfdrFPXELmcdM5guIPqvw==.OFUrRxUosG9DOV5L.+h6LyiqEw3r2HA6boX4FXh60lBxp+yskgpAGag/DBokQ38786UqhO6GshDwNx1krkxrQA+0k/eFJQJ0BTDd8Ng7AIoCCQhcg5cH8Nrmt","dAnjiUaYUBpwsWgLRRjEqQ==.KUMc5uE3GAEjwQL5.Hn+HaYfP0LDs+/bPbwgRbG54yKwxK91lqilV7RhNS2SCiGf/L4+rvvuu7vqtZtAnTJCEUs5FAvWn+SD4ZPMpF6Vtmz7kIzUykQ==","R6mRX+6ftM0zk23Zc6nY+g==.EIiE+3J36mdyZ4o/.XYI4lEHjeqtg0DKqE0FVZF01e+z8T+VVL8/9gGmSgY9i0LCZadEJOWLHDlIlDJXbrWrgDC+uwrOlSGz0Quo5lsENR1tpwVHyaTku","LgXjpiKpk5zCru90+7jNvg==.tjGJJk6WAYMtuZh9.tWWBJ9jYmgTBkIh+CoUMRkv0UFQN7yx8nCzNhRyPDwFg53wF0DPd/dy73m3Q+HOONtfAPPGlHD2hGw16APqNVXQql2Fp37brs6J1","pU0QvW0RmCE34JAaDaj4Nw==.xH6G4YlDhkjAONvs.U5I6a3BUYDcgpDAP7LlAg9X1uePBt8rDtZPc9F0oTZZNfmRs3kXRDkxOzgq/3GzHKskt1cTJiTIUrmsHI//9hOxDlHDYGWIy4MhT4IU2","XRDbIt1AwZMwk8OWU8bfDw==.JWL+paL88F9Ju4Rg.AcvveUClKIhPOWbB0AEKa/wB+D61XDxgpcnfi+VI4SD6LohZhTp3V1tSkZj0zJRJAkfDO4DEB/4eZEOmaZFPObuaNNxvoF5mtF3G","XTBSj4MzOqy6vGRNdMwV3g==.hYT7qwipZlhBtRZv.alyNB5yacWf9OuF3Hw1YBLG8PYyTqbbOjoRp1CgTTR8qOlaKYflL6h59VoVXf5P+szLaUIhTbEBgTsykvIHSFzhqLIAZ46cpuOjsOy8=","h1Z0UBFAR1gjhJQLYV0Nzg==.ZmPTxpEwdlv0Bu/f.eAUxubaKbXlP367REjCtuBf68M0lkEl+zUgo0Gp7TMJuY0Gc0ynSzA8VPCgHo+IiLLGrXwgK4UTnxxO0THtlczOhD4WShZp1bu/9F1Y=","wjyZPJRtmJVVWy7Jh2e2Sw==.gYawxw8dbT+8kSPP.l/xKptnBZuOPleOj6bYOaFNTYJnfpTNGFR2KQ2C4t9wXaUas5lcdwP4D0vsWK9cBbNz4Trfdas/1cJGfjcJ7BduExseTaaW5/Q==","RV9+21joXNvurtRQ82MRdA==.u1hMZKPGK1H5LPaE.ui7Ek/zxnhuTXEWvQ/ffTg95T9RGUdv1XT52KYyI8E0SLs6Bt8okGxFbeFzFGA3MMnUd3gCYBj2DBxSo+vLwn21cOI0KQq37uTp2fw6g","cQa0h/Hffsfl2yzgXWzm3w==.0czta2qq4vp2oH+V.A8ENBq3Dm7b7ozYUKbQEcEkaqLNesTR7db3Ks8f4ALMCnCG28EX6pjhDGb4GzFoEB78sJPOYARzB5vCW3VlyQN6boxJy691xsNMuCmr0wA==","DdWquw/TRdNDLTKjq44osg==.v5OMsQkX2Nf9zwea.XL8bBrrEmZBmxTuiqqDLHA42PFXCBJvxiQQVf5jatR6oQjtaznkAtUMiD26wAQ1K/SPCVVJg7I6ZPP07yaDqPEEphpikNUkFpgAX5Nw=","uP0TDmjRDt0y4C0IHYPUug==.25xnduWZOxHFJzIR.2dd9h+a3TsmDWurpI7CGciV59wQbZnvBOKn3yPxTYtnSe707qm0kMDodoo8B568AJMyyeKudukahv86nKAgGluq7NIJkt0SBnJo=","uslV7tgSoogxUHxyKw7/AQ==.igqnmKnB7h65TBFi.s6et8AK09CPnj6zEJxJfb9QiH2pUEf6jYwIQv7vIiknZe8qUNZtbq81ghmFGXPPCKe0GoLXHeQWf3OS+FlHNa4YyyLShAigK+T3jJQ==","oqIO8D9irp6h0PbHcGj21g==.9XfoQGBJ2FHgGB3E.LKBIdYMG6q4OOLeCI6B4Kog6r97iknq9hnBh8nZOeF8OXdyuOYtZG3k9TtM9Ec+rt00Tzrc6toCP34zbaRM1wFpntKTV","3iS2L3PND9WwXC7mdjYZmQ==.daoGyT9DHteH4TML.e1jKW3Vex3sF8e0pRQ3xbJHyHX0RO2luk0QurXuQmkDK84lLtxbAgtQxDDTKxDQ8OGLhLiwMRnQ6fVFXdoHau1QZaqQ9ujJE2kyhlQ==","wWlKJQsHMQtvxn0ppX9HMw==.tUjLo2aM0ERHfepm.SAvkwmaoMFyDSoa27K7Di5zmLGAvjDeKOV3wCllSW98+AN9+8ERVtLlTym/OyLqdVw/iC6wp5R+VOgpN/SZq00pM4g5nHvi4Jg==","vWVKVdkXfdHqjlRGigjlvw==.oTLX1HrYIHAY5xCg.0Ar/MdbOBAeuHhvPXrywaK2db/iOfgToRZTB+U+ce+8VH4Ts+ApgTXIJAptC0GxN9J2iNxpOeszgCpnr1F+W+Leh9i0mEck6BlmB1Q==","hq8MhDgphT/DLbPk5YDD8g==.aAe5uMK6oJqUKzkI.kC/L/aMdS3pMudS6BIqD+6+/itm0tV67KDlITT2rgtUz1nxpO1Y/AuiIp7pZ6wTb36BtETm4mg8DKuZMX2fBbK9ppmKl2pw8a+nt","PG19EiDJrHgghPPz7bwg2g==.GLg7U2EXCr6IfmAk.r3VQN07LPbHX9mxByum+6AF2wgwWnY98usd1wWJwIkVpWjYoMvEUA5yuOk1dUZG6Q35qNKN0VbcJ57edlj/K+u/9t+JZEh2bzA==","J/fqtaoS3WxfYonMbvJgGg==.1UKdD5kAfZ378NF2.68BZNP/mnyyvZmlDEEe04nlToXoqdmvtZfICkfSsxPDJH9SGjcCubeI4LCA8ocmDOSQZpl1Ia1gl4qFUe4MUVKEtg5V+nVjCwhCZKo4=","ZIZwqYJRx1DMKbivaPtmqg==.nLRGfEIACkJ+4kFp.7P0NWz87NPT11OxqnYl3MxGg6QNY/gR40ZsuelWbgnh35863UGc5r1mYiEJ7yu9K0J+ZSGwpSMQQxwkRO+sepUcRSXknnqSoNtROoftOQq0=","azHXmLmapmHeZZA53jJ+jQ==.2PMJUo2tZx9PAPxm.kMC+xoNio9l2y5cXOHCb4hii2OSJuM28RWvvtJdVB54+r1GgiDyfJi6oiyKjo4Clc4AiyxDe/wgQj/8MtWQ7Aq1NOsmXXHdbcw==","7BpI5QVXKcdlCJ4+MqyLmw==.KIvxxCuAweYttfdb.I80bMOTqCHMXdmAJMc6L6D80mKuZYEG2dzcs8iZvDGXd7SG4wKyNfzhFo8AYvZjMUFjdAvA3Y1rx4SY06fPBvzRgREFEAzEL26Fa","nUfe/CVG8Qf+iPm29w9vrg==.dUncIcCcItNjeBHV.VTfN+1qNb96v7OnHpci787cZoJo67d2pD1inZAGD0qaU1uhSvpYodOKDbhG3b83jfhr/StVbel6vQ+RCUslaZdJZYXMYg5X8D2slavECgQ==","vW1cmPfPg3Bx6zhJLWIiIA==.mXtWOsj0UFA2+/XG.DNPuMSnYC9pCYUVVk/dNyfT64RQSFj9vZxEkfXdzXY24FJ147CmHs/ie9hpsJYiDR31ZFe7zsUd9eCIJh/+F3GXefeXxvf7DFJA3URZPow==","NWPZJBZ9OLRmVgbVKhU4xw==.xAlRh9HF+FnAHR09.0r1BfdU0aOWZeMq6hJUOVScLFavPH5rrrEJtohUqg6dlYuIkG3aaJ0c9AczXDgSLw6OZKcxh5TSSYZpq4ak9rcFzfpuvmNgX7WsG8yw=","Ew1NgluAOcKU+W7t2wYZog==.UyB48hNrS18WUn0v.fSgsiMvXapzpYvciB8VmDv4PhCm4EGK0pxXMOHMK7ZIBnryNVjdFUCezVi9WllgM1vlUj5KqhVqmnNgR87ZOiT7Asvk8HgL7mzPm2xwv","GKDVi6MyTgVLvfJKuVmvrA==.6oN0ctWGdcWdhfOo.21ss+5u2xoCBSw98hEk2wId9nh/0Kfvkz1eqajp+dUk4U5PwqxGrYikkJeOtz5JI4CD+s5TgP7M0P5FqSss7NuoC8Y6Lx++FinNjJqba","YEv/VT2NDfW4CFCA6PwPqg==.TIS8yQtd8bufN8S3.xViRukbgIWlnPZekDVjVpwo1AXYxXwJ1eR4S/2JCM8Qdm9Mof36DMvQP7eUmwYFYK+I7HzUjuPeNNwpener6dxzryjd6I2PjjDKdPL8=","KZcsMUYL7aKOq8GBP4P9qg==.aCHRCn8vUN85WXAK.GU8HltKTvpF95YSm1CvwUVnNmRdrYhJM8tT0h6s/t5orAxrKcnYew32Ok9WysyN8TNgW29SnqFIOF7S4qUeYC6A3ZooZiuKTqPCArQ==","TQRFRIG6KWU1mF6T701QjQ==.xy0VZtwbKK6LbNHq.7OAmiqn3V/kz9CTmwipvZPRbtz5TSEDfSQzk0Ikit0zPf0gOXkmJTZ1mQsbQFaPsgvpNYOyUxMqj88h/LUh95iFzF5gIo8he","GarxF06a7yLNCzxWC9npjA==.btoqduMkOWlfukT0.ElG/Fyx7fBDN7alhAL26/mHYipzd8PttWFwyj2UL/1EudV1oLEyeWXIdAgf1qiRUwZugeYA/+lM6x7SM/6CX8KYqqkgKWwgPhAr2KiwknA==","yN0k4GHoI+I3ggenT47D3Q==.+61pZ5dYuYftKhMX.RS6FEIM5Mqdwz2bkwVS6Hm2SuiwoNB8bplm8JG59tM3itnNEf+HToHzaVVdlMMfCBfbisYSl6xTsW5WCAw9dE+QnYVPWYb8tAhlG/NeX","Nekv3F3dQ18GDwvB1noWNA==.g0octGNVbzBW0Ta6.DnfEcFq87uwNFiU4AFIauwp2nqjz6gxLRkJc2sBMEI9okOE9f7ibtPXVW1Th9iTHtKxLRcP3zim517KnLS5NgGv5hfK6T+rKlauHahqDpA==","Qh93UJ/zxalESz2xy/Krpg==.QSWvP28RUN3uzCve.7kaAXsBjvhViwleEBJvMezT5sAnlAoxT7OnuUGilz6Q4IXyh0G3CBDkO9E8FD5Q2cjt/fqmL2Mng83Mzzxpph9j1jVzp1/XL","9An6r9NrR4HdhguLmMtfrw==.jeVFfz6759i0GTpg.TdeTuxYOzTYHP5SfUJhoE9l1PtmKDPgOB5+/tk7PrNwm6UFFeEbSyL3XcsuhdsTRrzDUBG585/fL3RIecJ8ZaqmOg5dQEPGSda96mp8=","PQknhDjrgY5MtzhVRFgofg==.lReVGnoZYCzSMIxJ.5abyk4hx7AB0weu+wimB7mJdqaEUvm0IUl2yG200Ak5Fw20aZ/HuxDbFFPKd80bSwMZ4/vtCgsxSwaBs27sGIj1vzE6eERplI2nLY6Y=","/ITVElyKzcsw5/63kMMdtA==.rUYhSgBdV/MRppAx.VcMyz2F/44d2iym0VQ+D06im6lzK6NV3x3rO8zbbRjnXz7Uztst2hktDvLfUl1obHeox96OEVogWUljqEEm0AMPwVsXtC+KTC5nxbKsD","HLjury7gWA8I/zbYAw64nw==.JgSeX157PelBgUA/.HEL6X4wHLlL89sY9AvY8Y6CEjhGNgbtm3raQyEyCDOcFeUX0rhstNM7NQd2aefc0Qc1lw3XjKRq3mgFz0cq6EHTf7MhPrGYY","TBapvaQIj6Q40u1I7+agkw==.ttAnQUjTsJYbJm3v.Ie+kWt0itp3OIZeW5JAFyLDT/qxjWDZry7EE2vTyctQwoZ5GCmLa/3V02aFemsL5UXgf7r2vGgc0ABzYRUxvc+SL5D1tLXTGYywI61KB2g==","XZ4UQdVqdXiH6Piy6CT66g==.68kjiycPVT5b9yyK.eD3/EOegkLFSVV1WvOtxvSZKDqXQsGUq2fJpNGhqyeuCB4H9vnp5N7a7hCNz3OXyCeJuIAj2CLpH7wfOo7t8zTo4wBjDVcxduTJQucjs9AI=","Y6crJ77SIsXjvj53LPqiAw==.3qRfMNqH+eV/EJlZ.exFbJ4UBltRiiOJn9riV/rndYyw60AEeGYAY1xt3I0BYwzhu2VC+Nf6iRt0Twv0pfhRFOFsDnAf+dvNugLXHsj+E/Q02ajsaP3HukB/N","pfXTnrIT+DRA/YjFE1updw==.OhbIcg/a7Rzo0E0Z.misSjLUT11EaXXIiT8+DeTnQ3/sYQOq4Ve1wPYdoofta+brYJqIrV1KWKLU5SxgeKbRmLHp7W5T8Qb2PcFXkMS6PpYZEpRXmcYA=","aQTP+d8crcSYbG8ATluABQ==.SpSgf180LTTiupLT.U9GUO52qMYlZofnb27iwb+KEBiN1c3RlAnTh/2FeDQKXtuXTZmgVrjAm4COOyXmDN8ylGMLfXgQPHD0OLz6sHBoG8qLUf2XkHRC/iRJqgw==","wQ7kh/oBo2IlI93usgNFQw==.JwJhiioLpmC0YSDB.WuSUlNgsSORWlu4ciY83F0d+gx5uIBs8OitmP+97Gkfw1FFyKTqphtjxPkpbK6mn6/6N4fbqScRGZXKJ8CqToy2bVuyEuPykCAbM+lF7OvE=","pJHNDKb0fpegahT7hMV3UQ==.u6eMeYjH4nyF2lw/.ccIZCcJjyFBuOxdEcFDJS/cvLJSgHcaR6kIlMtrCK06jsxVj3KQr2onlokw9DwwWG8L0f99rMnrwgFSu5e0NP4dgLOUEvbDj+HTHSw==","SdJu5BJkiBItIsZHIeJ0qw==.Rhpj5/DpSbLoBshT.Gv4NDCwbcqp3stPtDJvOij3MjkSazVrNa3yG2HXM/nNsmZi95q/2ETBTxfSq3xeBy5Vmb/BXsnb23QHW+2enzYB3mFIJNjBZGg==","ZUYx9QtTKrr/5cV+ioi40Q==.TSVtAnqXL+fPTuT4.2PUZ7mhICVGxIsdu+sKwxDKoa/prv2uzS+2bor9ixQE7+Kr1vGBIDNIFpOtqEszcWOosIxNySa2LK0Yz03rsJGlGESP2JmYYC/Y=","YzDJ9lyanQcp6JNwcISMPw==.dIth3iPx/0+kYPH5.Wrrd2zjMlPaJAGNP8AaiwszdLO4MmJ+VkjRdZ3jYf0jx/uiQrvTEZifst+0e5qT1WH95oUH+9eMAPm3vWszW/oqn5Baf4/lj2Sef","bvJi9GkZ2o0LaY8FXyS3xw==.iNHraHgTLLJ4lDEO.cdzr2zOdUjw+jeCNnFdbHkzBsXIxYB2zdQFwWF9LR9bclnRyakLTqBZzF7X9logiQg+LFR2Kiz3y/eQcWgEZBlFU24mwDYJuU78ZC83m7vOD","SPoCQfPc5kk/LyDtVE7PnA==.Ga+PvbaETxajLHQ2.qJ8PPm0FBfxoIMN13cd9v/5SlsyqQsWKJsK2md5i8poJFAEx3fxiMq3jNIR4BHC+crv7Fxh9THOYVo+Ihs4g6TFREl1QtlG1","6K6wSa51Xy1wtRnT1bq9HA==.wMlEMRaWT40j7VRR.IcUZBXnM8LtZ2ydzIhTuaFM9l04gBU2yjBObWkWQxV1Hk45pI9RC6e+O3nwz7lrwL7aM3b+x/mIFaDnQHlsFsawHSssXNYu+JLzFYR0=","UNRP15N8Hyfqv0EKjHcb7Q==.RIrKomazwWIHAc5Y.uNHYCQG5GBOPCIZaVbIEKDxrrRIo2M4WLZlHlP7fiqlV6J3eYo909koEZpZ0CRImEfuXUmt+xyJg2FXaldcfQbptwkmuDJcRUv812f5K","5SFCHtKrRcYd76cHNfw4HA==.rvza10uFwBUF4Ngm.LdA5uf9WnYyvMdSQZzjhp3/9MwVke10sYOQYF/RShZ4A/rX9Z6Nv4l4GG68/UFDqbSaZaQ/WUe6ced7Kk8fNekSf7VwWXs4po8kvViM=","vsJ5B+yPBh40CJQV7RBY7A==.hnGOboaCTCPD31Dx.hqfpQM99NKWn4fPuaAJe+oRTyJyKVLawxhc3m1z5VpS1+96b7LBSuxzdxSmjvDxQRIYwlhFL6orbzWy4s10DzXrq7qTjUNONDbO4","+76tEFwmovOyQY7svrkmeQ==.PXdeGlLhOfb1H53Y.G1e/+DDCH1YfJByzsFtJxLyW7AP3JY8XVQgrRhS8YjTmjLe8IcqrFFLjZcL+hKolELOjkT8oaQpdNaqyCkh3+q9/H330d28JLueD7w==","uHDRhAXr1BgddRHBujBCPw==.M/reqM7TqrXbw7XL.08cMrLOXmoAFuJXQpa0pT26/rGKtrTcSL4vJ+FEEs+PeQLiA8ikYGMsuVjZEYbXsPVfYem0kgWDyfaRG6/D2Q/2v6hu4dow26sNR","lhkum6RNkA9E5d1r52f6lA==.+ivXku/4XEISSY9W.AX7/jXT8Klbovwmytr3L2a6ToHaefn0b3o3WbzF1hOCJoPYTEL4zfA9r8k5sfIAzcopjCbMcWu25QY7FB13KGWTw+g6BDWBGQA==","qfpTywNT9ANbEZdfdMVdpA==.vrnc6BhtGCX+hqS4.DWVKYWGuNMUzZkwGc6Os8I0FWkUjSajddZ9A/TR4GBUmvS76fV/epvEjI+klRI52KiagmxR+VmkprG33IPunGb3oer5bbQyRlOwRpfAY6Maw"]};
+const SIGN = "data:image/png;base64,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";
+const QRM = ["000000000000000000000000000000000", "000000000000000000000000000000000", "001111111011100100111110111111100", "001000001010011100110000100000100", "001011101000111100101010101110100", "001011101011011110010000101110100", "001011101001100011111100101110100", "001000001000010010101100100000100", "001111111010101010101010111111100", "000000000011110001110100000000000", "001011011100100010011000100101100", "000100110000110010111100111000100", "000100101101000110110010001011000", "000110000101101110100110011000100", "001001101010001101010010000110000", "001010100001101111111100100011100", "001001011101110010001110101011100", "000100010011010010000100001001000", "000010011011010010101000011101000", "000010100010100001000010010111000", "001010111100001111111010111010000", "000011000010100110110001000010000", "000101101011110111110111111110000", "000000000010011000011110001111100", "001111111010011010101110101101000", "001000001010011111000010001100100", "001011101000100000010011111011100", "001011101010011001000001001100100", "001011101010111100000101010010100", "001000001001000100100110011101000", "001111111010111001001110010101000", "000000000000000000000000000000000", "000000000000000000000000000000000"];
+// সদস্যের কোড দিয়ে তাঁর কার্ডের তথ্য খোলা (কোড সোর্সে সরাসরি রাখা হয় না)
+async function cardOpen(c) {
+  const k = cd(c);
+  if (!k || !window.crypto || !crypto.subtle) return [];
+  const u8 = (x) => Uint8Array.from(atob(x), (ch) => ch.charCodeAt(0));
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(k), "PBKDF2", false, ["deriveBits"]);
+  const u = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: u8(CARDS.s), iterations: 200000, hash: "SHA-256" }, base, 384));
+  const tag = btoa(String.fromCharCode(...u.slice(0, 16)));
+  const key = await crypto.subtle.importKey("raw", u.slice(16), "AES-GCM", false, ["decrypt"]);
+  const out = [];
+  for (const b of CARDS.b.filter((x) => x.startsWith(tag + "."))) {
+    const p = b.split(".");
+    out.push(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: u8(p[1]) }, key, u8(p[2])))));
   }
-  async function look() {
+  return out;
+}
+async function rosterFind(c) {
+  return (await cardOpen(c)).map((m) => {
+    const dep = ROSTER_DEP[m.no] || {};
+    return { n: m.n, no: m.no, t: sum(dep), d: dep, dd: {} };
+  });
+}
+function card() {
+  return `<div class=lk><h1>সদস্য পরিচয়পত্র</h1><p class=m>আপনার গোপন কোড দিন।</p><div class=f><input id=cc placeholder="গোপন কোড" aria-label="গোপন কোড" autocomplete=off><button data-a=card>কার্ড দেখুন</button></div><div id=cr aria-live=polite></div></div>`;
+}
+const pic = (src) => new Promise((ok) => {
+  const i = new Image();
+  i.onload = () => ok(i);
+  i.onerror = () => ok(null);
+  i.src = src;
+});
+// ব্যাংক কার্ডের মাপ (৮৫.৬ × ৫৪ মিমি), ৬০০ dpi
+async function cardDraw(m, back) {
+  const S = 2022 / 428, W = 2022, H = 1276, F = '"Hind Siliguri", sans-serif', G = "#d6b56d";
+  const cv = document.createElement("canvas");
+  cv.width = W;
+  cv.height = H;
+  const x = cv.getContext("2d");
+  x.scale(S, S);
+  const bg = x.createLinearGradient(0, 0, 428, 270);
+  bg.addColorStop(0, "#126b50");
+  bg.addColorStop(0.45, "#0b4938");
+  bg.addColorStop(1, "#04170f");
+  x.fillStyle = bg;
+  x.fillRect(0, 0, 428, 270);
+  x.strokeStyle = "rgba(214,181,109,.16)";
+  for (const r of [60, 100, 140, 180, 220]) {
+    x.beginPath();
+    x.arc(428, 270, r, 0, 7);
+    x.stroke();
+  }
+  const text = (t, px, py, size, color, weight, align) => {
+    x.font = `${weight || 400} ${size}px ${F}`;
+    x.fillStyle = color || "#fff";
+    x.textAlign = align || "left";
+    x.fillText(t, px, py);
+  };
+  if (!back) {
+    const logo = LOGO ? await pic(LOGO) : null;
+    if (logo) {
+      x.globalAlpha = 0.08;
+      x.drawImage(logo, 118, 62, 180, 180);
+      x.globalAlpha = 1;
+      x.drawImage(logo, 18, 14, 46, 46);
+    }
+    text("QUBORA", 74, 36, 23, "#f6dc97", 700);
+    text("সদস্য পরিচয়পত্র", 74, 55, 14);
+    let size = 26;
+    x.font = `700 ${size}px ${F}`;
+    while (size > 14 && x.measureText(m.n).width > 280) x.font = `700 ${--size}px ${F}`;
+    text(m.n, 18, 150, size, "#fff", 700);
+    x.fillStyle = G;
+    x.beginPath();
+    x.roundRect(18, 162, 92, 24, 12);
+    x.fill();
+    text("QUB-" + String(m.no).padStart(3, "0"), 64, 179, 15, "#06281e", 700, "center");
+    text("মোবাইল: " + m.ph, 18, 214, 15);
+    if (m.bl) text("রক্তের গ্রুপ: " + m.bl, 18, 237, 15);
+    const n = QRM.length, box = 100, qx = 310, qy = 132, u = box / n;
+    x.fillStyle = "#fff";
+    x.fillRect(qx, qy, box, box);
+    x.fillStyle = "#000";
+    QRM.forEach((row, r) => [...row].forEach((v, c) => v == "1" && x.fillRect(qx + c * u, qy + r * u, u + 0.05, u + 0.05)));
+    text("স্ক্যান করুন", qx + box / 2, 250, 12, "#fff", 400, "center");
+    x.fillStyle = G;
+    x.fillRect(0, 262, 428, 8);
+  } else {
+    const icon = (d, py) => {
+      x.save();
+      x.translate(20, py);
+      x.scale(20 / 24, 20 / 24);
+      x.strokeStyle = G;
+      x.lineWidth = 2;
+      x.stroke(new Path2D(d));
+      x.restore();
+    };
+    icon("M4 6h16v15H4zM4 11h16M8 3v5M16 3v5", 22);
+    icon("M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12zM12 7v4", 80);
+    text("যোগদানের তারিখ", 50, 34, 13, "#f6dc97");
+    text("০১ জানুয়ারি ২০২৭", 50, 56, 16);
+    text("বর্তমান ঠিকানা", 50, 92, 13, "#f6dc97");
+    text("গোহাইলবাড়ী, শিমুলিয়া, আশুলিয়া, সাভার, ঢাকা", 50, 114, 16);
+    const sg = await pic(SIGN);
+    if (sg) {
+      const h = Math.min(52, (130 * sg.height) / sg.width), w = (h * sg.width) / sg.height;
+      x.drawImage(sg, 340 - w / 2, 196 - h, w, h);
+    }
+    x.fillStyle = "#fff";
+    x.fillRect(270, 198, 140, 1);
+    text("সভাপতি", 340, 216, 13, "#fff", 400, "center");
+    x.fillStyle = G;
+    x.fillRect(0, 236, 428, 34);
+    text("“একসাথে সঞ্চয়, একসাথে সমৃদ্ধি”", 214, 258, 15, "#06281e", 700, "center");
+  }
+  x.strokeStyle = G;
+  x.lineWidth = 2;
+  x.strokeRect(1, 1, 426, 268);
+  return cv.toDataURL("image/png");
+}
+// সামনে ও পেছনের দিক এক ছবিতে: মোবাইল ব্রাউজার দ্বিতীয় ফাইল আটকাতে পারে
+async function cardJoin(urls) {
+  const [f, b] = await Promise.all(urls.map(pic));
+  const cv = document.createElement("canvas"), gap = 80;
+  cv.width = f.width + gap * 2;
+  cv.height = f.height + b.height + gap * 3;
+  const x = cv.getContext("2d");
+  x.fillStyle = "#fff";
+  x.fillRect(0, 0, cv.width, cv.height);
+  x.drawImage(f, gap, gap);
+  x.drawImage(b, gap, f.height + gap * 2);
+  return URL.createObjectURL(await new Promise((ok) => cv.toBlob(ok, "image/png")));
+}
+async function cardShow() {
+  const c = $("#cc").value.trim(), o = $("#cr");
+  if (!c) {
+    o.textContent = "কোড লিখুন।";
+    return;
+  }
+  o.innerHTML = "<p class='empty spin'>খোঁজা হচ্ছে…</p>";
+  try {
+    const ms = await cardOpen(c);
+    if (!ms.length) {
+      o.textContent = "কোড মেলেনি।";
+      return;
+    }
+    await Promise.all([400, 700].map((w) => document.fonts.load(`${w} 16px "Hind Siliguri"`, "সদস্য")));
+    let h = "";
+    for (const m of ms) {
+      const two = [];
+      for (const [back, label] of [[false, "সামনের দিক"], [true, "পেছনের দিক"]]) {
+        const url = await cardDraw(m, back);
+        two.push(url);
+        h += `<h2>${label}</h2><img src="${url}" alt="${E(m.n)}: ${label}" style="width:100%;max-width:428px;border-radius:12px;display:block">`;
+      }
+      h += `<div class=f><a class=cdl download="QUB-${String(m.no).padStart(3, "0")}-card.png" href="${await cardJoin(two)}">ডাউনলোড করুন</a></div>`;
+    }
+    o.innerHTML = h;
+  } catch (e) {
+    o.textContent = "কার্ড তৈরি করা গেল না। পেজটি রিলোড করে আবার চেষ্টা করুন।";
+  }
+}
+async function look() {
     const c = $("#mc").value.trim(),
       o = $("#mr"),
       bs = Object.values(PUB.m || {});
@@ -3495,7 +3656,7 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
           } catch (e) { /* এই ব্লবে কোড মেলেনি: পরের ব্লব চেষ্টা (ভুল কোড = স্বাভাবিক) */ }
         }
       }
-      if (!rs.length) rs.push(...rosterFind(c));
+      if (!rs.length) rs.push(...(await rosterFind(c)));
       if (!rs.length) throw 0;
       try {
         const cb = $("#mrm");
@@ -4249,7 +4410,7 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
 
   /* ===== Language: Bengali / English (display layer only; stored data is never changed) ===== */
   const EN = {"অনেকবার ভুল হয়েছে":"Too many wrong attempts","সেকেন্ড পরে আবার চেষ্টা করুন":"seconds, then try again","এরপর অপেক্ষার সময় বাড়বে":"The waiting time will now increase","ডাউনলোড করা যায়নি, আবার চেষ্টা করুন":"Download failed, please try again","জানুয়ারি":"January","ফেব্রুয়ারি":"February","মার্চ":"March","এপ্রিল":"April","মে":"May","জুন":"June","জুলাই":"July","আগস্ট":"August","সেপ্টেম্বর":"September","অক্টোবর":"October","নভেম্বর":"November","ডিসেম্বর":"December","জানু":"Jan","ফেব্রু":"Feb","সেপ্টে":"Sep","অক্টো":"Oct","নভে":"Nov","ডিসে":"Dec","ঋণ":"Loan","জন":"members","নং":"No.","আয়":"Income","কোড":"Code","খাত":"Category","জমা":"Deposit","ধরন":"Type","নগদ":"Cash","নাম":"Name","বছর":"Year","মাস":"Month","মোট":"Total","অমিল":"Mismatch","ফেরত":"Returned","বসান":"fill","মেনু":"Menu","লগইন":"Log in","চলমান":"Ongoing","চাপলে":"","চার্জ":"Charge","তারিখ":"Date","দেখুন":"View","ফাইলে":"File has","বদলান":"Change","বাতিল":"Cancel","বিবরণ":"Description","ব্যয়":"Expense","মুছুন":"Delete","মূলধন":"Capital","লগআউট":"Log out","সদস্য":"Member","অবস্থা":"Status","অর্জিত":"achieved","ত্রুটি":"error","লাভ":"Profit","সবাই":"Everyone","নিট ফল":"Net result","পরিমাণ":"Amount","প্রকাশ":"Publish","বকেয়া":"Due","ব্যাংক":"Bank","মিলেছে":"Matched","মূল ঋণ":"Principal","উত্তোলন":"Withdrawal","প্রিভিউ":"Preview","ফিল্টার":"Filter","মোট আয়":"Total income","যোগাযোগ":"Contact","অ্যাডমিন":"Admin","আমার জমা":"My deposits","ঋণ চার্জ":"Loan charge","খালি ঘরে":"In empty cells","গোপন কোড":"Secret code","ছোট করুন":"Collapse","জমা বাকি":"Not yet deposited","দিতে হবে":"","প্রকাশিত":"Published","বিনিয়োগ":"Investment","বিশ্লেষণ":"Analytics","যোগ করুন":"Add","সংরক্ষিত":"Saved","সব মুছুন":"Delete all","সম্পাদনা":"Edit","হাতে নগদ":"Cash in hand","কোড লিখুন":"Enter the code","তারিখ দিন":"Enter the date","বকেয়া ঋণ":"Outstanding loans","মূলধন দিন":"Enter the capital","মোট ব্যয়":"Total expenses","মোট মূলধন":"Total capital","মোট সদস্য":"Total members","কোড মেলেনি":"Code did not match","ড্যাশবোর্ড":"Dashboard","নিষ্ক্রিয়":"Inactive","পাসওয়ার্ড":"Password","প্রকৃত আয়":"Actual income","ফেরত মূলধন":"Returned capital","মোছা হচ্ছে":"Deleting…","মোট সঞ্চয়":"Total savings","খোঁজা হচ্ছে":"Searching…","প্রকাশ করুন":"Publish","প্রধান মেনু":"Main menu","ফাইলটি সঠিক":"This file is not a valid","ব্যাকআপ নয়":"backup","ব্যাংকে জমা":"Deposited in bank","মাসিক ব্যয়":"Monthly expenses","সদস্য মুছুন":"Delete member","আদায়কৃত মূল":"Principal collected","আমাদের সমিতি":"About our society","ঋণ চার্জ আয়":"Loan charge income","ঋণ রেজিস্টার":"Loan register","কোড তালিকা":"Code list","জমা দিয়েছেন":"Deposited","প্রকাশ হচ্ছে":"Publishing…","প্রকাশ হয়নি":"Not published","বিনিয়োগ আয়":"Investment income","বিপজ্জনক অংশ":"Danger zone","মাসিক সঞ্চয়":"Monthly savings","মূল ঋণ আদায়":"principal recovered","মেয়াদ (মাস)":"Term (months)","মোট ঋণ বিতরণ":"Total loans disbursed","মোট তরল অর্থ":"Total liquid funds","সঠিক হার দিন":"Enter a valid rate","সদস্য খুঁজুন":"Search members","সদস্যদের জমা":"Members’ deposits","অ্যাডমিন লগইন":"Admin login","আপনার মোট জমা":"Your total deposits","এই ব্রাউজারে":"in this browser","জমার তালিকা":"Deposit list","বকেয়া মূল ঋণ":"Outstanding principal","ব্যাংক লেনদেন":"Bank transactions","ভিন্ন কোড দিন":"Use a different code","লাইট মোডে যান":"Switch to light mode","সংরক্ষণ হয়নি":"Not saved","সঞ্চয় লক্ষ্য":"Savings goal","সদস্য মুছবেন?":"Delete member?","সব ডেটা মুছুন":"Delete all data","হালনাগাদ করুন":"Update","আদায়কৃত চার্জ":"Charge collected","ঋণ চার্জ আদায়":"Loan charge collected","চলমান বিনিয়োগ":"Ongoing investment","ডার্ক মোডে যান":"Switch to dark mode","ফেরানো যাবে না":"This cannot be undone","ব্যাকআপ ফাইল":"Backup file","সদস্য কোড তৈরি":"Member codes created","আগে ব্যাকআপ নিন":"Take a backup first","একটু সময় লাগবে":"this may take a moment","এন্ট্রি মুছবেন?":"Delete entry?","চার্জের হার":"Charge rate","ট্রাস্ট সোসাইটি":"Trust Society","প্রতিষ্ঠান/পক্ষ":"Institution/Party","বিনিয়োগ সংখ্যা":"Number of investments","ব্যাংকে মোট জমা":"Total bank deposits","সঠিক পরিমাণ দিন":"Enter a valid amount","সব ডেটা মুছবেন?":"Delete all data?","অ্যাডমিন প্যানেল":"Admin panel","নতুন সদস্যের নাম":"New member name","পাসওয়ার্ড বদলান":"Change password","প্রতিস্থাপন করুন":"Replace","ব্যাংক ব্যালেন্স":"Bank balance","জন সদস্য, মোট জমা":"members, total deposits","পাতাটি রিলোড করুন":"Reload the page","পাসওয়ার্ড বদলেছে":"Password changed","পাসওয়ার্ড মেলেনি":"Password did not match","ফিরিয়ে আনা হচ্ছে":"Restoring…","ব্যাকআপ":"Backup","সব ডেটা":"all data","ডেটা":"data","আপনার গোপন কোড দিন":"Enter your secret code","ঋণ / বকেয়া সংখ্যা":"Loans / due count","এই সদস্য নম্বর নেই":"No such member number","চলমান ও ফেরত মূলধন":"Ongoing and returned capital","ডেটা পাওয়া যায়নি":"No data found","ব্যয়ের পরিমাণ দিন":"Enter the expense amount","সদস্যরা প্রতি মাসে":"Members deposit","কমপক্ষে ১০ অক্ষর দিন":"Enter at least 10 characters","পাসওয়ার্ড আবার দিন":"Re-enter password","পাসওয়ার্ড সেট করুন":"Set password","বিনিয়োগ পোর্টফোলিও":"Investment portfolio","মাসভিত্তিক মিলকরণ":"Monthly reconciliation","মূল ঋণের পরিমাণ দিন":"Enter the principal loan amount","মূলধনের তুলনায় আয়":"Income vs capital","সমিতির মোট তরল অর্থ":"The society’s total liquid funds","ঋণ ও বকেয়া বিশ্লেষণ":"Loans and dues analysis","নিট উদ্বৃত্ত / ঘাটতি":"Net surplus / deficit","মাসিক সঞ্চয়ের চার্ট":"Monthly savings chart","মূল ঋণের আদায়ের হার":"Principal recovery rate","সবার পেজে বদল দেখাতে":"To show changes on everyone’s page, press","এখনো কোনো এন্ট্রি নেই":"No entries yet","ডাউনলোড এখানে চলছে না":"Downloads don’t work here","নাম খালি রাখা যাবে না":"Name cannot be empty","ব্যাংক ও নগদের অনুপাত":"Bank to cash ratio","মেয়াদ ১ বা ২ মাস দিন":"Term must be 1 or 2 months","একই কোড একাধিক সদস্যের":"Same code for multiple members","দুটি পাসওয়ার্ড মেলেনি":"The two passwords don’t match","বাকি সদস্যদের কোড তৈরি":"Generate codes for remaining members","বার্ষিক আর্থিক রিপোর্ট":"Annual financial report","ব্যাংক ব্যালেন্স ও নগদ":"Bank balance and cash","অ্যাডমিন ডেটা লোড হচ্ছে":"Loading admin data…","অ্যাডমিন ডেটা লোড হয়নি":"Admin data failed to load","এই কোড অন্য সদস্যের আছে":"This code belongs to another member","ডেটা প্রতিস্থাপন করবেন?":"Replace data?","বার্ষিক সঞ্চয় লক্ষ্য":"Annual savings goal","মাসিক আয়-ব্যয়ের তুলনা":"Monthly income vs expense","সাইডবার ছোট বা বড় করুন":"Collapse or expand sidebar","কোনো সদস্য পাওয়া যায়নি":"No members found","তথ্য এখনো প্রকাশিত হয়নি":"Information not published yet","বর্তমান সব ডেটা বদলে যাবে":"All current data will be replaced","বিনিয়োগের বর্তমান অবস্থা":"Current investment status","ব্যাকআপ থেকে ফিরিয়ে আনুন":"Restore from backup","মাসিক আয় ও ব্যয়ের তুলনা":"Monthly income and expense comparison","ঘর থেকে বেরোলে সংরক্ষণ হয়":"Saves when you leave the field","প্রকাশ বন্ধ":"Publishing blocked","একই কোড আছে":"same code exists","এই অংশ শুধু অ্যাডমিনের জন্য":"This section is for admins only","কোড অ্যাডমিনের কাছ থেকে নিন":"Get the code from the admin","প্রতি মাসে সদস্যদের মোট জমা":"Total member deposits each month","ডেটা সঙ্গে সঙ্গে সংরক্ষণ হয়":"Data saves immediately","পাসওয়ার্ড দিয়ে প্রবেশ করুন":"Log in with your password","মুছে ফেললে আর ফেরানো যাবে না":"Once deleted, it cannot be restored","নতুন খালি ডেটা দিয়ে শুরু করুন":"Start with new empty data","নাম বা সদস্য নম্বর দিয়ে খুঁজুন":"Search by name or member number","উপরের ফর্ম থেকে প্রথমটি যোগ করুন":"Add the first one from the form above","নতুন পাসওয়ার্ড":"New password","কমপক্ষে ১০ অক্ষর":"at least 10 characters","প্রথমবার: একটি অ্যাডমিন পাসওয়ার্ড ঠিক করুন":"First time: set an admin password","ঋণাত্মক বা ভুল সংখ্যা দেওয়া যাবে না":"Negative or invalid numbers are not allowed","ফোন, ইমেইল ও ঠিকানা শীঘ্রই যুক্ত হবে":"Phone, email and address coming soon","ব্যাকআপ ফাইল থেকে ফিরিয়ে আনতে পারেন":"You can restore from a backup file","এই সদস্য ও তার সব জমার তথ্য মুছে যাবে":"This member and all their deposit records will be deleted","এখন পর্যন্ত নথিভুক্ত তথ্যের সারসংক্ষেপ":"Summary of data recorded so far","আদায়কৃত মূল ঋণের চেয়ে বেশি হতে পারে না":"Collected principal cannot exceed the loan","ফেরত মূলধন মূলধনের চেয়ে বেশি হতে পারে না। লাভ":"Returned capital cannot exceed capital. Enter profit in the","ঘরে লিখুন":"field.","নাম ও কোড বদলান, বা সদস্যকে নিষ্ক্রিয় করুন":"Change names and codes, or deactivate a member","জমা অথবা উত্তোলনের যেকোনো একটি ঘরে পরিমাণ দিন":"Enter an amount in either the deposit or withdrawal field","মাসভিত্তিক বিবরণ পরবর্তী প্রকাশের পর দেখা যাবে":"Monthly details will appear after the next publish","কিন্তু সবার ড্যাশবোর্ড ও সদস্যদের পাতা বদলায় শুধু":"But everyone’s dashboard and member pages change only when you press","ট্রাস্ট সোসাইটি সদস্যদের নিয়ে গড়া একটি সঞ্চয় সমিতি":"Trust Society is a savings society built by its members","জমা দেন, সব জমা সমিতির ব্যাংক হিসাবে থাকে, আর প্রয়োজনে ১ বা ২ মাস মেয়াদে ৫% ফ্ল্যাট চার্জে ঋণ নেওয়া যায়":"each month, all deposits stay in the society’s bank account, and when needed a loan of 1 or 2 months is available at a 5% flat charge","সব সদস্য, জমা, ব্যাংক, ঋণ, ব্যয় ও বিনিয়োগ মুছে যাবে":"All members, deposits, bank, loans, expenses and investments will be deleted","ইন্টারনেট দেখে পাতা রিলোড করুন এবং শেষ পরিবর্তনটি যাচাই করুন":"Check your internet, reload the page and verify the last change","ব্যাকআপে সদস্যদের গোপন কোডও থাকে, তাই ফাইলটি নিরাপদ জায়গায় রাখুন":"The backup also contains members’ secret codes, so keep the file somewhere safe","সদস্য নং":"Member No.","ট্রাস্ট সোসাইটি /":"Trust Society /","ব্যাকআপ (সব ডেটা)":"Backup (all data)","নতুন সদস্য যোগ করুন":"Add new member","কোড (ফাঁকা রাখলে নিজে তৈরি হবে)":"Code (auto-generated if left empty)","সদস্য বাতিল করুন":"Cancel member","আবার সক্রিয় করুন":"Reactivate","সদস্য বাতিল করবেন?":"Cancel member?","জমা ও ইতিহাস থাকবে, কিন্তু নতুন জমা ও সক্রিয় সদস্য গণনা থেকে বাদ যাবে":"Deposits and history are kept, but the member is excluded from new deposits and the active-member count","পরে আবার সক্রিয় করা যাবে":"You can reactivate later","একই নামের সদস্য আছে":"A member with this name exists","এই নামে আগেই একজন সদস্য আছে":"A member with this name already exists","তবুও নতুন সদস্য যোগ করবেন?":"Add a new member anyway?","সক্রিয়":"Active","বাতিল সদস্য":"Cancelled members","ফিরে যান":"Back","বিস্তারিত":"Details","জমার মাস":"Months deposited","মাসের জমা":"Monthly deposits","কোনো ঋণ নেই":"No loans","এই সদস্যের ঋণ আছে":"This member has loans","এই সদস্যের ঋণের এন্ট্রি আছে":"This member has loan entries","মুছলে ঋণ রেজিস্টারে এন্ট্রিগুলো থেকে যাবে, কিন্তু সদস্যের নাম পাওয়া যাবে না":"If deleted, the entries stay in the loan register but the member’s name will not be found","বরং ইতিহাস রেখে সদস্য বাতিল করুন":"It is better to cancel the member and keep the history","তবুও মুছবেন?":"Delete anyway?","তবুও মুছুন":"Delete anyway","শেষ ব্যাকআপ":"Last backup","দিন আগে":"days ago","আজ":"today","এখনো কোনো ব্যাকআপ নেওয়া হয়নি":"No backup has been taken yet","ডেটা শুধু এই ব্রাউজারে আছে":"Data is stored only in this browser","ব্যাকআপ নিন":"Take a backup","পরিশোধিত":"Paid","মেয়াদোত্তীর্ণ ঋণ":"Overdue loans","মেয়াদোত্তীর্ণ":"Overdue","মেয়াদোত্তীর্ণ ঋণ নেই":"No overdue loans","মেয়াদ শেষ":"Due date","দিন দেরি":"days late","দেরি":"Delay","দিন":"days","মো: নজরুল ইসলাম":"Md. Nazrul Islam","সভাপতি":"President","০১৭০৯৬৩৪৬৩১":"01709634631","গোহাইলবাড়ী":"Gohailbari","শিমুলিয়া":"Shimulia","আশুলিয়া":"Ashulia","সাভার ঢাকা":"Savar, Dhaka"};
-  Object.assign(EN, {"ঐক্যে সঞ্চয়, সম্মিলিত প্রচেষ্টায় সমৃদ্ধি।": "United in saving, prosperous through collective effort.", "একটি সদস্যভিত্তিক ব্যক্তিগত সঞ্চয় সংগঠন। নিয়মিত সঞ্চয়, পারস্পরিক সহযোগিতা এবং স্বচ্ছ আর্থিক ব্যবস্থাপনার মাধ্যমে সদস্যদের সম্মিলিত উন্নয়ন নিশ্চিত করাই আমাদের লক্ষ্য।": "is a private, member-based savings organisation. Our aim is shared progress through regular saving, mutual cooperation and transparent financial management.", "একটি স্বেচ্ছাসেবী ও ব্যক্তিগত উদ্যোগে গড়ে ওঠা সঞ্চয়ভিত্তিক সংগঠন। পারস্পরিক সহযোগিতা, নিয়মিত সঞ্চয় এবং সম্মিলিত প্রচেষ্টার মাধ্যমে সদস্যদের মধ্যে আর্থিক সচেতনতা ও সহযোগিতার মনোভাব গড়ে তোলাই এই সংগঠনের মূল লক্ষ্য।": "is a voluntary, privately initiated savings organisation. Its main goal is to build financial awareness and cooperation among members through regular saving and collective effort.", "নিয়মিত সঞ্চয় কার্যক্রম": "Regular savings", "আর্থিক ব্যবস্থাপনা": "Financial management", "স্বচ্ছ হিসাব ও জবাবদিহিতা": "Transparent accounts and accountability", "আমাদের সম্পর্কে": "About us", "আমাদের কার্যক্রম": "Our activities", "সদস্য সঞ্চয়": "Member savings", "ঋণ ব্যবস্থাপনা": "Loan management", "মাসিক ব্যয় ব্যবস্থাপনা": "Monthly expenses", "বিনিয়োগ ব্যবস্থাপনা": "Investment management", "আর্থিক প্রতিবেদন": "Financial reports", "প্রতি মাসে জনপ্রতি": "Each month, per member:", "জমা ও তার হিসাব।": "deposit, with records.", "গঠনতন্ত্র অনুযায়ী ঋণ বিতরণ ও আদায়ের হিসাব।": "Lending and recovery as set out in the rules.", "খাত ও তারিখসহ ব্যয়ের নথি।": "Expenses recorded by category and date.", "মূলধন, ফেরত ও প্রকৃত আয়ের হিসাব।": "Capital, returns and realised income.", "মাসিক ও বার্ষিক আর্থিক সারসংক্ষেপ।": "Monthly and annual summaries.", "আমাদের মূলনীতি": "Our principles", "পারস্পরিক বিশ্বাস": "Mutual trust", "স্বচ্ছতা": "Transparency", "জবাবদিহিতা": "Accountability", "সম্মিলিত উন্নয়ন": "Shared progress", "গুরুত্বপূর্ণ বিজ্ঞপ্তি": "Important notice", "-এর নির্ধারিত ৭০ জন সদস্য পূর্ণ হয়েছে। বর্তমানে নতুন সদস্য অন্তর্ভুক্তি বন্ধ রয়েছে।": ": all 70 member places are filled. New membership is currently closed.", "বিস্তারিত আর্থিক হিসাব": "Detailed financial accounts", "আমাদের পথচলা হোক বিশ্বাস ও ঐক্যের বন্ধনে।": "May our journey be bound by trust and unity.", "সঞ্চয়ের প্রতিটি পদক্ষেপ হোক ভবিষ্যতের নিরাপত্তা ও সম্মিলিত সমৃদ্ধির ভিত্তি।": "May every step of saving build future security and shared prosperity."});
+  Object.assign(EN, {"সদস্য পরিচয়পত্র": "Member ID card", "ঐক্যে সঞ্চয়, সম্মিলিত প্রচেষ্টায় সমৃদ্ধি।": "United in saving, prosperous through collective effort.", "একটি সদস্যভিত্তিক ব্যক্তিগত সঞ্চয় সংগঠন। নিয়মিত সঞ্চয়, পারস্পরিক সহযোগিতা এবং স্বচ্ছ আর্থিক ব্যবস্থাপনার মাধ্যমে সদস্যদের সম্মিলিত উন্নয়ন নিশ্চিত করাই আমাদের লক্ষ্য।": "is a private, member-based savings organisation. Our aim is shared progress through regular saving, mutual cooperation and transparent financial management.", "একটি স্বেচ্ছাসেবী ও ব্যক্তিগত উদ্যোগে গড়ে ওঠা সঞ্চয়ভিত্তিক সংগঠন। পারস্পরিক সহযোগিতা, নিয়মিত সঞ্চয় এবং সম্মিলিত প্রচেষ্টার মাধ্যমে সদস্যদের মধ্যে আর্থিক সচেতনতা ও সহযোগিতার মনোভাব গড়ে তোলাই এই সংগঠনের মূল লক্ষ্য।": "is a voluntary, privately initiated savings organisation. Its main goal is to build financial awareness and cooperation among members through regular saving and collective effort.", "নিয়মিত সঞ্চয় কার্যক্রম": "Regular savings", "আর্থিক ব্যবস্থাপনা": "Financial management", "স্বচ্ছ হিসাব ও জবাবদিহিতা": "Transparent accounts and accountability", "আমাদের সম্পর্কে": "About us", "আমাদের কার্যক্রম": "Our activities", "সদস্য সঞ্চয়": "Member savings", "ঋণ ব্যবস্থাপনা": "Loan management", "মাসিক ব্যয় ব্যবস্থাপনা": "Monthly expenses", "বিনিয়োগ ব্যবস্থাপনা": "Investment management", "আর্থিক প্রতিবেদন": "Financial reports", "প্রতি মাসে জনপ্রতি": "Each month, per member:", "জমা ও তার হিসাব।": "deposit, with records.", "গঠনতন্ত্র অনুযায়ী ঋণ বিতরণ ও আদায়ের হিসাব।": "Lending and recovery as set out in the rules.", "খাত ও তারিখসহ ব্যয়ের নথি।": "Expenses recorded by category and date.", "মূলধন, ফেরত ও প্রকৃত আয়ের হিসাব।": "Capital, returns and realised income.", "মাসিক ও বার্ষিক আর্থিক সারসংক্ষেপ।": "Monthly and annual summaries.", "আমাদের মূলনীতি": "Our principles", "পারস্পরিক বিশ্বাস": "Mutual trust", "স্বচ্ছতা": "Transparency", "জবাবদিহিতা": "Accountability", "সম্মিলিত উন্নয়ন": "Shared progress", "গুরুত্বপূর্ণ বিজ্ঞপ্তি": "Important notice", "-এর নির্ধারিত ৭০ জন সদস্য পূর্ণ হয়েছে। বর্তমানে নতুন সদস্য অন্তর্ভুক্তি বন্ধ রয়েছে।": ": all 70 member places are filled. New membership is currently closed.", "বিস্তারিত আর্থিক হিসাব": "Detailed financial accounts", "আমাদের পথচলা হোক বিশ্বাস ও ঐক্যের বন্ধনে।": "May our journey be bound by trust and unity.", "সঞ্চয়ের প্রতিটি পদক্ষেপ হোক ভবিষ্যতের নিরাপত্তা ও সম্মিলিত সমৃদ্ধির ভিত্তি।": "May every step of saving build future security and shared prosperity."});
   Object.assign(EN, {"একটি স্বেচ্ছাসেবী ও ব্যক্তিগত উদ্যোগে প্রতিষ্ঠিত সঞ্চয় ও পারস্পরিক সহযোগিতাভিত্তিক সংগঠন। নিয়মিত সঞ্চয়ের অভ্যাস গড়ে তোলা, সদস্যদের মধ্যে আর্থিক সচেতনতা বৃদ্ধি এবং সম্মিলিত প্রচেষ্টার মাধ্যমে একটি সুসংগঠিত ও সহযোগিতামূলক আর্থিক পরিবেশ গড়ে তোলাই আমাদের মূল লক্ষ্য।": "is a voluntary, privately initiated organisation for savings and mutual cooperation. Its main goal is to build the habit of regular saving, raise financial awareness among members, and, through collective effort, create a well-organised and cooperative financial environment.", "আমরা বিশ্বাস করি, ছোট ছোট সঞ্চয় এবং পারস্পরিক আস্থার সমন্বয়ই ভবিষ্যতের আর্থিক সক্ষমতার ভিত্তি তৈরি করতে পারে। তাই সদস্যদের স্বতঃস্ফূর্ত অংশগ্রহণ, স্বচ্ছতা, জবাবদিহিতা ও পারস্পরিক বিশ্বাসকে গুরুত্ব দিয়ে QUBORA Society এগিয়ে যেতে প্রতিশ্রুতিবদ্ধ।": "We believe that small savings combined with mutual trust can lay the foundation for future financial strength. QUBORA Society is therefore committed to moving forward with an emphasis on members' voluntary participation, transparency, accountability and mutual trust.", "আমাদের প্রত্যাশা, সম্মিলিত উদ্যোগ ও নিয়মতান্ত্রিক কার্যক্রমের মাধ্যমে সদস্যদের মধ্যে সঞ্চয়ের মানসিকতা তৈরি হবে এবং পারস্পরিক সহযোগিতার মাধ্যমে একটি সুন্দর, সুশৃঙ্খল ও সমৃদ্ধ ভবিষ্যৎ গড়ে উঠবে।": "Our hope is that collective initiative and orderly activity will foster a savings mindset among members, and that mutual cooperation will build a good, disciplined and prosperous future."});
   Object.assign(EN, {"QUBORA Society-এর সকল কার্যক্রম পরিচালিত হয় সুশৃঙ্খল ব্যবস্থাপনা, স্বচ্ছ হিসাবরক্ষণ এবং সদস্যদের পারস্পরিক সহযোগিতার ভিত্তিতে। আমাদের প্রধান কার্যক্রমগুলো হলো:": "All activities of QUBORA Society are carried out on the basis of disciplined management, transparent record-keeping and mutual cooperation among members. Our main activities are:", "১. সদস্য সঞ্চয় ব্যবস্থাপনা": "1. Member savings management", "প্রত্যেক সদস্যের জন্য প্রতি মাসে নির্ধারিত": "For each member, the fixed monthly", "সঞ্চয় জমা গ্রহণ, সংরক্ষণ এবং ব্যক্তিভিত্তিক সঞ্চয়ের হিসাব যথাযথভাবে পরিচালনা করা।": "savings deposit is received and kept, and each member's individual savings records are maintained properly.", "২. ঋণ ব্যবস্থাপনা": "2. Loan management", "সংগঠনের গঠনতন্ত্র ও নির্ধারিত নীতিমালা অনুসরণ করে সদস্যদের ঋণ প্রদান, কিস্তি আদায়, বকেয়া পর্যবেক্ষণ এবং ঋণসংক্রান্ত যাবতীয় আর্থিক তথ্য সংরক্ষণ করা।": "Granting loans to members in line with the organisation's constitution and set policies, collecting instalments, monitoring dues, and keeping all financial records related to loans.", "৩. মাসিক ব্যয় ব্যবস্থাপনা": "3. Monthly expense management", "সংগঠনের দৈনন্দিন ও সাংগঠনিক ব্যয় নির্দিষ্ট খাত, তারিখ এবং পরিমাণ অনুযায়ী লিপিবদ্ধ করা, যাতে প্রতিটি ব্যয়ের স্বচ্ছতা ও জবাবদিহিতা নিশ্চিত হয়।": "Recording the organisation's day-to-day and organisational expenses by category, date and amount, so that every expense is transparent and accountable.", "৪. বিনিয়োগ ব্যবস্থাপনা": "4. Investment management", "সংগঠনের তহবিল পরিকল্পিতভাবে বিনিয়োগ করা এবং বিনিয়োগকৃত মূলধন, প্রাপ্ত অর্থ, ফেরত ও প্রকৃত আয়ের সঠিক হিসাব সংরক্ষণ করা।": "Investing the organisation's funds in a planned way and keeping accurate records of invested capital, amounts received, returns and actual income.", "৫. আর্থিক প্রতিবেদন ও হিসাব পর্যালোচনা": "5. Financial reports and accounts review", "সংগঠনের সামগ্রিক আর্থিক অবস্থার স্বচ্ছ চিত্র তুলে ধরতে নিয়মিত মাসিক ও বার্ষিক আর্থিক প্রতিবেদন তৈরি, আয়-ব্যয়ের হিসাব পর্যালোচনা এবং আর্থিক অগ্রগতি মূল্যায়ন করা।": "Preparing regular monthly and annual financial reports, reviewing income and expenditure, and assessing financial progress, to give a clear picture of the organisation's overall financial position.", "আমাদের অঙ্গীকার:": "Our commitment:", "প্রতিটি আর্থিক লেনদেনে স্বচ্ছতা, প্রতিটি সিদ্ধান্তে জবাবদিহিতা এবং প্রতিটি কার্যক্রমে সদস্যদের স্বার্থকে সর্বোচ্চ গুরুত্ব দেওয়া।": "Transparency in every financial transaction, accountability in every decision, and the highest priority to members' interests in every activity.", "QUBORA Society-এর প্রতিটি কার্যক্রম পরিচালিত হয় কিছু মৌলিক আদর্শ ও নীতির ভিত্তিতে। আমরা বিশ্বাস করি, একটি সুসংগঠিত ও দীর্ঘস্থায়ী আর্থিক সংগঠন গড়ে তুলতে পারস্পরিক আস্থা, স্বচ্ছতা এবং দায়িত্বশীলতার কোনো বিকল্প নেই।": "Every activity of QUBORA Society is guided by a few fundamental ideals and principles. We believe there is no substitute for mutual trust, transparency and responsibility in building a well-organised and lasting financial organisation.", "১. পারস্পরিক বিশ্বাস": "1. Mutual trust", "সকল সদস্যের মধ্যে পারস্পরিক আস্থা, সম্মান ও সহযোগিতার সম্পর্ক বজায় রাখা। একে অপরের প্রতি বিশ্বাসই আমাদের সাংগঠনিক শক্তির মূল ভিত্তি।": "Maintaining relationships of mutual confidence, respect and cooperation among all members. Trust in one another is the foundation of our organisational strength.", "২. স্বচ্ছতা": "2. Transparency", "সকল আর্থিক লেনদেন, সঞ্চয়, ঋণ, ব্যয় ও বিনিয়োগের হিসাব স্পষ্ট, নির্ভুল এবং সবার কাছে বোধগম্য রাখা।": "Keeping the records of all financial transactions, savings, loans, expenses and investments clear, accurate and understandable to everyone.", "৩. জবাবদিহিতা": "3. Accountability", "সংগঠনের প্রতিটি দায়িত্ব ও সিদ্ধান্তের ক্ষেত্রে যথাযথ জবাবদিহিতা নিশ্চিত করা এবং প্রত্যেক সদস্যকে নিজ নিজ দায়িত্ব পালনে সচেতন ও দায়িত্বশীল রাখা।": "Ensuring proper accountability for every responsibility and decision of the organisation, and keeping each member aware of and responsible for their own duties.", "৪. সম্মিলিত উন্নয়ন": "4. Collective development", "ব্যক্তিগত স্বার্থের পাশাপাশি সামষ্টিক কল্যাণকে গুরুত্ব দেওয়া এবং পারস্পরিক সহযোগিতা ও সম্মিলিত প্রচেষ্টার মাধ্যমে সকল সদস্যের আর্থিক সক্ষমতা ও ভবিষ্যৎ উন্নয়নে কাজ করা।": "Giving weight to collective welfare alongside personal interest, and working for the financial capacity and future development of all members through mutual cooperation and collective effort.", "আমাদের বিশ্বাস:": "Our belief:", "বিশ্বাস আমাদের বন্ধন, স্বচ্ছতা আমাদের শক্তি, জবাবদিহিতা আমাদের দায়িত্ব এবং সম্মিলিত উন্নয়ন আমাদের লক্ষ্য।": "Trust is our bond, transparency is our strength, accountability is our responsibility, and collective development is our goal."});
   Object.assign(EN, {"প্রিন্ট করুন":"Print",
@@ -4336,7 +4497,7 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
     endSec();
     return h + '<div class="f nop"><button class=sec data-a=prt>প্রিন্ট করুন</button></div>';
   }
-  const BL = { home: ["হোম", "Home"], me: ["আমার জমা", "My deposits"], rules: ["নীতিমালা", "Rules"], admin: ["অ্যাডমিন", "Admin"] },
+  const BL = { home: ["হোম", "Home"], me: ["আমার জমা", "My deposits"], card: ["কার্ড", "ID card"], rules: ["নীতিমালা", "Rules"], admin: ["অ্যাডমিন", "Admin"] },
     bnav = (tb, cur) =>
       `<nav class=btm aria-label="${LN == "en" ? "Bottom menu" : "নিচের মেনু"}">${tb.map((t) => `<a href="#${t[0]}" class="${cur == t[0] ? "on" : ""}"${cur == t[0] ? " aria-current=page" : ""}>${ic(I[t[0]])}<span>${BL[t[0]][LN == "en" ? 1 : 0]}</span></a>`).join("")}</nav>`;
   // ---- আরও গতি: স্ক্রলে কার্ড ভেসে ওঠা + ট্যাবের সরে-যাওয়া দাগ (reduced-motion মানলে বন্ধ) ----
@@ -4414,15 +4575,16 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
     const tb = [
       ["home", "ড্যাশবোর্ড"],
       ["me", "আমার জমা"],
+    ["card", "সদস্য পরিচয়পত্র"],
       ["rules", "নীতিমালা ও গঠনতন্ত্র"],
     ].concat([["admin", "অ্যাডমিন"]]);
-    const nm = { home: "ড্যাশবোর্ড", me: "আমার জমা", rules: "নীতিমালা ও গঠনতন্ত্র", admin: "অ্যাডমিন প্যানেল" },
+    const nm = { home: "ড্যাশবোর্ড", me: "আমার জমা", card: "সদস্য পরিচয়পত্র", rules: "নীতিমালা ও গঠনতন্ত্র", admin: "অ্যাডমিন প্যানেল" },
       cur = nm[tab] ? tab : "home";
     let col = "";
     try {
       col = localStorage.getItem("qb-col") || "";
     } catch (e) { /* সাইডবারের পছন্দ মনে নেই: ডিফল্ট চলবে */ }
-    root.innerHTML = `<div class="app ${col}"><aside class=side><div class=brand><span class=mark aria-hidden=true>${LOGO ? `<img src="${LOGO}" alt="">` : "Q"}</span><div class=lbl><b>QUBORA</b><small>ট্রাস্ট সোসাইটি</small></div></div><nav aria-label="প্রধান মেনু">${tb.map((t) => `<a href="#${t[0]}" title="${t[1]}" class="${cur == t[0] ? "on" : ""}">${ic(I[t[0]])}<span class=lbl>${t[1]}</span></a>`).join("")}</nav><button class=fold data-a=col aria-label="সাইডবার ছোট বা বড় করুন">${ic(I.fold)}<span class=lbl>ছোট করুন</span></button></aside><div class=veil data-a=menu></div><div><header class="top${cur != "home" ? " hb" : ""}${LOGO ? "" : " nl"}"><button class=menu data-a=menu aria-label="মেনু">${ic(I.menu)}</button>${LOGO ? `<img class=tlogo src="${LOGO}" alt="QUBORA লোগো" width=40 height=40>` : ""}${cur != "home" ? `<button class=bk data-a=back aria-label="ফিরে যান" title="ফিরে যান">${ic(I.back)}</button>` : ""}<div><h1>${nm[cur]}</h1><small>QUBORA Trust & Savings / ${nm[cur]}</small></div><div class=sp>${hdClock()}<span class=date>${new Date().toLocaleDateString(LN == "en" ? "en-GB" : "bn-BD", { day: "numeric", month: "long", year: "numeric" })} </span>${admin ? "<span class=role>অ্যাডমিন</span>" : ""}</div><button class=lang data-a=lang aria-label="Language" title="Language">${LN == "en" ? "বাংলা" : "English"}</button><button data-a=theme aria-label="${thl()}" title="${thl()}">${ic(dk() ? I.sun : I.theme)}</button></header><main${fresh ? " class=in" : ""}>${tab == "me" ? me() : tab == "rules" ? rules() : tab == "admin" ? adm() : home()}</main><footer>© QUBORA Trust & Savings</footer></div>${bnav(tb, cur)}</div>`;
+    root.innerHTML = `<div class="app ${col}"><aside class=side><div class=brand><span class=mark aria-hidden=true>${LOGO ? `<img src="${LOGO}" alt="">` : "Q"}</span><div class=lbl><b>QUBORA</b><small>ট্রাস্ট সোসাইটি</small></div></div><nav aria-label="প্রধান মেনু">${tb.map((t) => `<a href="#${t[0]}" title="${t[1]}" class="${cur == t[0] ? "on" : ""}">${ic(I[t[0]])}<span class=lbl>${t[1]}</span></a>`).join("")}</nav><button class=fold data-a=col aria-label="সাইডবার ছোট বা বড় করুন">${ic(I.fold)}<span class=lbl>ছোট করুন</span></button></aside><div class=veil data-a=menu></div><div><header class="top${cur != "home" ? " hb" : ""}${LOGO ? "" : " nl"}"><button class=menu data-a=menu aria-label="মেনু">${ic(I.menu)}</button>${LOGO ? `<img class=tlogo src="${LOGO}" alt="QUBORA লোগো" width=40 height=40>` : ""}${cur != "home" ? `<button class=bk data-a=back aria-label="ফিরে যান" title="ফিরে যান">${ic(I.back)}</button>` : ""}<div><h1>${nm[cur]}</h1><small>QUBORA Trust & Savings / ${nm[cur]}</small></div><div class=sp>${hdClock()}<span class=date>${new Date().toLocaleDateString(LN == "en" ? "en-GB" : "bn-BD", { day: "numeric", month: "long", year: "numeric" })} </span>${admin ? "<span class=role>অ্যাডমিন</span>" : ""}</div><button class=lang data-a=lang aria-label="Language" title="Language">${LN == "en" ? "বাংলা" : "English"}</button><button data-a=theme aria-label="${thl()}" title="${thl()}">${ic(dk() ? I.sun : I.theme)}</button></header><main${fresh ? " class=in" : ""}>${tab == "me" ? me() : tab == "card" ? card() : tab == "rules" ? rules() : tab == "admin" ? adm() : home()}</main><footer>© QUBORA Trust & Savings</footer></div>${bnav(tb, cur)}</div>`;
     clearTimeout(ft);
     ft = setTimeout(() => {
       fresh = false;
@@ -4806,6 +4968,7 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
     if (a == "xls") return xport();
     if (a == "prt") return window.print();
     if (a == "look") return look();
+    if (a == "card") return cardShow();
     if (a == "st") mdv = null;
     if (a == "st") {
       st = v;
@@ -5021,6 +5184,7 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
     }
     // ফোনের কিবোর্ডের "Go/Enter" চাপলেও কোড খোঁজা শুরু হবে
     if (e.key == "Enter" && e.target.id == "mc") look();
+  if (e.key == "Enter" && e.target.id == "cc") cardShow();
     if (e.key == "Escape") $(".app")?.classList.remove("open");
   });
   render();
