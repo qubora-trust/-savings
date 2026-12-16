@@ -1226,14 +1226,21 @@ button {
   .ch {
     height: 150px;
   }
-  .ax .lg {
+  .ax .nb {
     display: none;
   }
-  .ax .nb {
+  .ax .lg {
     display: block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    margin: 2px auto 0;
+    font-size: 11.5px;
+    line-height: 1;
   }
   .ax {
-    font-size: 12px;
+    font-size: 11.5px;
+    gap: 2px;
   }
 }
 .top .lang {
@@ -2000,6 +2007,114 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
   .card, .pn, .sc { transition: transform .22s ease, box-shadow .22s ease; }
   .card:hover, .pn:hover { transform: translateY(-2px); box-shadow: var(--sh2, var(--sh)); }
 }
+
+/* ===== অতিরিক্ত অ্যানিমেশন (reduced-motion চালু থাকলে উপরের সাধারণ নিয়মে বন্ধ থাকে) ===== */
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes tfade { from { opacity: 0; } }
+main.in .bs i { transform-origin: bottom; animation: grow .7s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--k, 0) * 45ms + 120ms); }
+main.in .cc:nth-child(1) { --k: 0; } main.in .cc:nth-child(2) { --k: 1; } main.in .cc:nth-child(3) { --k: 2; }
+main.in .cc:nth-child(4) { --k: 3; } main.in .cc:nth-child(5) { --k: 4; } main.in .cc:nth-child(6) { --k: 5; }
+main.in .cc:nth-child(7) { --k: 6; } main.in .cc:nth-child(8) { --k: 7; } main.in .cc:nth-child(9) { --k: 8; }
+main.in .cc:nth-child(10) { --k: 9; } main.in .cc:nth-child(11) { --k: 10; } main.in .cc:nth-child(12) { --k: 11; }
+main.in .ax > div { animation: tfade .5s ease .5s backwards; }
+main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier(.2, .7, .2, 1) backwards; }
+/* ===== আরও গতি: স্ক্রলে কার্ড ভেসে ওঠা, সরে-যাওয়া ট্যাব-দাগ, চাপ-অনুভূতি, সংরক্ষণের টিক (reduced-motion এ বন্ধ) ===== */
+.rv { opacity: 0; transform: translateY(18px); }
+.rv.rv-in { opacity: 1; transform: none; transition: opacity .5s ease var(--rd, 0ms), transform .55s cubic-bezier(.2, .7, .2, 1) var(--rd, 0ms); }
+.sub { position: relative; }
+.sub > button { position: relative; z-index: 1; }
+.has-ind > .ind { position: absolute; z-index: 0; pointer-events: none; }
+.has-ind > .ind.mv { transition: left .35s cubic-bezier(.3, .8, .2, 1), top .35s cubic-bezier(.3, .8, .2, 1), width .35s cubic-bezier(.3, .8, .2, 1), height .35s cubic-bezier(.3, .8, .2, 1); }
+.sub.has-ind > .ind { border-radius: 12px; background: linear-gradient(135deg, var(--hero), var(--l2)); box-shadow: 0 8px 16px -8px #04241b99, inset 0 1px 0 #ffffff24; }
+.sub.has-ind button.on, .sub.has-ind button.on:hover { background: transparent; box-shadow: none; }
+.btm.has-ind > .ind { border-radius: 18px; background: color-mix(in srgb, var(--br) 14%, transparent); }
+.btm.has-ind > .ind::after { content: ""; position: absolute; top: 4px; left: 50%; width: 20px; height: 3px; margin-left: -10px; border-radius: 3px; background: linear-gradient(90deg, #f3d98f, var(--go)); }
+.btm.has-ind a.on { background: transparent; }
+.btm.has-ind a.on::after { display: none; }
+@keyframes tick { from { transform: scale(0) rotate(-35deg); opacity: 0; } 60% { transform: scale(1.35) rotate(8deg); } }
+.tick { display: inline-block; margin-inline-start: .15em; animation: tick .5s cubic-bezier(.2, .9, .3, 1) .12s backwards; }
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: border-color .2s, box-shadow .2s, transform .12s ease; }
+  button:not(:disabled):active, .hm-b:active, .hm-call:active { transform: scale(.96); }
+  .btm a { transition: background-color .2s ease, color .2s ease, transform .12s ease; }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .card, .pn { transition: transform .15s ease; }
+  .card:active, .pn:active { transform: scale(.985); }
+}
+@media print { .rv { opacity: 1 !important; transform: none !important; } .ind { display: none !important; } }
+
+
+.qx-pr,.qx-ml{margin:14px 0;padding:16px;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r2,18px)}
+.qx-pr h3,.qx-ml h2{margin:0 0 10px;font-size:17px}
+.qx-h2{margin:16px 0 8px!important}
+.qx-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.qx-st div{text-align:center;padding:10px 4px;border-radius:12px;background:color-mix(in srgb,var(--br) 10%,transparent)}
+.qx-st b{display:block;font-size:20px;color:var(--br)}
+.qx-st small,.qx-b small,.qx-ms small{color:var(--mu);font-size:12px}
+.qx-lb,.qx-r{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin-top:8px}
+.qx-lb b,.qx-r b{color:var(--br)}
+.qx-bg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.qx-b{text-align:center;padding:10px 4px;border:1px dashed var(--ln);border-radius:12px;opacity:.5;filter:grayscale(1)}
+.qx-b span{display:block;font-size:26px}
+.qx-b b{display:block;font-size:13px}
+.qx-b.on{opacity:1;filter:none;border-style:solid;border-color:var(--br);background:color-mix(in srgb,var(--br) 10%,transparent);animation:qxp .6s ease-out both}
+.qx-ms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;text-align:center}
+.qx-ms i{display:grid;place-items:center;width:28px;height:28px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--ln);font-style:normal;font-size:14px;color:#fff}
+.qx-ms .on i{background:var(--br);border-color:var(--br)}
+.qx-hn{margin:12px 0 0;font-size:13px;color:var(--mu)}
+@keyframes qxp{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.qx-b.on{animation:none}}
+
+.qx-rp{margin:14px 0;padding:16px;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r2,18px)}
+.qx-rp h3{margin:0 0 6px;font-size:17px}
+.qx-rr{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.qx-rr select{flex:1 1 160px;min-height:44px}
+.qx-ov{position:fixed;inset:0;z-index:9999;background:#000a;overflow:auto;padding:16px;display:flex;justify-content:center;align-items:flex-start}
+.qx-box{width:100%;max-width:460px}
+.qx-rc{position:relative;background:#fffdf6;color:#1b2a24;border-radius:16px;overflow:hidden;box-shadow:0 0 0 2px #c9a24a,0 0 0 6px #fffdf6,0 0 0 7px #c9a24a88,0 18px 44px #0007}
+.qx-hd{position:relative;text-align:center;padding:20px 16px 16px;background:#0b3d31;background:repeating-linear-gradient(135deg,#ffffff08 0 2px,transparent 2px 9px),linear-gradient(160deg,#0f5240,#0b3d31 60%,#082e25);color:#fff;border-bottom:4px solid #c9a24a}
+.qx-hd::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:4px;background:#c9a24a66}
+.qx-lg{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:#fffdf6;border:3px solid #c9a24a;box-shadow:0 0 0 3px #ffffff22;overflow:hidden;color:#0b3d31;font:700 26px "Noto Serif Bengali",serif}
+.qx-lg img{width:100%;height:100%;object-fit:cover}
+.qx-hd b{display:block;font:700 22px/1.2 "Inter",system-ui,sans-serif;letter-spacing:3px;color:#f3d98b}
+.qx-hd small{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#d9e8e2;margin-top:2px}
+.qx-hd i{display:block;font-style:normal;font-size:12.5px;color:#e9f1ed;margin-top:8px}
+.qx-bd{position:relative;padding:20px 20px 16px;overflow:hidden}
+.qx-bd::before{content:"Q";position:absolute;right:-18px;top:50px;font:700 260px/1 "Noto Serif Bengali",serif;color:#0b3d31;opacity:.045;pointer-events:none}
+.qx-bd>*{position:relative}
+.qx-tt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid #c9a24a88}
+.qx-tt span{font:700 18px "Noto Serif Bengali",serif;color:#0b3d31}
+.qx-tt em{font:600 11.5px "Inter",sans-serif;font-style:normal;letter-spacing:.8px;color:#8a6a1c;background:#c9a24a22;border:1px solid #c9a24a77;padding:3px 9px;border-radius:99px}
+.qx-gr{font-size:14px;line-height:1.75;margin:14px 0}
+.qx-am{text-align:center;padding:16px 12px 14px;margin:4px 0 6px;border-radius:14px;background:#0b3d31;background:repeating-linear-gradient(135deg,#ffffff07 0 2px,transparent 2px 9px),linear-gradient(160deg,#0f5240,#0b3d31);color:#fff;border:1.5px solid #c9a24a;box-shadow:inset 0 0 0 4px #0b3d31,inset 0 0 0 5px #c9a24a66}
+.qx-am small{display:block;opacity:.9;font-size:13px;color:#d9e8e2}
+.qx-am b{display:block;font:700 40px/1.3 "Noto Serif Bengali",serif;color:#f3d98b}
+.qx-ok{display:inline-block;margin-top:4px;padding:3px 12px;border-radius:99px;background:#0b7a4f;color:#fff;font-size:12px;font-weight:600}
+.qx-pf{height:0;margin:16px -20px;border-top:2px dashed #c9a24a99;position:relative}
+.qx-pf::before,.qx-pf::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:#000a}
+.qx-pf::before{left:-10px}.qx-pf::after{right:-10px}
+.qx-kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #0b3d3114;font-size:13.5px}
+.qx-kv span{color:#5b6b64}
+.qx-kv b{text-align:right;font-weight:600}
+.qx-pb{height:8px;border-radius:99px;background:#0b3d3118;margin:10px 0 0;overflow:hidden}
+.qx-pb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0b7a4f,#c9a24a)}
+.qx-wish{margin:16px 0 10px;padding:12px 14px;border-left:4px solid #c9a24a;background:#c9a24a1f;font:500 13.5px/1.75 "Hind Siliguri",sans-serif;border-radius:0 8px 8px 0}
+.qx-sg{display:flex;align-items:center;gap:14px;margin:14px 0 4px}
+.qx-seal{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;border:3px double #0b7a4f;color:#0b7a4f;text-align:center;font-size:11.5px;font-weight:700;line-height:1.35;transform:rotate(-12deg);box-shadow:inset 0 0 0 4px #fffdf6,inset 0 0 0 5px #0b7a4f55}
+.qx-seal b{display:block;font:700 13px "Inter",sans-serif;letter-spacing:1.5px}
+.qx-nt{font-size:11.5px;color:#5b6b64;line-height:1.65;margin:0}
+.qx-ft{text-align:center;font:600 12.5px "Inter",sans-serif;letter-spacing:.6px;color:#8a6a1c;margin:12px 0 0;padding-top:10px;border-top:1px solid #c9a24a88}
+.qx-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.qx-act button{flex:1 1 130px}
+@media print{
+ body.qx-p>*:not(.qx-ov){display:none!important}
+ body.qx-p .qx-ov{position:static;background:none;padding:0;overflow:visible}
+ body.qx-p .qx-act{display:none!important}
+ body.qx-p .qx-rc{box-shadow:none;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.qx-p .qx-hd,body.qx-p .qx-am,body.qx-p .qx-pb i,body.qx-p .qx-ok{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.qx-p .qx-pf::before,body.qx-p .qx-pf::after{display:none}
+}
 </style></head><body><div id="root"></div><script id="pub" type="application/json">
 {
 "s": {
@@ -2410,7 +2525,7 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
         const v = nv(g("সদস্য ও জমা", "CDEFGHIJKLMN"[m - 1] + r));
         if (v > 0) dep[yr + "-" + String(m).padStart(2, "0")] = v;
       }
-      members.push({ no, name, dep, xc: txt(g("সদস্য ও জমা", "A" + r)), _k: key });
+      members.push({ no, name, dep, xc: txt(g("সদস্য ও জমা", "A" + r)), pr: nv(g("সদস্য ও জমা", "P" + r)) || 0, _k: key });
     }
     if (!members.length) throw { code: "এক্সেলে কোনো সদস্য পাওয়া যায়নি" };
     const noOf = new Map(members.map((m) => [m._k, m.no])),
@@ -2475,8 +2590,20 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
         put(o, "ret", nv(c("J")));
         return put(o, "inc", nv(c("K")));
       });
+    const fines = rows("জরিমানার হিসাব", 3, 400, (r, c) => {
+      const a = nv(c("E"));
+      if (!(a > 0)) return null;
+      const who = nm(c("B")),
+        o = { id: pad4("FIN-", r - 2) };
+      put(o, "date", dt(c("A")));
+      if (noOf.has(who)) o.no = noOf.get(who);
+      else unk.push(txt(c("B")) || "জরিমানা #" + (r - 2));
+      o.kind = /ব্যয়/.test(txt(c("D"))) || txt(c("F")) ? "জরিমানা থেকে ব্যয়" : "জরিমানা আদায়";
+      o.amt = a;
+      return put(o, "note", txt(c("F")));
+    });
     // এই এক্সেলে "বিনিয়োগ লেনদেন" শিট নেই: noItx = অ্যাপের আগের লেনদেন অপরিবর্তিত থাকবে
-    return { yr, per, bo, members, bank, loans, exp, inv, itx: [], noItx: true, unk };
+    return { yr, per, bo, members, bank, loans, exp, inv, fines, itx: [], noItx: true, unk };
   }
   async function ximp(t) {
     const f = t.files[0];
@@ -2521,7 +2648,7 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
             nd.set = Object.assign({}, old.set, { year: P.yr });
             if (P.per > 0) nd.set.per = P.per;
             if (P.bo !== undefined) nd.set.bo = P.bo;
-            nd.members = P.members.map((x) => { const o = om.get(x.no) || {}; return Object.assign({}, o, { no: x.no, name: x.name, dep: x.dep, xc: x.xc, code: o.code || gen() }); });
+            nd.members = P.members.map((x) => { const o = om.get(x.no) || {}; return Object.assign({}, o, { no: x.no, name: x.name, dep: x.dep, xc: x.xc, pr: x.pr, code: o.code || gen() }); });
             (old.members || []).forEach((m) => {
               if (!P.members.some((x) => x.no === m.no)) nd.members.push(m);
             });
@@ -2532,6 +2659,7 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
             nd.loans = P.loans.map((r) => Object.assign(r, { chg: (+r.p || 0) * rr * (+r.term || 0) }));
             nd.exp = keep(P.exp, old.exp, (r) => r.id);
             nd.inv = P.inv;
+            nd.fine = P.fines && P.fines.length ? P.fines : old.fine || [];
             nd.itx = P.noItx ? old.itx || [] : keep(P.itx, old.itx, (r) => [r.iid, r.date, r.amt, r.type].join("|"));
             D = nd;
             KS = mk(+D.set.year || 2027);
@@ -2644,7 +2772,11 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
       iv: ic - ir,
       ii,
       lp,
-      lo: lp - lcp,
+      lo: by(D.loans, (r) => Math.max(0, (+r.p || 0) - (+r.cp || 0))),
+      lcd: by(D.loans, (r) => Math.max(0, (+r.chg || 0) - (+r.cc || 0))),
+      fi: by((D.fine || []).filter((r) => r.kind == "জরিমানা আদায়"), (r) => r.amt),
+      fx: by((D.fine || []).filter((r) => r.kind == "জরিমানা থেকে ব্যয়"), (r) => r.amt),
+      pr: by(D.members, (m) => m.pr),
       lcc,
       ex,
       goal: n * per * 12,
@@ -2742,7 +2874,7 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
     const sn = [...leg.matchAll(/>([^<]+)</g)].map((m) => m[1]);
     return `<table class=srl><caption>${E(names)}</caption><tr><th>মাস${sn.map((n) => `<th>${E(n)}`).join("")}</tr>${rows.map((v, i) => `<tr><td>${MN[i]}${v.map((x) => `<td>${tk(x)}`).join("")}</tr>`).join("")}</table>`;
   }
-  function an(s) {
+  function an(s, only) {
     const mo = s.mo || [],
       hasM = mo.some((r) => "x" in r),
       inc = (+s.lcc || 0) + (+s.ii || 0),
@@ -2770,6 +2902,7 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
         ["মোট সঞ্চয়", tk(s.sav)],
         ["ঋণ চার্জ আয়", tk(s.lcc)],
         ["বিনিয়োগ আয়", tk(ii)],
+        ["জরিমানা আদায় (আয় নয়)", tk(s.fi || 0)],
         ["মোট আয়", tk(inc)],
         ["মোট ব্যয়", tk(ex)],
         ["নিট উদ্বৃত্ত / ঘাটতি", (net < 0 ? "−" : "") + tk(Math.abs(net))],
@@ -2780,7 +2913,8 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
       ]
         .map((r) => `<tr><td data-l="বিবরণ">${r[0]}<td class=num data-l="পরিমাণ">${r[1]}</tr>`)
         .join("")}</table></div></div>`;
-    return `<h2>বিশ্লেষণ</h2><div class=pg>${sav}${cmp}${bk}${ln}${iv_}${rp}</div>`;
+    if (only) return sav;
+    return `<h2>বিশ্লেষণ</h2><div class=pg>${cmp}${bk}${ln}${iv_}${rp}</div>`;
   }
   // নোটিশের তারিখ ও সময়: সবসময় বাংলাদেশ সময় (Asia/Dhaka)। লাইভ ঘড়ি প্রতি ২০ সেকেন্ডে নিজে থেকে বদলায়।
   const NB_PER = (h) => (h < 4 ? "রাত" : h < 6 ? "ভোর" : h < 12 ? "সকাল" : h < 15 ? "দুপুর" : h < 17 ? "বিকাল" : h < 19 ? "সন্ধ্যা" : "রাত"),
@@ -2833,9 +2967,19 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
       box = (a, c) => `<div class="${c}">${a.map(([i, h, d]) => `<div>${i ? ic(I[i]) : ""}<h3>${/hm-(grid|pr)/.test(c) ? h.replace(/^[০-৯0-9]+\.\s*/, "") : h}</h3>${d ? `<p>${d}</p>` : ""}</div>`).join("")}</div>`;
     return `<div class=hm><section class=hm-hero><div class=hm-hd>${LOGO ? `<img class=hm-logo src="${LOGO}" alt="QUBORA Trust &amp; Savings লোগো" width=84 height=84>` : ""}<span class=hm-eye><i></i>QUBORA Trust &amp; Savings</span><h2>QUBORA Society</h2><p class=hm-tag>ঐক্যে সঞ্চয়, সম্মিলিত প্রচেষ্টায় সমৃদ্ধি।</p><p class=hm-lead>QUBORA Society একটি সদস্যভিত্তিক ব্যক্তিগত সঞ্চয় সংগঠন। নিয়মিত সঞ্চয়, পারস্পরিক সহযোগিতা এবং স্বচ্ছ আর্থিক ব্যবস্থাপনার মাধ্যমে সদস্যদের সম্মিলিত উন্নয়ন নিশ্চিত করাই আমাদের লক্ষ্য।</p><div class=hm-cta><a class="hm-b p" href="#me">${ic(I.users)}<span>আমার জমা দেখুন</span></a><a class="hm-b" href="#rules">${ic(I.rules)}<span>নীতিমালা</span></a></div></div><div class=hm-mem aria-label="মোট সদস্য"><span class=hm-av aria-hidden=true><i></i><i></i><i></i><i></i></span><b>${bn(s.n)}</b><small>জন সদস্য</small></div></section>${noticeBoard()}<div class=cards>${card("save", "মোট সঞ্চয়", tk(s.sav), "lead")}${stat([
       ["users", "মোট সদস্য", bn(s.n) + " জন"],
+    ])}</div><div class=cards>${card("goal", `বার্ষিক সঞ্চয় লক্ষ্য (${yb(s.yr || 2027)})`, tk(s.goal), "", `<div class=bar role=progressbar aria-valuenow=${p} aria-valuemin=0 aria-valuemax=100><i style="width:${p}%"></i></div><small>${bn(p)}% অর্জিত</small>`)}</div>${mile(s)}<div class=pg>${an(s, true)}</div><details id=hmx class=hm-more ${window.__ho ? "open" : ""}><summary>বিস্তারিত আর্থিক হিসাব</summary><div class=cards>${stat([
       ["bank", "ব্যাংক ব্যালেন্স", tk(s.bank)],
       ["cash", "হাতে নগদ", tk(s.cash)],
-    ])}</div>${box([["save", "নিয়মিত সঞ্চয় কার্যক্রম"], ["bank", "আর্থিক ব্যবস্থাপনা"], ["admin", "স্বচ্ছ হিসাব ও জবাবদিহিতা"]], "hm-chips")}<section class=hm-about><h2>আমাদের সম্পর্কে</h2><p>QUBORA Society একটি স্বেচ্ছাসেবী ও ব্যক্তিগত উদ্যোগে প্রতিষ্ঠিত সঞ্চয় ও পারস্পরিক সহযোগিতাভিত্তিক সংগঠন। নিয়মিত সঞ্চয়ের অভ্যাস গড়ে তোলা, সদস্যদের মধ্যে আর্থিক সচেতনতা বৃদ্ধি এবং সম্মিলিত প্রচেষ্টার মাধ্যমে একটি সুসংগঠিত ও সহযোগিতামূলক আর্থিক পরিবেশ গড়ে তোলাই আমাদের মূল লক্ষ্য।</p><p>আমরা বিশ্বাস করি, ছোট ছোট সঞ্চয় এবং পারস্পরিক আস্থার সমন্বয়ই ভবিষ্যতের আর্থিক সক্ষমতার ভিত্তি তৈরি করতে পারে। তাই সদস্যদের স্বতঃস্ফূর্ত অংশগ্রহণ, স্বচ্ছতা, জবাবদিহিতা ও পারস্পরিক বিশ্বাসকে গুরুত্ব দিয়ে QUBORA Society এগিয়ে যেতে প্রতিশ্রুতিবদ্ধ।</p><p>আমাদের প্রত্যাশা, সম্মিলিত উদ্যোগ ও নিয়মতান্ত্রিক কার্যক্রমের মাধ্যমে সদস্যদের মধ্যে সঞ্চয়ের মানসিকতা তৈরি হবে এবং পারস্পরিক সহযোগিতার মাধ্যমে একটি সুন্দর, সুশৃঙ্খল ও সমৃদ্ধ ভবিষ্যৎ গড়ে উঠবে।</p></section><section class=hm-act><h2>আমাদের কার্যক্রম</h2><p>QUBORA Society-এর সকল কার্যক্রম পরিচালিত হয় সুশৃঙ্খল ব্যবস্থাপনা, স্বচ্ছ হিসাবরক্ষণ এবং সদস্যদের পারস্পরিক সহযোগিতার ভিত্তিতে। আমাদের প্রধান কার্যক্রমগুলো হলো:</p>${box([
+      ["loan", "মোট ঋণ বিতরণ", tk(s.lp)],
+      ["due", "বকেয়া ঋণ", tk(s.lo)],
+      ["ret", "ঋণ চার্জ আদায়", tk(s.lcc)],
+      ["exp", "মোট ব্যয়", tk(s.ex)],
+      ["inv", "চলমান বিনিয়োগ", tk(s.iv)],
+      ["ret", "বিনিয়োগ আয়", tk(s.ii)],
+      ["due", "ঋণ চার্জ বকেয়া", tk(s.lcd || 0)],
+      ["ret", "জরিমানা আদায় (আয় নয়)", tk(s.fi || 0)],
+      ...(s.pr ? [["save", "সদস্যদের মধ্যে বণ্টিত লাভ", tk(s.pr)]] : []),
+    ])}</div>${an(s)}<h2>মাসভিত্তিক মিলকরণ (${yb(s.yr || 2027)})</h2><div class=sc><table class=tbl><tr><th>মাস<th class=num>সদস্যদের জমা<th class=num>ব্যাংকে জমা<th>অবস্থা</tr>${s.mo.map((r) => `<tr><td data-l="মাস">${r.m}<td class=num data-l="সদস্যদের জমা">${tk(r.c)}<td class=num data-l="ব্যাংকে জমা">${tk(r.b)}<td data-l="অবস্থা">${r.c == r.b ? "<span class=ok>✓ মিলেছে</span>" : "<span class=no>✗ অমিল</span>"}</tr>`).join("")}</table></div></details>${box([["save", "নিয়মিত সঞ্চয় কার্যক্রম"], ["bank", "আর্থিক ব্যবস্থাপনা"], ["admin", "স্বচ্ছ হিসাব ও জবাবদিহিতা"]], "hm-chips")}<section class=hm-about><h2>আমাদের সম্পর্কে</h2><p>QUBORA Society একটি স্বেচ্ছাসেবী ও ব্যক্তিগত উদ্যোগে প্রতিষ্ঠিত সঞ্চয় ও পারস্পরিক সহযোগিতাভিত্তিক সংগঠন। নিয়মিত সঞ্চয়ের অভ্যাস গড়ে তোলা, সদস্যদের মধ্যে আর্থিক সচেতনতা বৃদ্ধি এবং সম্মিলিত প্রচেষ্টার মাধ্যমে একটি সুসংগঠিত ও সহযোগিতামূলক আর্থিক পরিবেশ গড়ে তোলাই আমাদের মূল লক্ষ্য।</p><p>আমরা বিশ্বাস করি, ছোট ছোট সঞ্চয় এবং পারস্পরিক আস্থার সমন্বয়ই ভবিষ্যতের আর্থিক সক্ষমতার ভিত্তি তৈরি করতে পারে। তাই সদস্যদের স্বতঃস্ফূর্ত অংশগ্রহণ, স্বচ্ছতা, জবাবদিহিতা ও পারস্পরিক বিশ্বাসকে গুরুত্ব দিয়ে QUBORA Society এগিয়ে যেতে প্রতিশ্রুতিবদ্ধ।</p><p>আমাদের প্রত্যাশা, সম্মিলিত উদ্যোগ ও নিয়মতান্ত্রিক কার্যক্রমের মাধ্যমে সদস্যদের মধ্যে সঞ্চয়ের মানসিকতা তৈরি হবে এবং পারস্পরিক সহযোগিতার মাধ্যমে একটি সুন্দর, সুশৃঙ্খল ও সমৃদ্ধ ভবিষ্যৎ গড়ে উঠবে।</p></section><section class=hm-act><h2>আমাদের কার্যক্রম</h2><p>QUBORA Society-এর সকল কার্যক্রম পরিচালিত হয় সুশৃঙ্খল ব্যবস্থাপনা, স্বচ্ছ হিসাবরক্ষণ এবং সদস্যদের পারস্পরিক সহযোগিতার ভিত্তিতে। আমাদের প্রধান কার্যক্রমগুলো হলো:</p>${box([
       ["save", "১. সদস্য সঞ্চয় ব্যবস্থাপনা", `প্রত্যেক সদস্যের জন্য প্রতি মাসে নির্ধারিত ${tk(s.per)} সঞ্চয় জমা গ্রহণ, সংরক্ষণ এবং ব্যক্তিভিত্তিক সঞ্চয়ের হিসাব যথাযথভাবে পরিচালনা করা।`],
       ["loan", "২. ঋণ ব্যবস্থাপনা", "সংগঠনের গঠনতন্ত্র ও নির্ধারিত নীতিমালা অনুসরণ করে সদস্যদের ঋণ প্রদান, কিস্তি আদায়, বকেয়া পর্যবেক্ষণ এবং ঋণসংক্রান্ত যাবতীয় আর্থিক তথ্য সংরক্ষণ করা।"],
       ["exp", "৩. মাসিক ব্যয় ব্যবস্থাপনা", "সংগঠনের দৈনন্দিন ও সাংগঠনিক ব্যয় নির্দিষ্ট খাত, তারিখ এবং পরিমাণ অনুযায়ী লিপিবদ্ধ করা, যাতে প্রতিটি ব্যয়ের স্বচ্ছতা ও জবাবদিহিতা নিশ্চিত হয়।"],
@@ -2846,17 +2990,146 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
       ["rules", "২. স্বচ্ছতা", "সকল আর্থিক লেনদেন, সঞ্চয়, ঋণ, ব্যয় ও বিনিয়োগের হিসাব স্পষ্ট, নির্ভুল এবং সবার কাছে বোধগম্য রাখা।"],
       ["admin", "৩. জবাবদিহিতা", "সংগঠনের প্রতিটি দায়িত্ব ও সিদ্ধান্তের ক্ষেত্রে যথাযথ জবাবদিহিতা নিশ্চিত করা এবং প্রত্যেক সদস্যকে নিজ নিজ দায়িত্ব পালনে সচেতন ও দায়িত্বশীল রাখা।"],
       ["inv", "৪. সম্মিলিত উন্নয়ন", "ব্যক্তিগত স্বার্থের পাশাপাশি সামষ্টিক কল্যাণকে গুরুত্ব দেওয়া এবং পারস্পরিক সহযোগিতা ও সম্মিলিত প্রচেষ্টার মাধ্যমে সকল সদস্যের আর্থিক সক্ষমতা ও ভবিষ্যৎ উন্নয়নে কাজ করা।"],
-    ], "hm-pr")}<p class=hm-vow><b>আমাদের বিশ্বাস:</b> বিশ্বাস আমাদের বন্ধন, স্বচ্ছতা আমাদের শক্তি, জবাবদিহিতা আমাদের দায়িত্ব এবং সম্মিলিত উন্নয়ন আমাদের লক্ষ্য।</p></section><details id=hmx class=hm-more ${window.__ho ? "open" : ""}><summary>বিস্তারিত আর্থিক হিসাব</summary><div class=cards>${stat([
-      ["loan", "মোট ঋণ বিতরণ", tk(s.lp)],
-      ["due", "বকেয়া ঋণ", tk(s.lo)],
-      ["ret", "ঋণ চার্জ আদায়", tk(s.lcc)],
-      ["exp", "মোট ব্যয়", tk(s.ex)],
-      ["inv", "চলমান বিনিয়োগ", tk(s.iv)],
-      ["ret", "বিনিয়োগ আয়", tk(s.ii)],
-    ])}${card("goal", `বার্ষিক সঞ্চয় লক্ষ্য (${yb(s.yr || 2027)})`, tk(s.goal), "", `<div class=bar role=progressbar aria-valuenow=${p} aria-valuemin=0 aria-valuemax=100><i style="width:${p}%"></i></div><small>${bn(p)}% অর্জিত</small>`)}</div>${an(s)}<h2>মাসভিত্তিক মিলকরণ (${yb(s.yr || 2027)})</h2><div class=sc><table class=tbl><tr><th>মাস<th class=num>সদস্যদের জমা<th class=num>ব্যাংকে জমা<th>অবস্থা</tr>${s.mo.map((r) => `<tr><td data-l="মাস">${r.m}<td class=num data-l="সদস্যদের জমা">${tk(r.c)}<td class=num data-l="ব্যাংকে জমা">${tk(r.b)}<td data-l="অবস্থা">${r.c == r.b ? "<span class=ok>✓ মিলেছে</span>" : "<span class=no>✗ অমিল</span>"}</tr>`).join("")}</table></div></details><section class=hm-end><h2>আমাদের পথচলা হোক বিশ্বাস ও ঐক্যের বন্ধনে।</h2><p>সঞ্চয়ের প্রতিটি পদক্ষেপ হোক ভবিষ্যতের নিরাপত্তা ও সম্মিলিত সমৃদ্ধির ভিত্তি।</p><b>QUBORA Society</b><p lang=en>Together We Save, Together We Grow.</p></section><section class=hm-contact><h2>যোগাযোগ</h2><p><b>মো: নজরুল ইসলাম</b> (সভাপতি)<br>গোহাইলবাড়ী, শিমুলিয়া, আশুলিয়া, সাভার ঢাকা।</p><a class=hm-call href="tel:01709634631">${ic(I.cash)}<span>কল করুন: ০১৭০৯৬৩৪৬৩১</span></a></section></div>`;
+    ], "hm-pr")}<p class=hm-vow><b>আমাদের বিশ্বাস:</b> বিশ্বাস আমাদের বন্ধন, স্বচ্ছতা আমাদের শক্তি, জবাবদিহিতা আমাদের দায়িত্ব এবং সম্মিলিত উন্নয়ন আমাদের লক্ষ্য।</p></section><section class=hm-end><h2>আমাদের পথচলা হোক বিশ্বাস ও ঐক্যের বন্ধনে।</h2><p>সঞ্চয়ের প্রতিটি পদক্ষেপ হোক ভবিষ্যতের নিরাপত্তা ও সম্মিলিত সমৃদ্ধির ভিত্তি।</p><b>QUBORA Society</b><p lang=en>Together We Save, Together We Grow.</p></section><section class=hm-contact><h2>যোগাযোগ</h2><p><b>মো: নজরুল ইসলাম</b> (সভাপতি)<br>গোহাইলবাড়ী, শিমুলিয়া, আশুলিয়া, সাভার ঢাকা।</p><a class=hm-call href="tel:01709634631">${ic(I.cash)}<span>কল করুন: ০১৭০৯৬৩৪৬৩১</span></a></section></div>`;
   }
   root.addEventListener("toggle", (e) => { if (e.target.id == "hmx") window.__ho = e.target.open; }, true);
   window.addEventListener("beforeprint", () => { const d = $("#hmx"); if (d) d.open = true; });
+
+  // ============================================================
+  // আকর্ষণ বাড়ানোর অংশ (শুধু যোগ করা): ব্যক্তিগত অগ্রগতি ও ব্যাজ + সম্মিলিত মাইলফলক
+  // ============================================================
+  // এ পর্যন্ত কয়টি মাসের জমা প্রাপ্য (বছর শুরু না হলে ০, শেষ হলে ১২)
+  function mdue() {
+    const y = +KS[0].slice(0, 4), n = new Date();
+    return n.getFullYear() < y ? 0 : n.getFullYear() > y ? 12 : n.getMonth() + 1;
+  }
+  // "আমার জমা": বার্ষিক লক্ষ্যের অগ্রগতি, নিয়মিত জমার ধারা ও ব্যাজ
+  function prog(r) {
+    const per = (PUB.s && +PUB.s.per) || 500,
+      d = r.d || {},
+      v = KS.map((k) => +d[k] || 0),
+      due = Math.min(mdue(), 12),
+      paid = v.filter((x) => x > 0).length,
+      tot = v.reduce((a, b) => a + b, 0),
+      goal = per * 12,
+      p = Math.min(100, Math.round((tot / goal) * 100));
+    let best = 0,
+      run = 0;
+    v.forEach((x) => {
+      run = x > 0 ? run + 1 : 0;
+      best = Math.max(best, run);
+    });
+    let cur = 0;
+    for (let i = due - 1; i >= 0 && v[i] > 0; i--) cur++;
+    const B = [
+      [paid >= 1, "🌱", "প্রথম জমা", 1 - paid],
+      [best >= 3, "🔥", "৩ মাসের ধারা", 3 - best],
+      [best >= 6, "⭐", "৬ মাসের ধারা", 6 - best],
+      [p >= 50, "🎯", "লক্ষ্যের অর্ধেক", 0],
+      [best >= 12 || paid >= 12, "🏆", "পূর্ণ বছর", 12 - Math.max(best, paid)],
+      [p >= 100, "💎", "লক্ষ্য পূরণ", 0],
+    ],
+      got = B.filter((b) => b[0]).length,
+      nx = B.find((b) => !b[0] && b[3] > 0),
+      hint = !got
+        ? "প্রথম মাসের জমা দিলেই প্রথম ব্যাজ পাবেন।"
+        : nx
+          ? "পরের ব্যাজ “" + nx[2] + "”: আর " + bn(nx[3]) + " মাস নিয়মিত জমা দিন।"
+          : got == B.length
+            ? "অভিনন্দন! সব ব্যাজ অর্জিত হয়েছে।"
+            : "নিয়মিত জমা চালিয়ে যান।";
+    return `<div class=qx-pr><h3>আপনার অগ্রগতি</h3><div class=qx-st><div><b>${bn(paid)}/১২</b><small>মাসে জমা</small></div><div><b>${bn(cur)}</b><small>চলমান ধারা (মাস)</small></div><div><b>${bn(best)}</b><small>সেরা ধারা (মাস)</small></div></div><div class=qx-lb><span>বার্ষিক লক্ষ্য ${tk(goal)}</span><b>${bn(p)}%</b></div><div class=bar role=progressbar aria-valuenow=${p} aria-valuemin=0 aria-valuemax=100><i style="width:${p}%"></i></div><h3 class=qx-h2>ব্যাজ (${bn(got)}/${bn(B.length)})</h3><div class=qx-bg>${B.map((b) => `<div class="qx-b${b[0] ? " on" : ""}"><span aria-hidden=true>${b[1]}</span><b>${b[2]}</b><small>${b[0] ? "অর্জিত" : "বাকি"}</small></div>`).join("")}</div><p class=qx-hn>${hint}</p></div>`;
+  }
+  // ড্যাশবোর্ড: সম্মিলিত মাইলফলক ও এই মাসে কতজন জমা দিলেন
+  function mile(s) {
+    const n = +s.n || 0,
+      y = +KS[0].slice(0, 4),
+      now = new Date(),
+      mi = now.getFullYear() == y ? now.getMonth() : now.getFullYear() < y ? 0 : 11,
+      k = KS[mi],
+      hasDep = Object.keys(ROSTER_DEP).length > 0;
+    let c = 0;
+    Object.values(ROSTER_DEP).forEach((d) => {
+      if ((+(d || {})[k] || 0) > 0) c++;
+    });
+    const pc = n ? Math.min(100, Math.round((c / n) * 100)) : 0,
+      cur = +(s.ys ?? s.sav) || 0,
+      goal = +s.goal || 0,
+      pp = goal ? Math.min(100, Math.round((cur / goal) * 100)) : 0,
+      st = [25, 50, 75, 100],
+      nxt = st.find((x) => pp < x);
+    return `<section class=qx-ml><h2>সম্মিলিত মাইলফলক</h2><div class=qx-r><span>👥 সদস্য ${bn(n)}/৭০</span><b>${n >= 70 ? "পূর্ণ ✓" : "চলমান"}</b></div><div class=qx-r><span>${MN[mi]} মাসে জমা দিয়েছেন</span><b>${hasDep ? bn(c) + "/" + bn(n) + " জন" : "তথ্য আসছে"}</b></div><div class=bar role=progressbar aria-valuenow=${pc} aria-valuemin=0 aria-valuemax=100><i style="width:${pc}%"></i></div><div class=qx-r><span>🎯 বার্ষিক সঞ্চয় লক্ষ্য</span><b>${bn(pp)}%</b></div><div class=qx-ms>${st.map((x) => `<div class="${pp >= x ? "on" : ""}"><i>${pp >= x ? "✓" : ""}</i><small>${bn(x)}%</small></div>`).join("")}</div><p class=qx-hn>${nxt ? "পরের মাইলফলক " + bn(nxt) + "%: আর " + tk(Math.max(0, Math.ceil((goal * nxt) / 100 - cur))) + " জমা হলেই পৌঁছাব।" : "সম্মিলিত লক্ষ্য পূরণ হয়েছে — সবাইকে অভিনন্দন!"}</p></section>`;
+  }
+
+  // ============================================================
+  // মাসভিত্তিক জমার রশিদ ("আমার জমা" থেকে সদস্য নিজেই নেবে)
+  // ============================================================
+  const QR = {};
+  function rcp(r) {
+    QR[r.n] = r;
+    const d = r.d || {},
+      pm = KS.map((k, i) => [i, +d[k] || 0]).filter((x) => x[1] > 0);
+    if (!pm.length)
+      return `<div class=qx-rp><h3>জমার রশিদ</h3><p class=qx-hn>মাসিক সঞ্চয় জমা হলে এখান থেকে সেই মাসের রশিদ নিতে পারবেন।</p></div>`;
+    const last = pm[pm.length - 1][0];
+    return `<div class=qx-rp><h3>জমার রশিদ</h3><p class=qx-hn>যে মাসের রশিদ চান সেটি বেছে নিন। রশিদ প্রিন্ট বা PDF করে রাখতে পারবেন।</p><div class=qx-rr><select aria-label="মাস বাছুন">${KS.map((k, i) => `<option value=${i} ${+d[k] > 0 ? "" : "disabled"} ${i == last ? "selected" : ""}>${MN[i]} ${yb(k.slice(0, 4))}${+d[k] > 0 ? "" : " — জমা হয়নি"}</option>`).join("")}</select><button data-q=open data-n="${E(r.n)}">রশিদ দেখুন</button></div></div>`;
+  }
+  function rcHtml(r, mi) {
+    const d = r.d || {},
+      v = +d[KS[mi]] || 0,
+      yr = KS[0].slice(0, 4),
+      per = (PUB.s && +PUB.s.per) || 500,
+      tot = KS.slice(0, mi + 1).reduce((a, k) => a + (+d[k] || 0), 0),
+      pc = Math.min(100, Math.round((tot / (per * 12)) * 100)),
+      no = r.no ? String(r.no).padStart(3, "0") : "",
+      rn = "QB-" + yr + String(mi + 1).padStart(2, "0") + (no ? "-" + no : ""),
+      dt = new Date().toLocaleDateString(LN == "en" ? "en-GB" : "bn-BD", { day: "numeric", month: "long", year: "numeric" }),
+      ml = MN[mi] + " " + yb(yr),
+      row = (a, b) => `<div class=qx-kv><span>${a}</span><b>${b}</b></div>`;
+    return `<div class=qx-rc id=qx-rc><div class=qx-hd><span class=qx-lg>${LOGO ? `<img src="${LOGO}" alt="">` : "Q"}</span><b>QUBORA</b><small>Trust &amp; Savings</small><i>ঐক্যে সঞ্চয়, সম্মিলিত প্রচেষ্টায় সমৃদ্ধি</i></div><div class=qx-bd><div class=qx-tt><span>মাসিক সঞ্চয় জমার রশিদ</span><em>${rn}</em></div><p class=qx-gr>প্রিয় <b>${E(r.n)}</b>,<br>আপনার <b>${ml}</b> মাসের মাসিক সঞ্চয় বাবদ <b>${tk(v)}</b> সফলভাবে জমা হয়েছে। আপনার এই নিয়মিত সঞ্চয়ের জন্য আন্তরিক ধন্যবাদ।</p><div class=qx-am><small>${ml} মাসের জমা</small><b>${tk(v)}</b><span class=qx-ok>✓ জমা গৃহীত</span></div><div class=qx-pf></div>${row("জমার মাস", ml)}${row("জমার পরিমাণ", tk(v))}${row("এ পর্যন্ত মোট জমা (" + MN[mi] + " পর্যন্ত)", tk(tot))}${row("বার্ষিক লক্ষ্যের অগ্রগতি", bn(pc) + "%")}<div class=qx-pb><i style="width:${pc}%"></i></div>${row("রশিদ তৈরির তারিখ", dt)}<p class=qx-wish>আপনার প্রতিটি জমা শুধু ব্যক্তিগত সঞ্চয় নয় — এটি আমাদের সবার সম্মিলিত সমৃদ্ধির ভিত্তি। নিয়মিত সঞ্চয় চালিয়ে যান, ভবিষ্যৎ নিরাপদ করুন।</p><div class=qx-sg><div class=qx-seal><div><b>QUBORA</b>জমা গৃহীত</div></div><p class=qx-nt>এটি সাইটের তথ্য থেকে তৈরি ডিজিটাল রশিদ। সমিতির মূল খাতার সাথে মিলিয়ে নিন। যোগাযোগ: মো: নজরুল ইসলাম (সভাপতি), ০১৭০৯৬৩৪৬৩১।</p></div><p class=qx-ft>Together We Save, Together We Grow.</p></div></div>`;
+  }
+  function rcClose() {
+    const o = document.querySelector(".qx-ov");
+    if (o) o.remove();
+    document.body.classList.remove("qx-p");
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-q]");
+    if (!b) return;
+    const a = b.dataset.q;
+    if (a == "open") {
+      const r = QR[b.dataset.n],
+        s = b.parentNode.querySelector("select");
+      if (!r || !s) return;
+      rcClose();
+      const mi = +s.value,
+        o = document.createElement("div");
+      o.className = "qx-ov";
+      o.setAttribute("role", "dialog");
+      o.setAttribute("aria-modal", "true");
+      o.setAttribute("aria-label", "জমার রশিদ");
+      o.dataset.mi = mi;
+      o.dataset.n = r.n;
+      o.innerHTML = `<div class=qx-box>${rcHtml(r, mi)}<div class=qx-act><button data-q=print>প্রিন্ট / PDF সেভ করুন</button>${navigator.share ? "<button data-q=share class=sec>শেয়ার করুন</button>" : ""}<button data-q=close class=sec>বন্ধ করুন</button></div></div>`;
+      document.body.append(o);
+      const f = o.querySelector("[data-q=print]");
+      if (f) f.focus();
+    } else if (a == "close") rcClose();
+    else if (a == "print") {
+      document.body.classList.add("qx-p");
+      window.print();
+    } else if (a == "share") {
+      const o = b.closest(".qx-ov"),
+        r = QR[o.dataset.n],
+        mi = +o.dataset.mi,
+        v = +(r.d || {})[KS[mi]] || 0;
+      navigator.share({ title: "QUBORA জমার রশিদ", text: "QUBORA Trust & Savings — " + r.n + ": " + MN[mi] + " " + yb(KS[0].slice(0, 4)) + " মাসের সঞ্চয় " + tk(v) + " জমা হয়েছে।" }).catch(() => {});
+    }
+  });
+  window.addEventListener("afterprint", () => document.body.classList.remove("qx-p"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key == "Escape") rcClose();
+  });
   function me() {
     let sv = "";
     try {
@@ -2960,7 +3233,7 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
     if (!k) return [];
     return ROSTER.filter((x) => cd(x[2]) === k).map((x) => {
       const dep = ROSTER_DEP[x[0]] || {};
-      return { n: x[1], t: sum(dep), d: dep, dd: {} };
+      return { n: x[1], no: x[0], t: sum(dep), d: dep, dd: {} };
     });
   }
   async function look() {
@@ -3009,7 +3282,7 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
       o.innerHTML = rs
         .map(
           (r) =>
-            `<h2>${E(r.n)}</h2><div class=c><small>আপনার মোট জমা</small><b>${tk(r.t)}</b></div>${ycht(r)}<div class="sc u-mt10">${r.f && r.f[0] > 0 ? `<div class="c u-mt10"><small>জরিমানা (প্রাপ্য · আদায় · বাকি)</small><b>${tk(r.f[0])} · ${tk(r.f[1])} · ${tk(r.f[2])}</b></div>` : ""}</div>`,
+            `<h2>${E(r.n)}</h2><div class=c><small>আপনার মোট জমা</small><b>${tk(r.t)}</b></div>${r.pr > 0 ? `<div class="c u-mt10"><small>লাভের অংশ · মোট ফেরতযোগ্য</small><b>${tk(r.pr)} · ${tk(r.t + r.pr)}</b></div>` : ""}${ycht(r)}${prog(r)}${rcp(r)}<div class="sc u-mt10">${r.f && r.f[0] > 0 ? `<div class="c u-mt10"><small>জরিমানা (প্রাপ্য · আদায় · বাকি)</small><b>${tk(r.f[0])} · ${tk(r.f[1])} · ${tk(r.f[2])}</b></div>` : ""}</div>`,
         )
         .join("");
       // কোড মিললে লগইন ঘর সরে গিয়ে জমার পাতা খোলে
@@ -3760,6 +4033,8 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
   "নীতিমালা ও গঠনতন্ত্র": "Rules & Constitution", "নীতিমালা": "Rules", "ব্যবস্থাপনা": "management", "সদস্য সঞ্চয় ব্যবস্থাপনা": "Member savings management", "ঋণ ব্যবস্থাপনা": "Loan management", "মাসিক ব্যয় ব্যবস্থাপনা": "Monthly expense management", "বিনিয়োগ ব্যবস্থাপনা": "Investment management", "আর্থিক প্রতিবেদন ও হিসাব পর্যালোচনা": "Financial reports and account review", "কল করুন: ০১৭০৯৬৩৪৬৩১": "Call: 01709634631", "লোগো": "logo", "এই ডিভাইসে কোড মনে রাখুন": "Remember code on this device", "শুধু নিজের ফোন বা কম্পিউটারে চালু করুন। টিক তুলে \"দেখুন\" চাপলে সেভ করা কোড মুছে যাবে।": "Use this only on your own phone or computer. If you tick this and press \"View\", the saved code will be erased."});
   Object.assign(EN, {"সদস্যের নাম": "Member name", "দেরি (মাস)": "Delay (months)", "প্রাপ্য (৳)": "Due (৳)", "আদায় (৳)": "Collected (৳)", "বাকি (৳)": "Outstanding (৳)", "সদস্য ও জমা": "Members & deposits", "ঋণ রেজিস্টার": "Loan register", "ব্যাংক হিসাব": "Bank account", "জমার তারিখ ও জরিমানা": "Deposit dates & fines", "মাসিক রিপোর্ট": "Monthly report", "সদস্য খতিয়ান": "Member ledger", "আর্থিক সারসংক্ষেপ": "Financial summary", "মাসিক ব্যয়": "Monthly expenses", "সংগ্রাহক হিসাব": "Collector accounts", "বিনিয়োগ রেজিস্টার": "Investment register", "বিনিয়োগ লেনদেন": "Investment transactions", "ঋণ বিতরণ ও": "Loan disbursement and", "% Flat চার্জ আদায় রেজিস্টার": "% flat charge collection register", ") জায়গায় নতুন শক্তিশালী র‍্যান্ডম কোড বসবে। এই সদস্যদের নতুন কোড জানাতে হবে (CSV থেকে নিন) এবং আবার প্রকাশ করতে হবে।": ") will get new strong random codes. These members must be told their new codes (take them from the CSV) and you must publish again.", ")। কিছু বদলানো হয়নি।": "). Nothing was changed.", ")। শক্তিশালী কোড দিন, অথবা ফাঁকা রাখুন (নিজে তৈরি হবে)।": "). Enter a strong code, or leave it empty (one will be generated).", ", বিনিয়োগ লেনদেন": ", investment transactions", ", লেনদেন": ", transactions", "Excel-এ এক্সপোর্ট": "Export to Excel", "index.html ডাউনলোড হয়েছে। সদস্য রেকর্ড:": "index.html downloaded. Member records:", "· বার্ষিক মোট লক্ষ্য": "· Annual total target", "· বার্ষিক লক্ষ্য/সদস্য": "· Annual target/member", "· মাসিক জমা": "· Monthly deposit", "। QUBORA_Trust_Society.xlsx-এর শিট ব্যবহার করুন": ". Use the sheets of QUBORA_Trust_Society.xlsx", "। এখন কোড মেলান ও": ". Now match the codes and", "। কোড বদলান বা নতুন করে তৈরি করুন।": ". Change the code or generate a new one.", "। বর্তমান সদস্য-জমা, ব্যাংক, ঋণ, ব্যয় ও বিনিয়োগ এক্সেলের ডেটায় বদলে যাবে; কোড, জমার তারিখ, জরিমানা ও সংগ্রাহক হিসাব থাকবে। আগে ব্যাকআপ নামবে।": ". Current member deposits, bank, loans, expenses and investments will be replaced with the Excel data; codes, deposit dates, fines and collector accounts will be kept. A backup is downloaded first.", "অক্ষরের কম, শুধু সংখ্যা বা সহজ": "characters, digits only, or too simple", "অননুমোদিত ক্ষতি/চার্জ (বাদ নয়)": "Unapproved loss/charge (not deducted)", "অননুমোদিত ব্যয় (লাভ থেকে বাদ নয়)": "Unapproved expense (not deducted from profit)", "অনুমোদনকারী": "Approved by", "অনুমোদিত অন্যান্য": "Approved other", "অনুমোদিত কমিটি": "Approved committee", "অপেক্ষমাণ": "Pending", "অফিস ও প্রশাসন": "Office & administration", "আইন ও পেশাগত ফি": "Legal & professional fees", "আগের আলাদা কোড থাকায়": "because they already had a separate code", "আদায়ের হার": "Collection rate", "ইমপোর্ট করুন": "Import", "ইমপোর্ট হয়নি:": "Not imported:", "ঋণ আদায় জমা": "Loan collection deposit", "ঋণ নেওয়া (৳)": "Loan taken (৳)", "ঋণ বিতরণে উত্তোলন": "Withdrawal for loan disbursement", "ঋণ/সহায়তা": "Loan/assistance", "এই ব্রাউজারে .xlsx পড়া যায় না। Chrome/Edge/Safari-র নতুন সংস্করণ ব্যবহার করুন": "This browser cannot read .xlsx. Use a newer version of Chrome, Edge or Safari", "এক্সপোর্ট করার মতো টেবিল নেই।": "There is no table to export.", "এক্সেল ইমপোর্ট ✓ সদস্য": "Excel import ✓ members", "এক্সেল থেকে ইমপোর্ট": "Import from Excel", "এক্সেল পড়া হচ্ছে…": "Reading Excel…", "এক্সেল ফাইলটি পড়া যায়নি": "The Excel file could not be read", "এক্সেলে": "In Excel", "এক্সেলে কোনো সদস্য পাওয়া যায়নি": "No members were found in the Excel file", "এক্সেলে নেই এমন": "not in Excel", "এক্সেলের কাঠামো মেলেনি:": "The Excel structure does not match:", "এক্সেলের ডেটা ইমপোর্ট করবেন?": "Import the Excel data?", "এনক্রিপশন যাচাই মেলেনি (সদস্য": "Encryption check failed (member", "কোড মেলেনি। অক্ষরগুলো আবার দেখে নিন (বড়/ছোট হাতের পার্থক্য নেই)। তবুও না মিললে অ্যাডমিনের কাছ থেকে কোডটি যাচাই করে নিন।": "The code did not match. Check the characters again (upper/lower case does not matter). If it still does not match, verify the code with the admin.", "কোডটি দুর্বল (": "The code is weak (", "কোন হিসাব থেকে": "From which account", "কোষাধ্যক্ষকে জমা (৳)": "Deposited with treasurer (৳)", "ক্রমিক ভুল": "Serial number is wrong", "ক্ষতি/চার্জ সভায় 'অনুমোদিত' না হলে লাভ থেকে বাদ যায় না (ধারা ৪.৪)।": "A loss/charge is not deducted from profit unless it is marked 'Approved' at a meeting (Clause 4.4).", "ঘাটতি (৳)": "Shortfall (৳)", "চাপুন।": "press.", "জন সদস্য অপরিবর্তিত থাকবে।": "members will remain unchanged.", "জনের কোড বসানো হয়েছে।": "codes were set.", "জনেরটি অপরিবর্তিত।": "left unchanged.", "জমার তারিখ": "Deposit date", "জরিমানা আদায় (আয় নয়)": "Fines collected (not income)", "জরিমানা আদায় (৳)": "Fines collected (৳)", "জরিমানা আদায় বাকি": "Fines yet to be collected", "জরিমানা তহবিল (আয় নয়)": "Fine fund (not income)", "জরিমানা তহবিল (৳)": "Fine fund (৳)", "জরিমানা থেকে ব্যয়": "Expense from fines", "জরিমানা থেকে ব্যয় (৳)": "Expense from fines (৳)", "জরিমানা প্রাপ্য": "Fines due", "জরিমানা প্রাপ্য (জমার তারিখ থেকে)": "Fines due (from deposit date)", "জরিমানা বাকি": "Fines outstanding", "জরিমানা হিসাব (আয় নয়)": "Fine account (not income)", "জরিমানার বিবরণ": "Fine details", "জরুরি ব্যয়": "Emergency expense", "টি ঋণের মেয়াদ ১ মাস নয় (অ্যাপের নিয়মে সর্বোচ্চ ১ মাস)।": "loan(s) do not have a 1-month term (the app rule allows at most 1 month).", "ট্যাব থেকে স্বয়ংক্রিয়ভাবে আসে (লেনদেন না থাকলে নিজে লিখতে পারবেন)।": "tab (if there are no transactions, you can enter them yourself).", "দুর্বল কোড (": "Weak codes (", "দুর্বল কোড নতুন করে তৈরি করবেন?": "Regenerate the weak codes?", "দুর্বল কোডগুলোর (": "of the weak codes (", "দেরিতে জমা": "Late deposit", "নতুন কোড দিন": "Enter a new code", "নতুন সদস্য ভর্তি বন্ধ": "New member admission closed", "নিট আয় = ঋণ চার্জ + বিনিয়োগ আয় − অনুমোদিত ক্ষতি/চার্জ − অনুমোদিত ব্যয় (ধারা ৪.৪)": "Net income = loan charge + investment income − approved loss/charge − approved expense (Clause 4.4)", "নিট প্রকৃত আয় / (ক্ষতি)": "Net actual income / (loss)", "পেমেন্ট পদ্ধতি": "Payment method", "প্রকাশ বন্ধ: দুর্বল কোড (": "Publishing blocked: weak codes (", "প্রকাশিত ✓ — সতর্কতা: এই এন্ট্রিগুলোতে সমস্যা আছে, দেখে নিন:": "Published ✓ — Warning: these entries have problems, please check:", "প্রকৃত বিনিয়োগ আয়": "Actual investment income", "প্রতি ঋণের জন্য একটি সারি। মেয়াদ সর্বোচ্চ ১ মাস। চার্জ = মূল ঋণ × হার × মেয়াদ। আদায়কৃত মূল ও চার্জ আলাদা লিখুন।": "One row per loan. The term is at most 1 month. Charge = principal × rate × term. Enter the principal collected and the charge collected separately.", "প্রতি দেরিতে জরিমানা (৳)": "Fine per late deposit (৳)", "প্রতি মাসে সদস্য কবে সঞ্চয় দিয়েছেন তার তারিখ লিখুন। ১০ তারিখের পর হলে লাল দাগ ও জরিমানা প্রাপ্য হিসাব হয় (ধারা ২.৩–২.৪)। আদায় হলে \"জরিমানা\" ট্যাবে লিখুন।": "Enter the date each member paid their savings each month. After the 10th it is marked red and a fine becomes due (Clauses 2.3–2.4). When collected, record it in the \"Fines\" tab.", "প্রতিটি বিনিয়োগের জন্য একটি সারি। মূলধন, ফেরত ও প্রকৃত আয়": "One row per investment. Capital, returns and actual income come automatically from the", "প্রতিটি ব্যয় আলাদা সারিতে লিখুন। মাসিক সারসংক্ষেপ স্বয়ংক্রিয়ভাবে হিসাব হবে।": "Enter each expense in a separate row. The monthly summary is calculated automatically.", "প্রতিটি ব্যাংক জমা বা উত্তোলন আলাদা সারিতে লিখুন। ব্যালেন্স স্বয়ংক্রিয়ভাবে হিসাব হবে।": "Enter each bank deposit or withdrawal in a separate row. The balance is calculated automatically.", "প্রতিটি সংগ্রহ ও কোষাধ্যক্ষকে জমা আলাদা সারিতে লিখুন। জমা বাকি = সংগৃহীত − জমা (ধারা ২.৮–২.৯)। রসিদ/প্রমাণ নং লিখুন।": "Enter each collection and deposit with the treasurer in a separate row. Not yet deposited = collected − deposited (Clauses 2.8–2.9). Enter the receipt/proof number.", "প্রতিষ্ঠান / পক্ষ": "Organization / party", "প্রত্যাশিত আয় (৳)": "Expected income (৳)", "প্রত্যাশিত হার (%)": "Expected rate (%)", "প্রাপক / প্রতিষ্ঠান": "Payee / organization", "প্রিন্ট রিপোর্ট": "Print report", "ফাইল পড়া যায়নি।": "The file could not be read.", "ফাইল মেলেনি (ক্রমিক বা নাম আলাদা:": "The file does not match (serial number or name differs:", "ফাইলটি সঠিক .xlsx নয়": "The file is not a valid .xlsx", "ফাইলে 'ক্রমিক' ও 'কোড' কলাম লাগবে। কিছু বদলানো হয়নি।": "The file needs 'Serial' and 'Code' columns. Nothing was changed.", "ফেরত পাওয়া মূলধন": "Capital returned", "ফেরত মূলধন মূলধনের চেয়ে বেশি হতে পারে না।": "Returned capital cannot exceed the capital.", "বকেয়া মূল (৳)": "Outstanding principal (৳)", "বর্তমান ব্যাংক ব্যালেন্স": "Current bank balance", "বাতিল করুন": "Cancel", "বাস্তব জমা (৳)": "Actual deposit (৳)", "বাস্তবে আদায়কৃত ঋণ চার্জ": "Loan charge actually collected", "বিনিয়োগ ক্ষতি/চার্জ": "Investment loss/charge", "বিনিয়োগ লেনদেন ও রিটার্ন": "Investment transactions & returns", "বিনিয়োগের উদ্দেশ্য": "Investment purpose", "বিনিয়োগের টাকা দেওয়া, মূলধন ফেরত, প্রকৃত আয় এবং ক্ষতি/চার্জ প্রতিটি আলাদা সারিতে লিখুন। Investment ID ড্রপডাউন থেকে নির্বাচন করুন।": "Enter each investment payout, capital return, actual income and loss/charge in a separate row. Select the Investment ID from the dropdown.", "বিনিয়োগের তারিখ": "Investment date", "বিনিয়োগের ধরন": "Investment type", "বিবরণ / উদ্দেশ্য": "Description / purpose", "বিবরণ / প্রাপক / ব্যয়ের খাত": "Description / payee / expense category", "ব্যবসায়িক বিনিয়োগ": "Business investment", "ব্যয়ের খাত": "Expense category", "ব্যয়ের সারি সভার অনুমোদন ছাড়া আসবে (অ্যাপে অনুমোদন দিলে নিট আয়ে ধরা হবে)।": "Expense rows come in without meeting approval (once approved in the app, they are counted in net income).", "ব্যাংক থেকে উত্তোলন (৳)": "Withdrawal from bank (৳)", "ব্যাংক মুনাফা": "Bank profit", "ব্যাংক হিসাব — মাসিক জমা ও উত্তোলন রেজিস্টার": "Bank account — monthly deposit & withdrawal register", "ব্যাংকে জমা বাকি (হাতে নগদ)": "Not yet deposited in bank (cash in hand)", "ব্যাংকে জমা বাকি (৳)": "Not yet deposited in bank (৳)", "ব্যালেন্স (৳)": "Balance (৳)", "ভাউচার / রেফারেন্স": "Voucher / reference", "মন্তব্য": "Remarks", "মাসভিত্তিক সারসংক্ষেপ": "Month-wise summary", "মাসিক আর্থিক রিপোর্ট —": "Monthly financial report —", "মিটিং ও যাতায়াত": "Meetings & travel", "মূল (৳)": "Principal (৳)", "মেয়াদ সর্বোচ্চ ১ মাস (গঠনতন্ত্র ৩.৩)।": "Term is at most 1 month (Constitution 3.3).", "মেয়াদপূর্তির তারিখ": "Maturity date", "মেয়াদি আমানত": "Term deposit", "মোট পরিচালন ব্যয়": "Total operating expense", "মোট বকেয়া (মূল + চার্জ) (৳)": "Total outstanding (principal + charge) (৳)", "মোট বিনিয়োগের মূলধন": "Total investment capital", "মোবাইল ব্যাংকিং": "Mobile banking", "রক্ষণাবেক্ষণ": "Maintenance", "রসিদ / জমার প্রমাণ": "Receipt / proof of deposit", "রেফারেন্স / ভাউচার": "Reference / voucher", "লক্ষ্য (৳)": "Target (৳)", "লক্ষ্য = সদস্য × মাসিক জমা; ঘাটতি = max(0, লক্ষ্য − জমা)। সব মান মূল ডেটা থেকে স্বয়ংক্রিয়, সম্পাদনাযোগ্য নয়।": "Target = members × monthly deposit; shortfall = max(0, target − deposit). All values are automatic from the source data and not editable.", "লাভের অংশ (৳)": "Profit share (৳)", "লেনদেনের ধরন": "Transaction type", "সংগৃহীত (৳)": "Collected (৳)", "সংগ্রহের তারিখ": "Collection date", "সংগ্রাহকদের জমা বাকি": "Collectors' pending deposits", "সংগ্রাহকদের সঞ্চয় সংগ্রহ ও কোষাধ্যক্ষকে জমা": "Collectors' savings collection & deposit with treasurer", "সঞ্চয় বকেয়া (৳)": "Savings due (৳)", "সঠিক তারিখ দিন।": "Enter a valid date.", "সঠিক সংখ্যা দিন।": "Enter a valid number.", "সদস্য ও জমা, ব্যাংক, ঋণ, ব্যয় ও বিনিয়োগ এক্সেলের ডেটায় বদলে যাবে। সদস্যদের কোড, জমার তারিখ, জরিমানা ও সংগ্রাহক হিসাব অপরিবর্তিত থাকবে। ইমপোর্টের আগে ব্যাকআপ নামবে। তারপর \"প্রকাশ করুন\" চাপতে হবে।": "Members & deposits, bank, loans, expenses and investments will be replaced with the Excel data. Member codes, deposit dates, fines and collector accounts will stay unchanged. A backup is downloaded before the import. Then you must press \"Publish\".", "সদস্য কোড আমদানি (CSV: ক্রমিক, নাম, কোড)": "Import member codes (CSV: serial, name, code)", "সদস্য কোড তৈরি করে আগে প্রকাশ করুন।": "Generate member codes and publish first.", "সদস্য খতিয়ান —": "Member ledger —", "সদস্য বেছে নিন": "Select a member", "সদস্যদের থেকে সংগ্রহ (৳)": "Collected from members (৳)", "সদস্যদের বাস্তব মোট জমা": "Members' actual total deposits", "সদস্যদের মোট ফেরত": "Total returned to members", "সদস্যদের সভায় 'অনুমোদিত' না হলে ব্যয় লাভ থেকে বাদ যায় না (ধারা ৪.৪)।": "An expense is not deducted from profit unless it is marked 'Approved' at a members' meeting (Clause 4.4).", "সদস্যের ক্রমিক": "Member serial no.", "সদস্যের জমা, লাভের অংশ, সঞ্চয় বকেয়া ও ঋণ — Member ID দিয়ে সংযুক্ত। একজনের প্রিন্টযোগ্য খতিয়ানের জন্য উপরে সদস্য বেছে নিন।": "Member deposits, profit share, savings due and loans — linked by Member ID. For one member's printable ledger, select the member above.", "সভার অনুমোদন (ক্ষতির জন্য)": "Meeting approval (for loss)", "সম্পূর্ণ ফেরত": "Fully returned", "সর্বমোট": "Grand total", "সালের জমার চার্ট": "deposit chart", "স্টেশনারি ও প্রিন্টিং": "Stationery & printing", "স্লিপ/চেক নং": "Slip/cheque no.", "হলুদ ঘর = ইনপুট · সবুজ ঘর = স্বয়ংক্রিয় হিসাব (Formula)। একদম নিচের ফাঁকা সারিতে লিখলেই নতুন এন্ট্রি তৈরি হবে। ডানে-বামে স্ক্রল করুন।": "Yellow cells = input · green cells = automatic calculation (formula). Writing in the empty row at the very bottom creates a new entry. Scroll left and right.", "হিসাবের সারসংক্ষেপ": "Account summary", "হোম": "Home", "১০ তারিখের পর সঞ্চয় দিলে ১০ টাকা জরিমানা (ধারা ২.৪)। এটি সমিতির আয় নয়, লাভ বণ্টনে ধরা হয় না। কমিটির খরচে ব্যয় হলে ধরন 'জরিমানা থেকে ব্যয়' দিন।": "A savings deposit after the 10th incurs a fine of BDT 10 (Clause 2.4). This is not income of the Society and is not counted in profit distribution. If it is spent on committee expenses, set the type to 'Expense from fines'.", "৭০ জন সদস্য পূর্ণ হওয়ায় বর্তমানে নতুন সদস্য নেওয়া হচ্ছে না।": "As all 70 members are in place, new members are not being accepted at present.", "— সব সদস্যের তালিকা —": "— All members —", "⚙ বছর · মাস · দ্রুত পূরণ · নতুন সদস্য": "⚙ Year · Month · Quick fill · New member", "সদস্য সংখ্যা": "Member count", "টেবিল ভিউ": "Table view", "কার্ড ভিউ": "Card view", "এখনো কোনো সদস্য নেই।": "No members yet."});
   Object.assign(EN, {"ব্যাংকের নাম": "Bank name", "হিসাব নং": "Account no.", "বণ্টনযোগ্য লাভ": "Distributable profit", "হিসাবের খাত": "Account category", "আগে \"প্রকাশ\" চাপুন, তারপর ডাউনলোড করে GitHub-এ আপলোড করুন।": "First press \"Publish\", then download the file and upload it to GitHub."});
+  Object.assign(EN, {"আপনার অগ্রগতি": "Your progress", "মাসে জমা": "months paid", "চলমান ধারা (মাস)": "Current streak (months)", "সেরা ধারা (মাস)": "Best streak (months)", "প্রথম জমা": "First deposit", "৩ মাসের ধারা": "3-month streak", "৬ মাসের ধারা": "6-month streak", "লক্ষ্যের অর্ধেক": "Half the goal", "পূর্ণ বছর": "Full year", "লক্ষ্য পূরণ": "Goal reached", "অর্জিত": "Earned", "বাকি": "Locked", "সম্মিলিত মাইলফলক": "Collective milestones", "পূর্ণ ✓": "Full ✓", "চলমান": "In progress", "তথ্য আসছে": "Data coming", "প্রথম মাসের জমা দিলেই প্রথম ব্যাজ পাবেন।": "Make your first monthly deposit to earn your first badge.", "নিয়মিত জমা চালিয়ে যান।": "Keep depositing regularly.", "অভিনন্দন! সব ব্যাজ অর্জিত হয়েছে।": "Congratulations! All badges earned.", "সম্মিলিত লক্ষ্য পূরণ হয়েছে — সবাইকে অভিনন্দন!": "The collective goal is reached — congratulations to all!"});
+  Object.assign(EN, {"জমার রশিদ": "Deposit receipt", "মাসিক সঞ্চয় জমার রশিদ": "Monthly savings deposit receipt", "রশিদ দেখুন": "View receipt", "প্রিন্ট / PDF সেভ করুন": "Print / Save as PDF", "শেয়ার করুন": "Share", "বন্ধ করুন": "Close", "জমা হয়েছে ✓": "Paid ✓", "রশিদ নং": "Receipt no.", "সদস্য ক্রমিক": "Member serial", "জমার মাস": "Deposit month", "জমার পরিমাণ": "Amount deposited", "বার্ষিক লক্ষ্যের অগ্রগতি": "Annual goal progress", "রশিদ তৈরির তারিখ": "Receipt date", "মাসিক সঞ্চয় জমা হলে এখান থেকে সেই মাসের রশিদ নিতে পারবেন।": "Once your monthly saving is deposited, you can get that month's receipt here.", "যে মাসের রশিদ চান সেটি বেছে নিন। রশিদ প্রিন্ট বা PDF করে রাখতে পারবেন।": "Choose the month you want a receipt for. You can print it or save it as a PDF."});
   const BC = "\u0980-\u09FF\u200c\u200d",
     HAS = new RegExp("[" + BC + "]"),
     ER = new RegExp(
@@ -3841,6 +4116,77 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
   const BL = { home: ["হোম", "Home"], me: ["আমার জমা", "My deposits"], rules: ["নীতিমালা", "Rules"], admin: ["অ্যাডমিন", "Admin"] },
     bnav = (tb, cur) =>
       `<nav class=btm aria-label="${LN == "en" ? "Bottom menu" : "নিচের মেনু"}">${tb.map((t) => `<a href="#${t[0]}" class="${cur == t[0] ? "on" : ""}"${cur == t[0] ? " aria-current=page" : ""}>${ic(I[t[0]])}<span>${BL[t[0]][LN == "en" ? 1 : 0]}</span></a>`).join("")}</nav>`;
+  // ---- আরও গতি: স্ক্রলে কার্ড ভেসে ওঠা + ট্যাবের সরে-যাওয়া দাগ (reduced-motion মানলে বন্ধ) ----
+  const RM = () => !!window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let rvIO,
+    memo = {};
+  const SL = [[".btm", "b"], [".sub", "s"]];
+  function geo(on) {
+    return { l: on.offsetLeft, t: on.offsetTop, w: on.offsetWidth, h: on.offsetHeight };
+  }
+  function putInd(ind, o) {
+    ind.style.cssText = "left:" + o.l + "px;top:" + o.t + "px;width:" + o.w + "px;height:" + o.h + "px";
+  }
+  function slide() {
+    SL.forEach(([sel, key]) => {
+      const c = root.querySelector(sel),
+        on = c && c.querySelector(".on");
+      if (!c || !on || !c.offsetWidth) { memo[key] = null; return; }
+      const g = geo(on),
+        p = memo[key],
+        ind = document.createElement("i");
+      ind.className = "ind";
+      ind.setAttribute("aria-hidden", "true");
+      c.classList.add("has-ind");
+      c.prepend(ind);
+      const go = p && !RM() && (p.l != g.l || p.t != g.t || p.w != g.w);
+      putInd(ind, go ? p : g);
+      if (go) {
+        void ind.offsetWidth;
+        ind.classList.add("mv");
+        putInd(ind, g);
+      }
+      memo[key] = g;
+    });
+  }
+  window.addEventListener("resize", () => {
+    SL.forEach(([sel, key]) => {
+      const c = root.querySelector(sel),
+        on = c && c.querySelector(".on"),
+        ind = c && c.querySelector(":scope > .ind");
+      if (!on || !ind || !c.offsetWidth) return;
+      ind.classList.remove("mv");
+      memo[key] = geo(on);
+      putInd(ind, memo[key]);
+    });
+  });
+  // পাতা খুললে যে কার্ড স্ক্রিনের নিচে থাকে, সেগুলো স্ক্রল করে সামনে এলে নিচ থেকে হালকা ভেসে উঠবে
+  function reveal() {
+    if (rvIO) rvIO.disconnect();
+    rvIO = null;
+    if (!fresh || tab == "admin" || RM() || !("IntersectionObserver" in window)) return;
+    const vh = window.innerHeight,
+      els = [...root.querySelectorAll("main .card, main .pn, main .sc, main .yc, main .hm-grid > div, main .hm-pr > div, main .hm-chips > div")].filter(
+        (e) => e.getBoundingClientRect().top > vh * 0.95,
+      );
+    if (!els.length) return;
+    rvIO = new IntersectionObserver(
+      (es) =>
+        es.forEach((x) => {
+          if (!x.isIntersecting) return;
+          const e = x.target;
+          rvIO.unobserve(e);
+          e.classList.add("rv-in");
+          setTimeout(() => e.classList.remove("rv", "rv-in"), 900);
+        }),
+      { threshold: 0.1, rootMargin: "0px 0px -4% 0px" },
+    );
+    els.forEach((e, i) => {
+      e.style.setProperty("--rd", (i % 3) * 70 + "ms");
+      e.classList.add("rv");
+      rvIO.observe(e);
+    });
+  }
   function render() {
     const tb = [
       ["home", "ড্যাশবোর্ড"],
@@ -3861,13 +4207,28 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
     sift();
     xlab();
     cnt();
+    slide();
+    reveal();
   }
   const say = (t) => {
     msg = t;
     const e = $("#msg");
     if (e) {
       e.dataset.k = kind(t);
-      e.textContent = t;
+      e.textContent = "";
+      t.split("✓").forEach((p, i) => {
+        if (i) {
+          const s = document.createElement("span");
+          s.className = "tick";
+          s.textContent = "✓";
+          e.append(s);
+        }
+        if (p) e.append(p);
+      });
+      // একই ধরনের বার্তা পরপর এলেও স্লাইড-ইন আবার চলবে
+      e.style.animation = "none";
+      void e.offsetWidth;
+      e.style.animation = "";
     }
   };
   const save = () => {
@@ -3925,7 +4286,7 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
     chide();
     if (!fresh || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     const asc = (s) => s.replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/,/g, "");
-    root.querySelectorAll(".cards .card b").forEach((b) => {
+    root.querySelectorAll(".cards .card b, .hm-mem b").forEach((b) => {
       const full = b.textContent.trim(),
         m = /^(\D*?)([0-9০-৯][0-9০-৯,]*)(\D*)$/.exec(full);
       if (!m) return;
@@ -4095,7 +4456,8 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
     }
     if (a == "theme") {
       const n = dk() ? "light" : "dark";
-      document.documentElement.dataset.theme = n;
+      const de = document.documentElement;
+      de.dataset.theme = n;
       try {
         localStorage.setItem("qb-theme", n);
       } catch (e) { /* থিম সংরক্ষণ হলো না: এই সেশনে চলবে, পরের বার সিস্টেমের থিম */ }
@@ -4398,10 +4760,10 @@ td, th, .num, .card b, .c b, .kv b, .yc .ya { font-variant-numeric: tabular-nums
         const m = {},
           g = b64(crypto.getRandomValues(new Uint8Array(16)));
         for (const x of D.members)
-          if (x.code) m[x.no] = await enc({ n: x.name, d: x.dep || {}, t: sum(x.dep), dd: x.dd || {}, f: fdue(x) }, x.code, g);
+          if (x.code) m[x.no] = await enc({ n: x.name, d: x.dep || {}, t: sum(x.dep), dd: x.dd || {}, f: fdue(x), pr: +x.pr || 0 }, x.code, g);
         // এক্সেলের নিজস্ব সদস্য কোড (যেমন ২২০২২২) দিয়েও "আমার জমা" খোলার জন্য আলাদা ব্লব
         for (const x of D.members)
-          if (x.xc && cd(x.xc) !== cd(x.code)) m[x.no + "x"] = await enc({ n: x.name, d: x.dep || {}, t: sum(x.dep), dd: x.dd || {}, f: fdue(x) }, x.xc, g);
+          if (x.xc && cd(x.xc) !== cd(x.code)) m[x.no + "x"] = await enc({ n: x.name, d: x.dep || {}, t: sum(x.dep), dd: x.dd || {}, f: fdue(x), pr: +x.pr || 0 }, x.xc, g);
         // প্রকাশের আগে যাচাই: প্রতিটি সদস্যের ডেটা তার কোড দিয়ে আবার খুলে মিলিয়ে দেখা
         for (const x of D.members)
           if (x.code) {
