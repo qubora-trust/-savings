@@ -2115,6 +2115,60 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
  body.qx-p .qx-hd,body.qx-p .qx-am,body.qx-p .qx-pb i,body.qx-p .qx-ok{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body.qx-p .qx-pf::before,body.qx-p .qx-pf::after{display:none}
 }
+
+/* ---- হেডারের লাইভ ঘড়ি ---- */
+.top .sp .date { display: none; }
+.hd-clock { display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hd-clock b { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.hd-clock i { font-size: 11.5px; font-style: normal; color: var(--mu); }
+@media (max-width: 380px) { .hd-clock b { font-size: 11px; } .hd-clock i { font-size: 10px; } .top small { display: none; } }
+@media print { .hd-clock { display: none; } }
+/* রশিদের টাকার বক্স ছোট */
+.qx-rc .qx-am { padding: 8px 10px; }
+.qx-rc .qx-am small { font-size: 12px; }
+.qx-rc .qx-am b { font-size: 26px; line-height: 1.3; }
+.qx-rc .qx-ok { margin-top: 0; padding: 1px 10px; font-size: 11px; }
+/* ---- মাসিক জমার স্ট্যাটাস ---- */
+.mstat { margin-top: 14px; }
+.mstat h3 { margin: 0 0 4px; font-size: 16px; }
+.mstat p { margin: 0 0 10px; font-size: 13px; color: var(--mu); }
+.mstat ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mstat li { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border-radius: 12px; border: 1.5px solid; text-align: center; }
+.mstat li span { font-size: 13px; font-weight: 700; }
+.mstat li b { font-size: 18px; line-height: 1.4; }
+.mstat li small { font-size: 11.5px; }
+.mstat .ms-paid { background: #14724a; border-color: #14724a; color: #fff; }
+.mstat .ms-part { background: #f4cf4a; border-color: #f4cf4a; color: #2b2200; }
+.mstat .ms-now { background: #e67e22; border-color: #e67e22; color: #1f1000; }
+.mstat .ms-due { background: #b3271e; border-color: #b3271e; color: #fff; }
+.mstat .ms-next { background: transparent; border-color: var(--ln); color: var(--mu); }
+/* ---- লক্ষ্যের রিং ও চার্ট ---- */
+.gviz { margin: 14px 0; padding: 16px; border-radius: 18px; border: 1px solid var(--ln); background: var(--sf); color: var(--ink); }
+.gviz h3 { margin: 0 0 12px; font-size: 17px; }
+.gv-top { display: flex; align-items: center; gap: 18px; }
+.gv-ring { position: relative; flex: none; width: 120px; height: 120px; }
+.gv-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke: var(--ln); stroke-width: 11; }
+.gv-ring .gv-arc { stroke: var(--br); stroke-linecap: round; }
+.gv-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 26px; }
+.gviz dl { margin: 0; }
+.gviz dt { font-size: 12.5px; color: var(--mu); }
+.gviz dd { margin: 0 0 8px; font-size: 19px; font-weight: 700; }
+.gv-ch { display: block; width: 100%; height: auto; margin-top: 14px; fill: none; }
+.gv-ch text { fill: var(--mu); stroke: none; font-size: 10.5px; font-weight: 500; }
+.gv-base { stroke: var(--ln); }
+.gv-goal { stroke: var(--go-ui); stroke-width: 2; stroke-dasharray: 4 5; }
+.gv-line { stroke: var(--br); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.gv-dot { fill: var(--br); }
+.gv-key { display: flex; gap: 14px; font-size: 12px; color: var(--mu); }
+.gv-key span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 5px; vertical-align: middle; background: var(--br); }
+.gv-key span.g::before { background: var(--go-ui); }
+.gviz p { margin: 8px 0 0; font-size: 13.5px; }
+.gviz.wait .gv-arc, .gviz.wait .gv-line, .gviz.wait .gv-dot { opacity: 0; }
+.gviz.play .gv-arc { animation: gv-arc 1.2s ease-out; }
+.gviz.play .gv-line { stroke-dasharray: 100; animation: gv-line 1.2s ease-out; }
+@keyframes gv-arc { from { stroke-dasharray: 0 100; } }
+@keyframes gv-line { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media print { .gviz.wait .gv-arc, .gviz.wait .gv-line, .gviz.wait .gv-dot { opacity: 1; } }
 </style></head><body><div id="root"></div><script id="pub" type="application/json">
 {
 "s": {
@@ -2164,7 +2218,7 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
       title: "নতুন সদস্য ভর্তি বন্ধ",
       text: "৭০ জন সদস্য পূর্ণ হওয়ায় বর্তমানে নতুন সদস্য নেওয়া হচ্ছে না।",
       en: { title: "New membership closed", text: "All 70 member places are filled, so new members are not being accepted at the moment." },
-      date: "auto", // "auto" = এখনকার তারিখ ও সময়। স্থির করতে লিখুন "2026-12-14 21:30"
+      date: "2026-12-16 08:48", // প্রকাশের তারিখ ও সময় (স্থির থাকবে)। নতুন নোটিশে নিজের প্রকাশের সময় লিখুন
     },
   ];
   const $ = (s) => document.querySelector(s),
@@ -2935,6 +2989,21 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
     },
     nbTick = () => document.querySelectorAll(".nb-live").forEach((e) => { const v = nbFmt(nbNow()); if (e.textContent !== v) e.textContent = v; });
   if (!window.__nbT) window.__nbT = setInterval(nbTick, 20000);
+  // হেডারের লাইভ ঘড়ি (বাংলাদেশ সময়): বার, সময় ও তারিখ নিজে থেকে বদলায়
+  const hdParts = () => {
+      const t = nbNow(),
+        en = LN == "en",
+        wd = (en ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] : ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"])[new Date(Date.UTC(t.y, t.m - 1, t.d)).getUTCDay()],
+        full = nbFmt(t),
+        cut = full.indexOf(", ");
+      return [wd + ", " + full.slice(cut + 2), full.slice(0, cut)];
+    },
+    hdClock = () => {
+      const p = hdParts();
+      return `<span class=hd-clock><b>${p[0]}</b><i>${p[1]}</i></span>`;
+    },
+    hdTick = () => document.querySelectorAll(".hd-clock").forEach((e) => hdParts().forEach((v, i) => { if (e.children[i].textContent !== v) e.children[i].textContent = v; }));
+  if (!window.__hdT) window.__hdT = setInterval(hdTick, 1000);
   function noticeBoard() {
     const en = LN == "en",
       n0 = nbNow(),
@@ -2958,6 +3027,42 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
       })
       .join("")}</section>`;
   }
+  // ---- লক্ষ্যের রিং ও ক্রমবর্ধমান সঞ্চয় চার্ট ----
+  function gvWatch() {
+    const e = document.querySelector(".gviz.wait");
+    if (!e) return;
+    const io = new IntersectionObserver((a) => {
+      if (!a[0].isIntersecting) return;
+      io.disconnect();
+      e.classList.replace("wait", "play");
+      setTimeout(() => { window.__gvDone = 1; }, 1500);
+    }, { threshold: 0.35 });
+    io.observe(e);
+  }
+  function gviz(s) {
+    const en = LN == "en",
+      goal = +s.goal || 0,
+      got = +(s.ys ?? s.sav) || 0,
+      pct = goal ? Math.round((got / goal) * 100) : 0,
+      yr = +(s.yr || 2027),
+      t = nbNow(),
+      past = t.y > yr ? 12 : t.y == yr ? t.m : 0,
+      mo = (s.mo || []).slice(0, 12).map((r) => +r.c || 0),
+      n = Math.max(past, mo.reduce((a, v, i) => (v > 0 ? i + 1 : a), 0));
+    let sum = 0;
+    const cum = Array.from({ length: n }, (_, i) => (sum += mo[i] || 0)),
+      top = Math.max(goal, sum, 1),
+      X = (i) => 10 + (i * 300) / 11,
+      Y = (v) => 132 - (v / top) * 118,
+      line = cum.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(" "),
+      diff = sum - Math.round((goal * past) / 12),
+      note = !past ? (en ? `The ${yr} savings year has not started yet.` : `${yb(yr)} সালের সঞ্চয় বছর এখনো শুরু হয়নি।`)
+        : diff >= 0 ? (en ? `On track: ${tk(diff)} ahead of the monthly pace.` : `মাসিক গতির চেয়ে ${tk(diff)} এগিয়ে।`)
+        : (en ? `${tk(-diff)} behind the monthly pace.` : `মাসিক গতির চেয়ে ${tk(-diff)} পিছিয়ে।`),
+      still = window.__gvDone || RM() || !window.IntersectionObserver;
+    if (!still) setTimeout(gvWatch, 60);
+    return `<section class="gviz${still ? "" : " wait"}"><h3>${en ? "Progress to goal" : "লক্ষ্যের অগ্রগতি"} (${yb(yr)})</h3><div class=gv-top><div class=gv-ring><svg viewBox="0 0 120 120" aria-hidden=true><circle cx=60 cy=60 r=50 /><circle class=gv-arc cx=60 cy=60 r=50 pathLength=100 stroke-dasharray="${Math.min(100, pct)} 100" ${pct ? "" : "visibility=hidden"} /></svg><b>${bn(pct)}%</b></div><dl><dt>${en ? "Collected" : "জমা হয়েছে"}</dt><dd>${tk(got)}</dd><dt>${en ? "Left to reach the goal" : "লক্ষ্যে পৌঁছাতে বাকি"}</dt><dd>${tk(Math.max(0, goal - got))}</dd></dl></div><svg class=gv-ch viewBox="0 0 320 154" role=img aria-label="${en ? "Cumulative savings against the goal" : "লক্ষ্যের তুলনায় ক্রমবর্ধমান সঞ্চয়"}"><path class=gv-base d="M10 132H310"/><path class=gv-goal d="M${X(0)} ${Y(goal / 12)}L${X(11)} ${Y(goal)}"/>${n ? `<path class=gv-line pathLength=100 d="${line}"/><circle class=gv-dot cx=${X(n - 1)} cy=${Y(sum)} r=4 />` : ""}${[0, 3, 6, 9, 11].map((i) => `<text x=${X(i)} y=148 text-anchor=${i == 0 ? "start" : i == 11 ? "end" : "middle"}>${MN[i]}</text>`).join("")}</svg><div class=gv-key><span>${en ? "Total saved" : "মোট জমা"}</span><span class=g>${en ? "Goal pace" : "লক্ষ্যের গতি"}</span></div><p>${note}</p></section>`;
+  }
   function home() {
     const s = PUB.s,
       p = Math.min(100, Math.round(((s.ys ?? s.sav) / (s.goal || 1)) * 100)),
@@ -2967,7 +3072,7 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
       box = (a, c) => `<div class="${c}">${a.map(([i, h, d]) => `<div>${i ? ic(I[i]) : ""}<h3>${/hm-(grid|pr)/.test(c) ? h.replace(/^[০-৯0-9]+\.\s*/, "") : h}</h3>${d ? `<p>${d}</p>` : ""}</div>`).join("")}</div>`;
     return `<div class=hm><section class=hm-hero><div class=hm-hd>${LOGO ? `<img class=hm-logo src="${LOGO}" alt="QUBORA Trust &amp; Savings লোগো" width=84 height=84>` : ""}<span class=hm-eye><i></i>QUBORA Trust &amp; Savings</span><h2>QUBORA Society</h2><p class=hm-tag>ঐক্যে সঞ্চয়, সম্মিলিত প্রচেষ্টায় সমৃদ্ধি।</p><p class=hm-lead>QUBORA Society একটি সদস্যভিত্তিক ব্যক্তিগত সঞ্চয় সংগঠন। নিয়মিত সঞ্চয়, পারস্পরিক সহযোগিতা এবং স্বচ্ছ আর্থিক ব্যবস্থাপনার মাধ্যমে সদস্যদের সম্মিলিত উন্নয়ন নিশ্চিত করাই আমাদের লক্ষ্য।</p><div class=hm-cta><a class="hm-b p" href="#me">${ic(I.users)}<span>আমার জমা দেখুন</span></a><a class="hm-b" href="#rules">${ic(I.rules)}<span>নীতিমালা</span></a></div></div><div class=hm-mem aria-label="মোট সদস্য"><span class=hm-av aria-hidden=true><i></i><i></i><i></i><i></i></span><b>${bn(s.n)}</b><small>জন সদস্য</small></div></section>${noticeBoard()}<div class=cards>${card("save", "মোট সঞ্চয়", tk(s.sav), "lead")}${stat([
       ["users", "মোট সদস্য", bn(s.n) + " জন"],
-    ])}</div><div class=cards>${card("goal", `বার্ষিক সঞ্চয় লক্ষ্য (${yb(s.yr || 2027)})`, tk(s.goal), "", `<div class=bar role=progressbar aria-valuenow=${p} aria-valuemin=0 aria-valuemax=100><i style="width:${p}%"></i></div><small>${bn(p)}% অর্জিত</small>`)}</div>${mile(s)}<div class=pg>${an(s, true)}</div><details id=hmx class=hm-more ${window.__ho ? "open" : ""}><summary>বিস্তারিত আর্থিক হিসাব</summary><div class=cards>${stat([
+    ])}</div>${gviz(s)}<div class=cards>${card("goal", `বার্ষিক সঞ্চয় লক্ষ্য (${yb(s.yr || 2027)})`, tk(s.goal), "", `<div class=bar role=progressbar aria-valuenow=${p} aria-valuemin=0 aria-valuemax=100><i style="width:${p}%"></i></div><small>${bn(p)}% অর্জিত</small>`)}</div>${mile(s)}<div class=pg>${an(s, true)}</div><details id=hmx class=hm-more ${window.__ho ? "open" : ""}><summary>বিস্তারিত আর্থিক হিসাব</summary><div class=cards>${stat([
       ["bank", "ব্যাংক ব্যালেন্স", tk(s.bank)],
       ["cash", "হাতে নগদ", tk(s.cash)],
       ["loan", "মোট ঋণ বিতরণ", tk(s.lp)],
@@ -3086,7 +3191,7 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
       dt = new Date().toLocaleDateString(LN == "en" ? "en-GB" : "bn-BD", { day: "numeric", month: "long", year: "numeric" }),
       ml = MN[mi] + " " + yb(yr),
       row = (a, b) => `<div class=qx-kv><span>${a}</span><b>${b}</b></div>`;
-    return `<div class=qx-rc id=qx-rc><div class=qx-hd><span class=qx-lg>${LOGO ? `<img src="${LOGO}" alt="">` : "Q"}</span><b>QUBORA</b><small>Trust &amp; Savings</small><i>ঐক্যে সঞ্চয়, সম্মিলিত প্রচেষ্টায় সমৃদ্ধি</i></div><div class=qx-bd><div class=qx-tt><span>মাসিক সঞ্চয় জমার রশিদ</span><em>${rn}</em></div><p class=qx-gr>প্রিয় <b>${E(r.n)}</b>,<br>আপনার <b>${ml}</b> মাসের মাসিক সঞ্চয় বাবদ <b>${tk(v)}</b> সফলভাবে জমা হয়েছে। আপনার এই নিয়মিত সঞ্চয়ের জন্য আন্তরিক ধন্যবাদ।</p><div class=qx-am><small>${ml} মাসের জমা</small><b>${tk(v)}</b><span class=qx-ok>✓ জমা গৃহীত</span></div><div class=qx-pf></div>${row("জমার মাস", ml)}${row("জমার পরিমাণ", tk(v))}${row("এ পর্যন্ত মোট জমা (" + MN[mi] + " পর্যন্ত)", tk(tot))}${row("বার্ষিক লক্ষ্যের অগ্রগতি", bn(pc) + "%")}<div class=qx-pb><i style="width:${pc}%"></i></div>${row("রশিদ তৈরির তারিখ", dt)}<p class=qx-wish>আপনার প্রতিটি জমা শুধু ব্যক্তিগত সঞ্চয় নয় — এটি আমাদের সবার সম্মিলিত সমৃদ্ধির ভিত্তি। নিয়মিত সঞ্চয় চালিয়ে যান, ভবিষ্যৎ নিরাপদ করুন।</p><div class=qx-sg><div class=qx-seal><div><b>QUBORA</b>জমা গৃহীত</div></div><p class=qx-nt>এটি সাইটের তথ্য থেকে তৈরি ডিজিটাল রশিদ। সমিতির মূল খাতার সাথে মিলিয়ে নিন। যোগাযোগ: মো: নজরুল ইসলাম (সভাপতি), ০১৭০৯৬৩৪৬৩১।</p></div><p class=qx-ft>Together We Save, Together We Grow.</p></div></div>`;
+    return `<div class=qx-rc id=qx-rc><div class=qx-hd><span class=qx-lg>${LOGO ? `<img src="${LOGO}" alt="">` : "Q"}</span><b>QUBORA</b><small>Trust &amp; Savings</small><i>ঐক্যে সঞ্চয়, সম্মিলিত প্রচেষ্টায় সমৃদ্ধি</i></div><div class=qx-bd><div class=qx-tt><span>মাসিক সঞ্চয় জমার রশিদ</span><em>${rn}</em></div><p class=qx-gr>প্রিয় <b>${E(r.n)}</b>,<br>আপনার <b>${ml}</b> মাসের মাসিক সঞ্চয় বাবদ <b>${tk(v)}</b> সফলভাবে জমা হয়েছে। আপনার এই নিয়মিত সঞ্চয়ের জন্য আন্তরিক ধন্যবাদ।</p><div class=qx-am><small>${ml} মাসের জমা</small><b>${tk(v)}</b><span class=qx-ok>✓ জমা গৃহীত</span></div><div class=qx-pf></div>${row("জমার মাস", ml)}${row("জমার পরিমাণ", tk(v))}${row("এ পর্যন্ত মোট জমা (" + MN[mi] + " পর্যন্ত)", tk(tot))}${row("বার্ষিক লক্ষ্যের অগ্রগতি", bn(pc) + "%")}<div class=qx-pb><i style="width:${pc}%"></i></div>${row("রশিদ তৈরির তারিখ", dt)}<p class=qx-wish>আপনার প্রতিটি জমা শুধু ব্যক্তিগত সঞ্চয় নয় — এটি আমাদের সবার সম্মিলিত সমৃদ্ধির ভিত্তি। নিয়মিত সঞ্চয় চালিয়ে যান, ভবিষ্যৎ নিরাপদ করুন।</p><div class=qx-sg><div class=qx-seal><div><b>QUBORA</b>জমা গৃহীত</div></div><p class=qx-nt>এটি সাইটের তথ্য থেকে তৈরি ডিজিটাল রশিদ। সমিতির মূল খাতার সাথে মিলিয়ে নিন।<br>যোগাযোগ: মো: নজরুল ইসলাম (সভাপতি), ০১৭০৯৬৩৪৬৩১।</p></div><p class=qx-ft>Together We Save, Together We Grow.</p></div></div>`;
   }
   function rcClose() {
     const o = document.querySelector(".qx-ov");
@@ -3110,7 +3215,7 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
       o.setAttribute("aria-label", "জমার রশিদ");
       o.dataset.mi = mi;
       o.dataset.n = r.n;
-      o.innerHTML = `<div class=qx-box>${rcHtml(r, mi)}<div class=qx-act><button data-q=print>প্রিন্ট / PDF সেভ করুন</button>${navigator.share ? "<button data-q=share class=sec>শেয়ার করুন</button>" : ""}<button data-q=close class=sec>বন্ধ করুন</button></div></div>`;
+      o.innerHTML = `<div class=qx-box>${rcHtml(r, mi)}<div class=qx-act><button data-q=print>প্রিন্ট / PDF সেভ করুন</button><button data-q=img>ছবি ডাউনলোড</button><button data-q=wa>হোয়াটসঅ্যাপে পাঠান</button>${navigator.share ? "<button data-q=share class=sec>শেয়ার করুন</button>" : ""}<button data-q=close class=sec>বন্ধ করুন</button></div></div>`;
       document.body.append(o);
       const f = o.querySelector("[data-q=print]");
       if (f) f.focus();
@@ -3130,6 +3235,105 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
   document.addEventListener("keydown", (e) => {
     if (e.key == "Escape") rcClose();
   });
+  // ---- রশিদের হাই রেজুলেশন ছবি (১৮৪০px চওড়া PNG) ----
+  function rcDraw(c, el, logo, S) {
+    const W = 460, P = 28, x = c.getContext("2d"),
+      T = (s) => { const e = el.querySelector(s); return e ? e.innerText.trim() : ""; },
+      F = (w, z, serif) => (x.font = `${w} ${z}px ${serif ? '"Noto Serif Bengali",serif' : '"Inter","Noto Sans Bengali",system-ui,sans-serif'}`),
+      box = (l, t, w, h, r, fill, line) => { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); if (fill) { x.fillStyle = fill; x.fill(); } if (line) { x.strokeStyle = line; x.lineWidth = 1.5; x.stroke(); } },
+      txt = (s, l, t, color, align) => { x.fillStyle = color; x.textAlign = align || "left"; x.fillText(s, l, t); },
+      wrap = (s, l, t, w, lh, color, align) => {
+        let line = "";
+        s.split(/\n/).forEach((par) => {
+          par.split(/\s+/).forEach((wd) => {
+            const n = line ? line + " " + wd : wd;
+            if (line && x.measureText(n).width > w) { txt(line, l, t, color, align); t += lh; line = wd; } else line = n;
+          });
+          if (line) { txt(line, l, t, color, align); t += lh; line = ""; }
+        });
+        return t;
+      };
+    x.setTransform(S, 0, 0, S, 0, 0);
+    x.textBaseline = "alphabetic";
+    x.fillStyle = "#fffdf6"; x.fillRect(0, 0, W, 2000);
+    x.fillStyle = "#0b3d31"; x.fillRect(0, 0, W, 178);
+    x.fillStyle = "#c9a24a"; x.fillRect(0, 178, W, 4);
+    box(W / 2 - 34, 18, 68, 68, 34, "#fffdf6", "#c9a24a");
+    if (logo) { x.save(); box(W / 2 - 31, 21, 62, 62, 31); x.clip(); x.drawImage(logo, W / 2 - 31, 21, 62, 62); x.restore(); }
+    F(700, 23); txt("QUBORA", W / 2, 112, "#f3d98b", "center");
+    F(500, 12); txt("TRUST & SAVINGS", W / 2, 132, "#d9e8e2", "center");
+    F(400, 13); txt(T(".qx-hd i"), W / 2, 159, "#e9f1ed", "center");
+    F(700, 19, 1); txt(T(".qx-tt span"), W / 2, 216, "#0b3d31", "center");
+    F(600, 12); txt(T(".qx-tt em"), W / 2, 238, "#8a6a1c", "center");
+    F(400, 14);
+    let y = wrap(T(".qx-gr"), P, 270, W - P * 2, 24, "#1b2a24") - 8;
+    box(P, y, W - P * 2, 82, 12, "#0b3d31", "#c9a24a");
+    F(400, 13); txt(T(".qx-am small"), W / 2, y + 21, "#d9e8e2", "center");
+    F(700, 26, 1); txt(T(".qx-am b"), W / 2, y + 51, "#f3d98b", "center");
+    F(600, 12); txt(T(".qx-ok"), W / 2, y + 70, "#8ee0b8", "center");
+    y += 112;
+    el.querySelectorAll(".qx-kv").forEach((r) => {
+      if (r.querySelector("span") && r.querySelector("b")) {
+        F(600, 13.5);
+        const v = r.querySelector("b").innerText.trim(), vw = x.measureText(v).width;
+        txt(v, W - P, y, "#1b2a24", "right");
+        F(400, 13.5);
+        const n = wrap(r.querySelector("span").innerText.trim(), P, y, W - P * 2 - vw - 14, 20, "#5b6b64");
+        x.fillStyle = "#0b3d3122"; x.fillRect(P, n - 10, W - P * 2, 1);
+        y = n + 12;
+      }
+    });
+    const bar = el.querySelector(".qx-pb i"), pc = bar ? parseFloat(bar.style.width) || 0 : 0;
+    box(P, y - 10, W - P * 2, 8, 4, "#0b3d3118");
+    if (pc) box(P, y - 10, Math.max(8, ((W - P * 2) * pc) / 100), 8, 4, "#0b7a4f");
+    y += 24;
+    F(400, 13); y = wrap(T(".qx-wish"), W / 2, y, W - P * 2, 21, "#1b2a24", "center") + 12;
+    F(400, 11.5); y = wrap(T(".qx-nt"), W / 2, y, W - P * 2, 19, "#5b6b64", "center") + 4;
+    x.fillStyle = "#c9a24a88"; x.fillRect(P, y, W - P * 2, 1);
+    F(600, 12.5); txt(T(".qx-ft"), W / 2, y + 24, "#8a6a1c", "center");
+    y += 44;
+    box(7, 7, W - 14, y - 14, 12, null, "#c9a24a");
+    return Math.ceil(y);
+  }
+  async function rcPng(el) {
+    const S = 4;
+    try { await document.fonts.ready; } catch (e) { /* ফন্ট না পেলে ডিভাইসের ফন্ট চলবে */ }
+    const logo = await new Promise((ok) => { if (!LOGO) return ok(null); const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = LOGO; });
+    const c = document.createElement("canvas");
+    c.width = 460 * S; c.height = 100;
+    const h = rcDraw(c, el, logo, S);
+    c.height = h * S;
+    rcDraw(c, el, logo, S);
+    return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("png"))), "image/png"));
+  }
+  const rcSave = (blob, name) => {
+    const u = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = u; a.download = name; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 60000);
+  };
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest && e.target.closest("[data-q=img],[data-q=wa]");
+    if (!b || b.disabled) return;
+    const el = b.closest(".qx-ov").querySelector(".qx-rc"),
+      name = ((el.querySelector(".qx-tt em") || {}).innerText || "QUBORA-receipt").trim() + ".png";
+    b.disabled = true;
+    try {
+      const blob = await rcPng(el);
+      if (b.dataset.q == "wa" && navigator.canShare) {
+        const file = new File([blob], name, { type: "image/png" });
+        if (navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ files: [file] }); return; }
+          catch (er) { if (er.name == "AbortError") return; }
+        }
+      }
+      rcSave(blob, name);
+      if (b.dataset.q == "wa") alert("ছবিটি ডাউনলোড হয়েছে। হোয়াটসঅ্যাপ খুলে ছবিটি যুক্ত করে পাঠান।");
+    } catch (er) {
+      alert("ছবি তৈরি করা যায়নি। \"প্রিন্ট / PDF সেভ করুন\" ব্যবহার করুন।");
+    } finally {
+      b.disabled = false;
+    }
+  });
   function me() {
     let sv = "";
     try {
@@ -3138,6 +3342,25 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
     return `<div class=lk><h1>আমার জমা</h1><p class=m>আপনার গোপন কোড দিন। কোড অ্যাডমিনের কাছ থেকে নিন।</p><div class=f><input id=mc placeholder="গোপন কোড" aria-label="গোপন কোড" autocapitalize=characters autocomplete=off value="${E(sv)}"></div><label class=rm><input type=checkbox id=mrm ${sv ? "checked" : ""}> এই ডিভাইসে কোড মনে রাখুন</label><p class=m>শুধু নিজের ফোন বা কম্পিউটারে চালু করুন। টিক তুলে "দেখুন" চাপলে সেভ করা কোড মুছে যাবে।</p><button data-a=look>দেখুন</button></div><div id=mr class=u-mt14 aria-live=polite></div>`;
   }
   // "আমার জমা": জানুয়ারি–ডিসেম্বর বছরের চার্ট। জমা না থাকলে বা মাস না আসলে ৳০ দেখায়
+  function mstat(r) {
+    const d = r.d || {},
+      en = LN == "en",
+      per = (PUB.s && +PUB.s.per) || 500,
+      t = nbNow(),
+      nowK = `${t.y}-${String(t.m).padStart(2, "0")}`,
+      L = en ? { paid: ["✓", "Paid"], part: ["◐", "Partial"], now: ["⏳", "Pay now"], due: ["!", "Due"], next: ["–", "Upcoming"] }
+        : { paid: ["✓", "পরিশোধিত"], part: ["◐", "আংশিক"], now: ["⏳", "এখন দিন"], due: ["!", "বাকি"], next: ["–", "আসেনি"] };
+    let paid = 0, late = 0, owe = 0;
+    const cells = KS.map((k, i) => {
+      const v = +d[k] || 0,
+        over = k < nowK || (k == nowK && t.d > 10),
+        st = v >= per ? "paid" : v > 0 ? "part" : over ? "due" : k == nowK ? "now" : "next";
+      if (st == "paid") paid++;
+      if (over && v < per) { late++; owe += per - v; }
+      return `<li class="ms-${st}"><span>${MN[i]}</span><b aria-hidden=true>${L[st][0]}</b><small>${L[st][1]}</small></li>`;
+    }).join("");
+    return `<section class=mstat><h3>${en ? "Monthly deposit status" : "মাসিক জমার স্ট্যাটাস"} (${yb(KS[0].slice(0, 4))})</h3><p>${en ? `Paid: ${paid} months · Overdue: ${late} months · Amount due: ${tk(owe)}` : `পরিশোধিত: ${bn(paid)} মাস · বাকি: ${bn(late)} মাস · বকেয়া: ${tk(owe)}`}</p><ul>${cells}</ul></section>`;
+  }
   function ycht(r) {
     const d = r.d || {},
       v = KS.map((k) => +d[k] || 0),
@@ -3282,7 +3505,7 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
       o.innerHTML = rs
         .map(
           (r) =>
-            `<h2>${E(r.n)}</h2><div class=c><small>আপনার মোট জমা</small><b>${tk(r.t)}</b></div>${r.pr > 0 ? `<div class="c u-mt10"><small>লাভের অংশ · মোট ফেরতযোগ্য</small><b>${tk(r.pr)} · ${tk(r.t + r.pr)}</b></div>` : ""}${ycht(r)}${prog(r)}${rcp(r)}<div class="sc u-mt10">${r.f && r.f[0] > 0 ? `<div class="c u-mt10"><small>জরিমানা (প্রাপ্য · আদায় · বাকি)</small><b>${tk(r.f[0])} · ${tk(r.f[1])} · ${tk(r.f[2])}</b></div>` : ""}</div>`,
+            `<h2>${E(r.n)}</h2><div class=c><small>আপনার মোট জমা</small><b>${tk(r.t)}</b></div>${r.pr > 0 ? `<div class="c u-mt10"><small>লাভের অংশ · মোট ফেরতযোগ্য</small><b>${tk(r.pr)} · ${tk(r.t + r.pr)}</b></div>` : ""}${mstat(r)}${ycht(r)}${prog(r)}${rcp(r)}<div class="sc u-mt10">${r.f && r.f[0] > 0 ? `<div class="c u-mt10"><small>জরিমানা (প্রাপ্য · আদায় · বাকি)</small><b>${tk(r.f[0])} · ${tk(r.f[1])} · ${tk(r.f[2])}</b></div>` : ""}</div>`,
         )
         .join("");
       // কোড মিললে লগইন ঘর সরে গিয়ে জমার পাতা খোলে
@@ -4199,7 +4422,7 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
     try {
       col = localStorage.getItem("qb-col") || "";
     } catch (e) { /* সাইডবারের পছন্দ মনে নেই: ডিফল্ট চলবে */ }
-    root.innerHTML = `<div class="app ${col}"><aside class=side><div class=brand><span class=mark aria-hidden=true>${LOGO ? `<img src="${LOGO}" alt="">` : "Q"}</span><div class=lbl><b>QUBORA</b><small>ট্রাস্ট সোসাইটি</small></div></div><nav aria-label="প্রধান মেনু">${tb.map((t) => `<a href="#${t[0]}" title="${t[1]}" class="${cur == t[0] ? "on" : ""}">${ic(I[t[0]])}<span class=lbl>${t[1]}</span></a>`).join("")}</nav><button class=fold data-a=col aria-label="সাইডবার ছোট বা বড় করুন">${ic(I.fold)}<span class=lbl>ছোট করুন</span></button></aside><div class=veil data-a=menu></div><div><header class="top${cur != "home" ? " hb" : ""}${LOGO ? "" : " nl"}"><button class=menu data-a=menu aria-label="মেনু">${ic(I.menu)}</button>${LOGO ? `<img class=tlogo src="${LOGO}" alt="QUBORA লোগো" width=40 height=40>` : ""}${cur != "home" ? `<button class=bk data-a=back aria-label="ফিরে যান" title="ফিরে যান">${ic(I.back)}</button>` : ""}<div><h1>${nm[cur]}</h1><small>QUBORA Trust & Savings / ${nm[cur]}</small></div><div class=sp><span class=date>${new Date().toLocaleDateString(LN == "en" ? "en-GB" : "bn-BD", { day: "numeric", month: "long", year: "numeric" })} </span>${admin ? "<span class=role>অ্যাডমিন</span>" : ""}</div><button class=lang data-a=lang aria-label="Language" title="Language">${LN == "en" ? "বাংলা" : "English"}</button><button data-a=theme aria-label="${thl()}" title="${thl()}">${ic(dk() ? I.sun : I.theme)}</button></header><main${fresh ? " class=in" : ""}>${tab == "me" ? me() : tab == "rules" ? rules() : tab == "admin" ? adm() : home()}</main><footer>© QUBORA Trust & Savings</footer></div>${bnav(tb, cur)}</div>`;
+    root.innerHTML = `<div class="app ${col}"><aside class=side><div class=brand><span class=mark aria-hidden=true>${LOGO ? `<img src="${LOGO}" alt="">` : "Q"}</span><div class=lbl><b>QUBORA</b><small>ট্রাস্ট সোসাইটি</small></div></div><nav aria-label="প্রধান মেনু">${tb.map((t) => `<a href="#${t[0]}" title="${t[1]}" class="${cur == t[0] ? "on" : ""}">${ic(I[t[0]])}<span class=lbl>${t[1]}</span></a>`).join("")}</nav><button class=fold data-a=col aria-label="সাইডবার ছোট বা বড় করুন">${ic(I.fold)}<span class=lbl>ছোট করুন</span></button></aside><div class=veil data-a=menu></div><div><header class="top${cur != "home" ? " hb" : ""}${LOGO ? "" : " nl"}"><button class=menu data-a=menu aria-label="মেনু">${ic(I.menu)}</button>${LOGO ? `<img class=tlogo src="${LOGO}" alt="QUBORA লোগো" width=40 height=40>` : ""}${cur != "home" ? `<button class=bk data-a=back aria-label="ফিরে যান" title="ফিরে যান">${ic(I.back)}</button>` : ""}<div><h1>${nm[cur]}</h1><small>QUBORA Trust & Savings / ${nm[cur]}</small></div><div class=sp>${hdClock()}<span class=date>${new Date().toLocaleDateString(LN == "en" ? "en-GB" : "bn-BD", { day: "numeric", month: "long", year: "numeric" })} </span>${admin ? "<span class=role>অ্যাডমিন</span>" : ""}</div><button class=lang data-a=lang aria-label="Language" title="Language">${LN == "en" ? "বাংলা" : "English"}</button><button data-a=theme aria-label="${thl()}" title="${thl()}">${ic(dk() ? I.sun : I.theme)}</button></header><main${fresh ? " class=in" : ""}>${tab == "me" ? me() : tab == "rules" ? rules() : tab == "admin" ? adm() : home()}</main><footer>© QUBORA Trust & Savings</footer></div>${bnav(tb, cur)}</div>`;
     clearTimeout(ft);
     ft = setTimeout(() => {
       fresh = false;
