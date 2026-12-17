@@ -2075,6 +2075,26 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
 #pwa-x{background:transparent;color:#fff;opacity:.7;padding:6px}.pwa-i{font-size:22px}
 #pwa-o{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9999;padding:6px 14px;border-radius:999px;background:#8c3f1c;color:#fff;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap}
 @media print{#pwa-b,#pwa-o{display:none}}
+.qx-sh{display:none}
+@media (max-width:760px){
+.qx-sh{display:block;position:fixed;inset:0;z-index:30;pointer-events:none;visibility:hidden;transition:visibility .28s}
+.qx-sh.on{pointer-events:auto;visibility:visible}
+.qx-sv{position:absolute;inset:0;background:#0008;opacity:0;transition:opacity .28s}
+.qx-sh.on .qx-sv{opacity:1}
+.qx-sp{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:var(--sf);color:var(--ink);border-radius:26px 26px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 16px);box-shadow:0 -12px 40px #0005;border:1px solid var(--ln);border-bottom:0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.qx-sh.on .qx-sp{transform:none}
+.qx-gb{display:block;width:44px;height:5px;border-radius:5px;background:var(--ln);margin:2px auto 14px}
+.qx-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qx-g3 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:86px;padding:12px 6px;border-radius:18px;background:color-mix(in srgb,var(--br) 8%,transparent);border:1px solid var(--ln);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;text-align:center;line-height:1.35}
+.qx-g3 a.on{border-color:var(--go);background:color-mix(in srgb,var(--go) 16%,transparent)}
+.qx-g3 svg,.qx-ls svg,.qx-ad svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--br);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qx-ls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.qx-ls button{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border-radius:16px;background:var(--bg);border:1px solid var(--ln);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
+.qx-ad{display:flex;align-items:center;gap:10px;margin-top:12px;padding:14px 4px 2px;border-top:1px solid var(--ln);color:var(--mu);text-decoration:none;font-size:14px}
+.qx-ad.on{color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){.qx-sp,.qx-sv{transition:none}}
+@media print{.qx-sh{display:none!important}}
 #pwa-u{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:10000;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#0b3d31;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid rgba(212,175,55,.55);max-width:460px;margin:0 auto}
 #pwa-u div{flex:1;min-width:0}#pwa-u b{display:block;font-size:14px}#pwa-u small{opacity:.8;font-size:12px}
 #pwa-u button{font:inherit;border:0;border-radius:10px;padding:8px 12px;cursor:pointer}
@@ -2180,6 +2200,14 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
 .hd-clock b { font-size: 12.5px; font-weight: 700; color: var(--ink); }
 .hd-clock i { font-size: 11.5px; font-style: normal; color: var(--mu); }
 @media (max-width: 380px) { .hd-clock b { font-size: 11px; } .hd-clock i { font-size: 10px; } .top small { display: none; } }
+/* মোবাইলে শিরোনাম সবসময় এক লাইনে; জায়গা করতে ঘড়ি লুকানো */
+@media (max-width: 440px) {
+  .top { gap: 8px; }
+  .top .sp { display: none; }
+  .top > div:not(.sp) { flex: 1; min-width: 0; }
+  .top h1 { font-size: clamp(16px, 4.6vw, 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top small { display: none; }
+}
 @media print { .hd-clock { display: none; } }
 /* রশিদের টাকার বক্স ছোট */
 .qx-rc .qx-am { padding: 8px 10px; }
@@ -2845,6 +2873,7 @@ a.cdl { display: block; width: 100%; text-align: center; padding: 14px; border-r
                 const s = new Map((prev || []).filter((r) => r.sabha).map((r) => [kf(r), r.sabha]));
                 return arr.map((r) => (s.has(kf(r)) ? Object.assign({}, r, { sabha: s.get(kf(r)) }) : r));
               };
+            arch(old.members);
             nd.set = Object.assign({}, old.set, { year: P.yr });
             if (P.per > 0) nd.set.per = P.per;
             if (P.bo !== undefined) nd.set.bo = P.bo;
@@ -3043,6 +3072,8 @@ a.cdl { display: block; width: 100%; text-align: center; padding: 14px; border-r
     card: "M3 5h18v14H3zM7 10h4M7 14h7M16 10h2",
     admin: "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z",
     menu: "M4 6h16M4 12h16M4 18h16",
+    more: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+    lang: "M3 5h12M9 3v2M5 9c1 3 4 6 8 8M13 5c-1 5-4 9-9 12M14 21l4-9 4 9M15.5 18h5",
     theme: "M20 14A8 8 0 0110 4a8 8 0 1010 10z",
     sun: "M12 16a4 4 0 100-8 4 4 0 000 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
     fold: "M15 6l-6 6 6 6",
@@ -3538,6 +3569,90 @@ a.cdl { display: block; width: 100%; text-align: center; padding: 14px; border-r
       b.disabled = false;
     }
   });
+  // ---- আমার বন ও সমিতির বন: বছরভিত্তিক ইতিহাস ----
+  const hist = (m, y, per) => {
+    const h = Object.assign({}, m.h), cur = {};
+    for (const k in m.dep || {}) (cur[k.slice(0, 4)] = cur[k.slice(0, 4)] || { p: per, d: {} }).d[k] = m.dep[k];
+    if (y) cur[y] = cur[y] || { p: per, d: {} };
+    return Object.assign(h, cur);
+  };
+  const arch = (ms) => (ms || []).forEach((m) => { m.h = hist(m, 0, +(D && D.set.per) || 500); });
+  const stg = (o) => {
+    const v = Object.values(o.d).map(Number).filter((x) => x > 0);
+    return v.filter((x) => x >= o.p).length >= 12 ? 4 : v.length >= 9 ? 3 : v.length >= 4 ? 2 : v.length ? 1 : 0;
+  };
+  const forestAll = () => {
+    const f = {};
+    for (const m of D.members) {
+      const h = hist(m, D.set.year, +D.set.per || 500);
+      for (const y in h) (f[y] = f[y] || []).push(stg(h[y]));
+    }
+    for (const y in f) f[y].sort(() => Math.random() - 0.5);
+    return f;
+  };
+  const FS = new Map();
+  const drawTree = (c, x, y, s) => {
+    const dot = (a, b, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x + a, y + b, r, 0, 7); c.fill(); };
+    if (!s) return dot(0, -4, 4, "#8a5a32");
+    const h = [0, 10, 18, 26, 28][s], r = [0, 6, 11, 15, 16][s];
+    c.fillStyle = "#7a5230"; c.fillRect(x - 1 - s / 2, y - h, 2 + s, h);
+    dot(-r * 0.6, -h, r * 0.75, "#0f6a47"); dot(r * 0.6, -h, r * 0.75, "#17794f"); dot(0, -h - r * 0.6, r, "#2c9461");
+    if (s == 4) [[-8, 0], [7, -5], [0, -14], [10, 4]].forEach((p) => dot(p[0], p[1] - h, 2.6, "#f5a623"));
+  };
+  const paint = (cv, list, cols, labels, mark) => {
+    const W = 64, H = 82, rows = Math.ceil(list.length / cols) || 1;
+    cv.width = W * cols * 2; cv.height = H * rows * 2;
+    const c = cv.getContext("2d"); c.scale(2, 2);
+    c.fillStyle = "#e8f3e4"; c.fillRect(0, 0, W * cols, H * rows);
+    list.forEach((s, i) => {
+      const x = (i % cols) * W + W / 2, y = Math.floor(i / cols) * H + 64;
+      c.fillStyle = "#b7d8a4"; c.fillRect(x - W / 2, y, W, 4);
+      if (i === mark) { c.strokeStyle = "#d9a520"; c.lineWidth = 2; c.strokeRect(x - 29, y - 60, 58, 66); }
+      drawTree(c, x, y, s);
+      if (labels) { c.fillStyle = "#14382a"; c.font = "600 12px sans-serif"; c.textAlign = "center"; c.fillText(labels[i], x, y + 16); }
+    });
+  };
+  function forestView(r, i) {
+    const per = (PUB.s && +PUB.s.per) || 500, yr = +KS[0].slice(0, 4);
+    const h = hist({ h: r.h, dep: r.d }, yr, per), ys = Object.keys(h).sort();
+    FS.set(String(i), { r, h, ys, yr: String(yr), tab: "mine" });
+    return `<div data-fr="${i}"></div>`;
+  }
+  const show = (el) => {
+    const S = FS.get(el.dataset.fr), en = LN == "en", y = S.yr, mine = S.tab == "mine";
+    const btn = (attr, v, t, on) => `<button type=button ${attr}="${v}" class="${on ? "" : "sec"}" aria-pressed=${on}>${t}</button>`;
+    let h = `<div class=f style="display:flex;flex-direction:row">${btn("data-ft", "mine", en ? "My forest" : "আমার বন", mine)}${btn("data-ft", "all", en ? "Society forest" : "সমিতির বন", !mine)}</div><div class=f style="display:flex;flex-direction:row;flex-wrap:wrap">${S.ys.map((k) => btn("data-fy", k, yb(k), k == y)).join("")}</div>`;
+    const all = (S.r.fr || {})[y];
+    if (mine) {
+      const keep = KS;
+      KS = mk(+y);
+      h += treeView(Object.assign({}, S.r, { d: S.h[y].d, t: sum(S.h[y].d) }));
+      KS = keep;
+      h += `<h3>${en ? "My forest" : "আমার বন"}</h3><div style="overflow-x:auto"><canvas style="height:82px;border-radius:12px"></canvas></div>`;
+    } else if (all) {
+      h += `<p class=m>${en ? "Trees" : "মোট গাছ"}: ${bn(all.length)} · ${en ? "fruiting" : "ফলবান"}: ${bn(all.filter((s) => s == 4).length)}</p><canvas style="width:100%;border-radius:12px"></canvas>`;
+    } else h += `<p class=m>${en ? "The society forest will appear after the admin publishes again." : "অ্যাডমিন আবার প্রকাশ করলে সমিতির বন দেখা যাবে।"}</p>`;
+    if (mine || all) h += `<div class=f><button type=button data-fdl>${en ? "Download image" : "ছবি ডাউনলোড"}</button></div>`;
+    el.innerHTML = h;
+    const cv = [...el.querySelectorAll(":scope > canvas, :scope > div > canvas")].pop();
+    if (!cv) return;
+    if (mine) paint(cv, S.ys.map((k) => stg(S.h[k])), S.ys.length, S.ys.map((k) => yb(k)), S.ys.indexOf(y));
+    else paint(cv, all, 7, null, all.indexOf(stg(S.h[y])));
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ft],[data-fy],[data-fdl]"), el = b && b.closest("[data-fr]");
+    if (!el) return;
+    const S = FS.get(el.dataset.fr);
+    if (b.dataset.ft) S.tab = b.dataset.ft;
+    else if (b.dataset.fy) S.yr = b.dataset.fy;
+    else {
+      const a = document.createElement("a");
+      a.href = [...el.querySelectorAll("canvas")].pop().toDataURL("image/png");
+      a.download = "qubora-forest-" + S.tab + ".png";
+      return a.click();
+    }
+    show(el);
+  });
   // সঞ্চয় বৃক্ষ: প্রতি মাসের জমায় একটি পাতা
   function treeView(r) {
     const d = r.d || {}, en = LN == "en", per = (PUB.s && +PUB.s.per) || 500, t = nbNow(),
@@ -3992,7 +4107,7 @@ async function look() {
         if (cb && cb.checked) localStorage.setItem("qb-mc", c.toUpperCase());
         else localStorage.removeItem("qb-mc");
       } catch (e) { /* কোড মনে রাখা/মোছা গেল না: এই বারের খোঁজা তাতে আটকায় না */ }
-      o.innerHTML = tab == "tree" ? rs.map(treeView).join("") : rs
+      o.innerHTML = tab == "tree" ? rs.map(forestView).join("") : rs
         .map(
           (r) =>
             `<h2>${E(r.n)}</h2><div class=c><small>আপনার মোট জমা</small><b>${tk(r.t)}</b></div>${r.pr > 0 ? `<div class="c u-mt10"><small>লাভের অংশ · মোট ফেরতযোগ্য</small><b>${tk(r.pr)} · ${tk(r.t + r.pr)}</b></div>` : ""}${mstat(r)}${ycht(r)}${prog(r)}${rcp(r)}<div class="sc u-mt10">${r.f && r.f[0] > 0 ? `<div class="c u-mt10"><small>জরিমানা (প্রাপ্য · আদায় · বাকি)</small><b>${tk(r.f[0])} · ${tk(r.f[1])} · ${tk(r.f[2])}</b></div>` : ""}</div>`,
@@ -4002,6 +4117,7 @@ async function look() {
       const lk = $(".lk");
       if (lk) lk.style.display = "none";
       window.scrollTo(0, 0);
+      o.querySelectorAll("[data-fr]").forEach(show);
     } catch (e) {
       o.innerHTML = "<p class=warn role=alert>কোড মেলেনি। অক্ষরগুলো আবার দেখে নিন (বড়/ছোট হাতের পার্থক্য নেই)। তবুও না মিললে অ্যাডমিনের কাছ থেকে কোডটি যাচাই করে নিন।</p>";
     }
@@ -4905,9 +5021,31 @@ async function look() {
     endSec();
     return h + '<div class="f nop"><button class=sec data-a=prt>প্রিন্ট করুন</button></div>';
   }
-  const BL = { home: ["হোম", "Home"], me: ["আমার জমা", "My deposits"], tree: ["সঞ্চয় বৃক্ষ", "Tree"], card: ["কার্ড", "ID card"], rules: ["নীতিমালা", "Rules"], loan: ["ঋণ গাইড", "Loan guide"], admin: ["অ্যাডমিন", "Admin"] },
-    bnav = (tb, cur) =>
-      `<nav class=btm aria-label="${LN == "en" ? "Bottom menu" : "নিচের মেনু"}">${tb.map((t) => `<a href="#${t[0]}" class="${cur == t[0] ? "on" : ""}"${cur == t[0] ? " aria-current=page" : ""}>${ic(I[t[0]])}<span>${BL[t[0]][LN == "en" ? 1 : 0]}</span></a>`).join("")}</nav>`;
+  const BL = { home: ["হোম", "Home"], me: ["আমার জমা", "My deposits"], tree: ["বৃক্ষ", "Tree"], card: ["কার্ড", "ID card"], rules: ["নীতিমালা", "Rules"], loan: ["ঋণ গাইড", "Loan guide"], admin: ["অ্যাডমিন", "Admin"], more: ["আরও", "More"] },
+    bnav = (tb, cur) => {
+      const en = LN == "en",
+        L = (k) => BL[k][en ? 1 : 0],
+        cls = (k, x) => `class="${x || ""}${cur == k ? " on" : ""}"${cur == k ? " aria-current=page" : ""}`,
+        lk = (k) => `<a href="#${k}" ${cls(k)}>${ic(I[k])}<span>${L(k)}</span></a>`,
+        sl = (k) => `<a href="#${k}" data-a=mclose ${cls(k)}>${ic(I[k])}<span>${L(k)}</span></a>`,
+        mo = ["card", "rules", "loan", "admin"].includes(cur);
+      return `<nav class=btm aria-label="${en ? "Bottom menu" : "নিচের মেনু"}">${["home", "me", "tree"].map(lk).join("")}<a href="#more" data-a=more role=button aria-haspopup=dialog aria-expanded=false class="${mo ? "on" : ""}">${ic(I.more)}<span>${L("more")}</span></a></nav><div class=qx-sh aria-hidden=true><div class=qx-sv data-a=more></div><div class=qx-sp role=dialog aria-label="${L("more")}"><i class=qx-gb></i><div class=qx-g3>${["card", "rules", "loan"].map(sl).join("")}</div><div class=qx-ls><button type=button data-a=lang>${ic(I.lang)}<span>${en ? "বাংলা" : "English"}</span></button><button type=button data-a=theme aria-label="${thl()}">${ic(dk() ? I.sun : I.theme)}<span>${thl()}</span></button></div><a href="#admin" data-a=mclose class="qx-ad${cur == "admin" ? " on" : ""}">${ic(I.admin)}<span>${L("admin")}</span></a></div></div>`;
+    },
+    moreToggle = (f) => {
+      const sh = document.querySelector(".qx-sh");
+      if (!sh) return;
+      const on = typeof f == "boolean" ? f : !sh.classList.contains("on");
+      sh.classList.toggle("on", on);
+      sh.setAttribute("aria-hidden", String(!on));
+      document.querySelectorAll("a[data-a=more]").forEach((x) => x.setAttribute("aria-expanded", String(on)));
+      if (on) {
+        const f1 = sh.querySelector(".qx-sp a, .qx-sp button");
+        if (f1) f1.focus();
+      }
+    };
+  document.addEventListener("keydown", (e) => {
+    if (e.key == "Escape") moreToggle(false);
+  });
   // ---- আরও গতি: স্ক্রলে কার্ড ভেসে ওঠা + ট্যাবের সরে-যাওয়া দাগ (reduced-motion মানলে বন্ধ) ----
   const RM = () => !!window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   let rvIO,
@@ -5165,6 +5303,7 @@ async function look() {
     } else if (t.id == "yr") {
       const y = Math.round(+t.value);
       if (y > 2000 && y < 2100) {
+        arch(D.members);
         D.set.year = y;
         KS = mk(y);
         mon = KS[0];
@@ -5217,6 +5356,11 @@ async function look() {
     if (!b) return;
     const a = b.dataset.a,
       v = b.dataset.v;
+    if (a == "more") {
+      e.preventDefault();
+      return moreToggle();
+    }
+    if (a == "mclose") return moreToggle(false);
     if (a == "menu") return $(".app").classList.toggle("open");
     if (a == "xv") {
       const on = document.documentElement.classList.toggle("xt");
@@ -5561,12 +5705,14 @@ async function look() {
       say("প্রকাশ হচ্ছে… একটু সময় লাগবে");
       try {
         const m = {},
-          g = b64(crypto.getRandomValues(new Uint8Array(16)));
+          g = b64(crypto.getRandomValues(new Uint8Array(16))),
+          fr = forestAll();
+        arch(D.members);
         for (const x of D.members)
-          if (x.code) m[x.no] = await enc({ n: x.name, d: x.dep || {}, t: sum(x.dep), dd: x.dd || {}, f: fdue(x), pr: +x.pr || 0 }, x.code, g);
+          if (x.code) m[x.no] = await enc({ n: x.name, d: x.dep || {}, t: sum(x.dep), dd: x.dd || {}, f: fdue(x), pr: +x.pr || 0, h: x.h, fr }, x.code, g);
         // এক্সেলের নিজস্ব সদস্য কোড (যেমন ২২০২২২) দিয়েও "আমার জমা" খোলার জন্য আলাদা ব্লব
         for (const x of D.members)
-          if (x.xc && cd(x.xc) !== cd(x.code)) m[x.no + "x"] = await enc({ n: x.name, d: x.dep || {}, t: sum(x.dep), dd: x.dd || {}, f: fdue(x), pr: +x.pr || 0 }, x.xc, g);
+          if (x.xc && cd(x.xc) !== cd(x.code)) m[x.no + "x"] = await enc({ n: x.name, d: x.dep || {}, t: sum(x.dep), dd: x.dd || {}, f: fdue(x), pr: +x.pr || 0, h: x.h, fr }, x.xc, g);
         // প্রকাশের আগে যাচাই: প্রতিটি সদস্যের ডেটা তার কোড দিয়ে আবার খুলে মিলিয়ে দেখা
         for (const x of D.members)
           if (x.code) {
