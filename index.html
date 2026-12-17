@@ -3615,43 +3615,35 @@ a.cdl { display: block; width: 100%; text-align: center; padding: 14px; border-r
   function forestView(r, i) {
     const per = (PUB.s && +PUB.s.per) || 500, yr = +KS[0].slice(0, 4);
     const h = hist({ h: r.h, dep: r.d }, yr, per), ys = Object.keys(h).sort();
-    FS.set(String(i), { r, h, ys, yr: String(yr), tab: "mine" });
+    FS.set(String(i), { r, h, ys, yr: String(yr) });
     return `<div data-fr="${i}"></div>`;
   }
   const show = (el) => {
-    const S = FS.get(el.dataset.fr), en = LN == "en", y = S.yr, mine = S.tab == "mine";
-    const btn = (attr, v, t, on) => `<button type=button ${attr}="${v}" class="${on ? "" : "sec"}" aria-pressed=${on}>${t}</button>`;
-    let h = `<div class=f style="display:flex;flex-direction:row">${btn("data-ft", "mine", en ? "My forest" : "আমার বন", mine)}${btn("data-ft", "all", en ? "Society forest" : "সমিতির বন", !mine)}</div><div class=f style="display:flex;flex-direction:row;flex-wrap:wrap">${S.ys.map((k) => btn("data-fy", k, yb(k), k == y)).join("")}</div>`;
-    const all = (S.r.fr || {})[y];
-    if (mine) {
-      const keep = KS;
-      KS = mk(+y);
-      h += treeView(Object.assign({}, S.r, { d: S.h[y].d, t: sum(S.h[y].d) }));
-      KS = keep;
-      h += `<h3>${en ? "My forest" : "আমার বন"}</h3><div style="overflow-x:auto"><canvas style="height:82px;border-radius:12px"></canvas></div>`;
-    } else if (all) {
-      h += `<p class=m>${en ? "Trees" : "মোট গাছ"}: ${bn(all.length)} · ${en ? "fruiting" : "ফলবান"}: ${bn(all.filter((s) => s == 4).length)}</p><canvas style="width:100%;border-radius:12px"></canvas>`;
-    } else h += `<p class=m>${en ? "The society forest will appear after the admin publishes again." : "অ্যাডমিন আবার প্রকাশ করলে সমিতির বন দেখা যাবে।"}</p>`;
-    if (mine || all) h += `<div class=f><button type=button data-fdl>${en ? "Download image" : "ছবি ডাউনলোড"}</button></div>`;
+    const S = FS.get(el.dataset.fr), en = LN == "en", y = S.yr, per = (PUB.s && +PUB.s.per) || 500;
+    // প্রকাশিত তালিকা না থাকলে সাইটে লেখা জমার তথ্য থেকে বন আঁকা হয়
+    const all = (S.r.fr || {})[y] || ROSTER.map((m) => stg({ p: per, d: Object.fromEntries(Object.entries(ROSTER_DEP[m[0]] || {}).filter(([k]) => k.startsWith(y))) }));
+    let h = S.ys.length > 1 ? `<div class=f style="display:flex;flex-direction:row;flex-wrap:wrap">${S.ys.map((k) => `<button type=button data-fy="${k}" style="flex:1;width:auto;min-width:80px" class="${k == y ? "" : "sec"}" aria-pressed=${k == y}>${yb(k)}</button>`).join("")}</div>` : "";
+    const keep = KS;
+    KS = mk(+y);
+    h += treeView(Object.assign({}, S.r, { d: S.h[y].d, t: sum(S.h[y].d) }));
+    KS = keep;
+    h += `<h3>${en ? "My forest" : "আমার বন"}</h3><div style="overflow-x:auto"><canvas class=fm style="height:82px;border-radius:12px"></canvas></div><div class=f><button type=button data-fdl>${en ? "Download image" : "ছবি ডাউনলোড"}</button></div>`;
+    h += `<h3>${en ? "Society forest" : "সমিতির বন"}</h3><canvas class=fa style="width:100%;border-radius:12px"></canvas>`;
     el.innerHTML = h;
-    const cv = [...el.querySelectorAll(":scope > canvas, :scope > div > canvas")].pop();
-    if (!cv) return;
-    if (mine) paint(cv, S.ys.map((k) => stg(S.h[k])), S.ys.length, S.ys.map((k) => yb(k)), S.ys.indexOf(y));
-    else paint(cv, all, 7, null, all.indexOf(stg(S.h[y])));
+    paint(el.querySelector(".fm"), S.ys.map((k) => stg(S.h[k])), S.ys.length, S.ys.map((k) => yb(k)), S.ys.indexOf(y));
+    paint(el.querySelector(".fa"), all, 7, null, all.indexOf(stg(S.h[y])));
   };
   document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-ft],[data-fy],[data-fdl]"), el = b && b.closest("[data-fr]");
+    const b = e.target.closest("[data-fy],[data-fdl]"), el = b && b.closest("[data-fr]");
     if (!el) return;
-    const S = FS.get(el.dataset.fr);
-    if (b.dataset.ft) S.tab = b.dataset.ft;
-    else if (b.dataset.fy) S.yr = b.dataset.fy;
-    else {
-      const a = document.createElement("a");
-      a.href = [...el.querySelectorAll("canvas")].pop().toDataURL("image/png");
-      a.download = "qubora-forest-" + S.tab + ".png";
-      return a.click();
+    if (b.dataset.fy) {
+      FS.get(el.dataset.fr).yr = b.dataset.fy;
+      return show(el);
     }
-    show(el);
+    const a = document.createElement("a");
+    a.href = el.querySelector(".fm").toDataURL("image/png");
+    a.download = "qubora-my-forest.png";
+    a.click();
   });
   // সঞ্চয় বৃক্ষ: প্রতি মাসের জমায় একটি পাতা
   function treeView(r) {
