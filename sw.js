@@ -1,8 +1,13 @@
 // QUBORA সার্ভিস ওয়ার্কার: একবার খুললে পরের বার নেট কম/না থাকলেও পাতা খোলে
-const V = "qubora-v1";
+// প্রতিবার সাইট আপডেট করলে এই নামের সংখ্যা বাড়ান (v2 → v3 → v4 ...): তাহলেই সদস্যরা "নতুন সংস্করণ এসেছে" বার্তা পাবেন
+const V = "qubora-v2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(V).then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {})))));
+});
+// সদস্য "আপডেট করুন" চাপলে নতুন সংস্করণ চালু হবে
+self.addEventListener("message", (e) => {
+  if (e.data && e.data.type === "skip") self.skipWaiting();
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

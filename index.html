@@ -2075,6 +2075,12 @@ main.in .pn .bar i, main.in .yr .bar i { animation: reveal .9s .25s cubic-bezier
 #pwa-x{background:transparent;color:#fff;opacity:.7;padding:6px}.pwa-i{font-size:22px}
 #pwa-o{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9999;padding:6px 14px;border-radius:999px;background:#8c3f1c;color:#fff;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap}
 @media print{#pwa-b,#pwa-o{display:none}}
+#pwa-u{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:10000;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#0b3d31;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid rgba(212,175,55,.55);max-width:460px;margin:0 auto}
+#pwa-u div{flex:1;min-width:0}#pwa-u b{display:block;font-size:14px}#pwa-u small{opacity:.8;font-size:12px}
+#pwa-u button{font:inherit;border:0;border-radius:10px;padding:8px 12px;cursor:pointer}
+#pwa-ug{background:linear-gradient(135deg,#f6e08a,#c9a02c);color:#3b2a05;font-weight:700}#pwa-ug:disabled{opacity:.6}
+#pwa-ux{background:transparent;color:#fff;opacity:.7;padding:6px}
+@media print{#pwa-u{display:none}}
 .tr-st{opacity:var(--stop)}.tr-cl{opacity:var(--clo)}.tr-l{filter:brightness(var(--cb))}
 .tr-pa{opacity:.7}.tr-pt{opacity:0}.tr-ray,.tr-ray2,.tr-fx,.tr-dp{pointer-events:none}.tr-ray{opacity:calc(var(--ray) * .35)}.tr-ray2{opacity:var(--ray)}.tr-fx{opacity:var(--ray)}.tr-dp{opacity:calc(var(--ray) * .35)}
 .tl{cursor:pointer;outline:none}.tl:focus-visible text,.tl.on text{font-weight:700;text-decoration:underline}
@@ -3635,7 +3641,31 @@ a.cdl { display: block; width: 100%; text-align: center; padding: 14px; border-r
     window.addEventListener("online", net); window.addEventListener("offline", net);
     const go = () => { net(); if (ios && !app && /safari/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent)) setTimeout(() => offer("ios"), 4000); };
     document.readyState == "loading" ? document.addEventListener("DOMContentLoaded", go) : go();
-    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", () => {
+      const sw = navigator.serviceWorker, had = !!sw.controller;
+      sw.register("sw.js").then((reg) => {
+        // নতুন সংস্করণ তৈরি হলে নিচের বার্তা দেখায়; "আপডেট করুন" চাপলে অ্যাপ নিজেই রিলোড হয়
+        const show = (w) => {
+          if (document.getElementById("pwa-u")) return;
+          const b = document.createElement("div");
+          b.id = "pwa-u";
+          b.setAttribute("role", "status");
+          b.innerHTML = `<span class=pwa-i>🔄</span><div><b>${en() ? "A new version is available" : "নতুন সংস্করণ এসেছে"}</b><small>${en() ? "Update to get the latest data and features" : "আপডেট করলে সর্বশেষ তথ্য ও ফিচার পাবেন"}</small></div><button type=button id=pwa-ug>${en() ? "Update" : "আপডেট করুন"}</button><button type=button id=pwa-ux aria-label="${en() ? "Close" : "বন্ধ"}">✕</button>`;
+          document.body.appendChild(b);
+          b.querySelector("#pwa-ux").onclick = () => b.remove();
+          b.querySelector("#pwa-ug").onclick = () => { b.querySelector("#pwa-ug").disabled = true; try { w.postMessage({ type: "skip" }); } catch (e) { location.reload(); } };
+        };
+        const watch = (w) => w.addEventListener("statechange", () => { if (w.state == "installed" && sw.controller) show(w); });
+        if (reg.waiting && sw.controller) show(reg.waiting);
+        if (reg.installing) watch(reg.installing);
+        reg.addEventListener("updatefound", () => reg.installing && watch(reg.installing));
+        const chk = () => reg.update().catch(() => {});
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) chk(); });
+        setInterval(chk, 30 * 60 * 1000);
+        let rl = false;
+        sw.addEventListener("controllerchange", () => { if (rl || !had) return; rl = true; location.reload(); });
+      }).catch(() => {});
+    });
   })();
 
   function me() {
