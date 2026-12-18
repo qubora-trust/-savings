@@ -3569,6 +3569,70 @@ a.cdl { display: block; width: 100%; text-align: center; padding: 14px; border-r
       b.disabled = false;
     }
   });
+  const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+  const scene = (cv, all, W) => {
+    const K = 3, cols = W < 420 ? 5 : 9, cw = W / cols, rowH = 66, top = 128, rows = [], names = [], Q = rng(99);
+    for (let i = 0, r = 0; i < all.length; r++) { const n = r % 2 ? cols - 1 : cols; rows.push(all.slice(i, i + n)); i += n; }
+    const H = top + rows.length * rowH + 44;
+    cv.width = W * K; cv.height = H * K; cv.style.aspectRatio = W + "/" + H;
+    const c = cv.getContext("2d"); c.scale(K, K);
+    const lg = (y0, y1, st) => { const g = c.createLinearGradient(0, y0, 0, y1); st.forEach((s) => g.addColorStop(s[0], s[1])); return g; };
+    c.fillStyle = lg(0, top + 10, [[0, "#6db8ea"], [0.55, "#bfe4f3"], [1, "#fdf0d2"]]); c.fillRect(0, 0, W, H);
+    const sx = W * 0.8, sg = c.createRadialGradient(sx, 36, 2, sx, 36, 120); sg.addColorStop(0, "rgba(255,248,205,1)"); sg.addColorStop(0.15, "rgba(255,236,160,.75)"); sg.addColorStop(1, "rgba(255,236,160,0)");
+    c.fillStyle = sg; c.fillRect(0, 0, W, top + 40);
+    [[-0.35, 0.1], [-0.05, 0.08], [0.25, 0.07]].forEach((a) => { const g = c.createLinearGradient(sx, 36, sx + a[0] * 260, H * 0.6); g.addColorStop(0, "rgba(255,244,190," + a[1] + ")"); g.addColorStop(1, "rgba(255,244,190,0)"); c.fillStyle = g; c.beginPath(); c.moveTo(sx - 6, 30); c.lineTo(sx + 6, 30); c.lineTo(sx + a[0] * 260 + 60, H * 0.6); c.lineTo(sx + a[0] * 260 - 60, H * 0.6); c.fill(); });
+    [[W * 0.18, 30, 1], [W * 0.5, 54, 0.8], [W * 0.62, 20, 1.15]].forEach((p) => [[0, 0, 12], [13, 3, 10], [-13, 4, 9], [4, -5, 9]].forEach((b) => { const g = c.createRadialGradient(p[0] + b[0] * p[2], p[1] + b[1] - 3, 1, p[0] + b[0] * p[2], p[1] + b[1], b[2] * p[2]); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(236,244,250,.7)"); c.fillStyle = g; c.beginPath(); c.arc(p[0] + b[0] * p[2], p[1] + b[1], b[2] * p[2], 0, 7); c.fill(); }));
+    [["#a9cbd0", 0.5, 0.9, 12], ["#8dbf9f", 0.42, 1.2, 6], ["#6fae80", 0.34, 1.6, 0]].forEach((h, j) => { c.fillStyle = h[0]; c.beginPath(); c.moveTo(0, top + 16); for (let x = 0; x <= W; x += 6) c.lineTo(x, top - 4 - h[3] - (Math.sin(x / (W * 0.15 * h[2]) + j * 2.3) + 1.2) * 15 * h[1]); c.lineTo(W, top + 16); c.fill(); });
+    c.fillStyle = lg(top - 2, H, [[0, "#b8e08f"], [0.35, "#86c765"], [1, "#4a9347"]]); c.fillRect(0, top - 2, W, H);
+    for (let i = 0; i < 26; i++) { c.fillStyle = "rgba(255,250,190," + (0.05 + Q() * 0.07) + ")"; c.beginPath(); c.ellipse(Q() * W, top + 20 + Q() * (H - top), 30 + Q() * 50, 6 + Q() * 12, 0, 0, 7); c.fill(); }
+    for (let i = 0; i < 160; i++) { const gx = Q() * W, gy = top + 8 + Q() * (H - top - 8), gh = 3 + (gy - top) / (H - top) * 4; c.strokeStyle = Q() > 0.5 ? "rgba(52,128,58,.55)" : "rgba(120,190,90,.6)"; c.lineWidth = 0.8; c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx - 1.2, gy - gh); c.moveTo(gx, gy); c.lineTo(gx + 1.2, gy - gh + 0.5); c.stroke(); }
+    for (let i = 0; i < 55; i++) { const fx = Q() * W, fy = top + 14 + Q() * (H - top - 20); c.fillStyle = ["#ffffff", "#ffd75e", "#ff9fb8", "#c9a7ff"][i % 4]; c.beginPath(); c.arc(fx, fy, 1 + (fy - top) / (H - top), 0, 7); c.fill(); }
+    rows.forEach((row, r) => {
+      const t = rows.length > 1 ? r / (rows.length - 1) : 1, k = 0.7 + 0.42 * t, off = r % 2 ? cw / 2 : 0;
+      row.forEach((m, i) => {
+        const R = rng(m[0] * 131 + 7), x = Math.max(cw * 0.5, Math.min(W - cw * 0.5, off + (i + 0.5) * cw + (R() - 0.5) * cw * 0.2)), y = top + 40 + r * rowH + (R() - 0.5) * 14;
+        c.save(); c.translate(x, y); c.scale(k, k); drawTree(c, 0, 0, m[2], m[0]); c.restore();
+        const w = cw - 6, ln = [""]; c.font = "600 9px sans-serif";
+        String(m[1]).split(" ").forEach((p) => { const l = ln[ln.length - 1]; if (!l || c.measureText(l + " " + p).width <= w) ln[ln.length - 1] = l ? l + " " + p : p; else ln.push(p); });
+        names.push([ln.slice(0, 2), x, y]);
+      });
+    });
+    c.font = "600 9px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    names.forEach(([ln, x, y]) => {
+      const pw = Math.max(...ln.map((s) => c.measureText(s).width)) + 12, ph = ln.length * 11 + 5, px = x - pw / 2, py = y + 6;
+      c.save(); c.shadowColor = "rgba(15,50,30,.28)"; c.shadowBlur = 5; c.shadowOffsetY = 1.5; c.fillStyle = "rgba(255,255,255,.86)"; rr(c, px, py, pw, ph, ph > 20 ? 8 : 7.5); c.fill(); c.restore();
+      c.strokeStyle = "rgba(255,255,255,.95)"; c.lineWidth = 0.6; rr(c, px, py, pw, ph, ph > 20 ? 8 : 7.5); c.stroke();
+      c.fillStyle = "#12402b"; ln.forEach((s, j) => c.fillText(s, x, py + 2.5 + 5.5 + j * 11));
+    });
+    const v = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75); v.addColorStop(0, "rgba(10,40,25,0)"); v.addColorStop(1, "rgba(10,40,25,.22)"); c.fillStyle = v; c.fillRect(0, 0, W, H);
+  };
+  // গাছের নিচে শুধু ব্যক্তির নাম (Md ও পদবি বাদ); একই নাম হলে পদবির আদ্যক্ষর যোগ হয়
+  const shortNames = (list) => {
+    const base = list.map((n) => {
+      const tag = (String(n).match(/-\d+$/) || [""])[0], w = String(n).replace(/-\d+$/, "").replace(/^(md|mohammad)\.?\s*/i, "").trim().split(/\s+/);
+      if (w.length < 2) return w[0] + tag;
+      const keep = /^(abu|al)$/i.test(w[0]) ? 2 : 1;
+      return w.slice(0, w.length > 2 && keep == 2 ? 2 : w.length > 2 && w.length == 3 && !/^(abu|al)$/i.test(w[0]) && /^(kumar|chandra|ahmed)$/i.test(w[1]) ? 1 : keep).join(" ") + tag;
+    });
+    return base.map((b, i) => (base.filter((x) => x == b).length > 1 ? b + " " + String(list[i]).replace(/-\d+$/, "").trim().split(/\s+/).pop()[0].toUpperCase() + "." : b));
+  };
+  const society = (el, y) => {
+    const en = LN == "en", per = (PUB.s && +PUB.s.per) || 500, fr = PUB.s && PUB.s.fr && Object.values(PUB.s.fr).every((a) => a.every(Array.isArray)) ? PUB.s.fr : null;
+    if (!fr && Object.keys(PUB.m || {}).length) return (el.innerHTML = `<p class=m>${en ? "The society forest will appear after the admin publishes again." : "অ্যাডমিন আবার প্রকাশ করলে সমিতির বন দেখা যাবে।"}</p>`);
+    const ys = fr ? Object.keys(fr).sort() : [KS[0].slice(0, 4)];
+    y = y || (ys.includes(KS[0].slice(0, 4)) ? KS[0].slice(0, 4) : ys[ys.length - 1]);
+    const raw = fr ? fr[y] : ROSTER.map((m) => [m[0], m[1], stg({ p: per, d: ROSTER_DEP[m[0]] || {} })]), sn = shortNames(raw.map((a) => a[1])), all = raw.map((a, i) => [a[0], sn[i], a[2]]);
+    el.innerHTML = (ys.length > 1 ? `<div class=f style="display:flex;flex-direction:row;flex-wrap:wrap">${ys.map((k) => `<button type=button data-sy="${k}" class="${k == y ? "" : "sec"}" style="flex:1;width:auto;min-width:80px">${yb(k)}</button>`).join("")}</div>` : "") + `<h3>${en ? "Society forest" : "সমিতির বন"}</h3><div class=pn style="background:linear-gradient(135deg,#f3fbf0,#fff7e3);border:1px solid rgba(217,165,32,.4);border-radius:18px;box-shadow:0 8px 24px rgba(20,60,40,.1)"><p><b>${en ? "How it works" : "কীভাবে কাজ করে"}</b></p><p class=m>${en ? "Each member has one tree, with their name below. The more months you pay in a year, the bigger your tree grows." : "প্রত্যেক সদস্যের একটি গাছ, নিচে তাঁর নাম। বছরে যত বেশি মাস জমা দেবেন, গাছ তত বড় হবে।"}</p><p class=m>${en ? "Seed: no deposit · Sapling: 1–3 months · Young: 4–8 · Full: 9 or more · Fruiting: all 12 months paid in full" : "বীজ: জমা নেই · চারা: ১–৩ মাস · কিশোর: ৪–৮ মাস · পূর্ণ গাছ: ৯ মাস বা বেশি · ফলবান: ১২ মাসের পুরো জমা"}</p><p class=m>${en ? "Trees update when the admin publishes new deposits." : "অ্যাডমিন নতুন জমা প্রকাশ করলে গাছ হালনাগাদ হয়।"}</p></div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0">${[["#8a5a32", en ? "Seed" : "বীজ"], ["#5cba45", en ? "Sapling" : "চারা"], ["#3fae5a", en ? "Young" : "কিশোর"], ["#17794f", en ? "Full" : "পূর্ণ"], ["#e8662a", en ? "Fruiting" : "ফলবান"]].map((c, i) => `<div style="text-align:center;padding:9px 2px;border-radius:14px;background:linear-gradient(160deg,#fff,#f1f8ee);border:1px solid rgba(20,80,50,.12);box-shadow:0 3px 10px rgba(20,60,40,.08)"><div style="font-size:19px;font-weight:800;color:${c[0]}">${bn(all.filter((s) => s[2] == i).length)}</div><div style="font-size:11px;opacity:.75">${c[1]}</div></div>`).join("")}</div><canvas role=img aria-label="${E(all.map((s) => s[1]).join(", "))}" style="width:100%;border-radius:20px;display:block;box-shadow:0 14px 34px rgba(20,60,40,.25);border:1px solid rgba(255,255,255,.6)"></canvas>`;
+    scene(el.querySelector("canvas"), all, Math.min(el.clientWidth || 340, 560));
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tp],[data-sy]");
+    if (!b) return;
+    if (b.dataset.sy) return society(b.closest("[data-pane]"), b.dataset.sy);
+    document.querySelectorAll("[data-tp]").forEach((x) => { x.className = x == b ? "" : "sec"; x.setAttribute("aria-pressed", String(x == b)); });
+    document.querySelectorAll("[data-pane]").forEach((x) => { x.hidden = x.dataset.pane != b.dataset.tp; });
+    if (b.dataset.tp == "all") society(document.querySelector("[data-pane=all]"));
+  });
   // ---- আমার বন ও সমিতির বন: বছরভিত্তিক ইতিহাস ----
   const hist = (m, y, per) => {
     const h = Object.assign({}, m.h), cur = {};
@@ -3585,31 +3649,63 @@ a.cdl { display: block; width: 100%; text-align: center; padding: 14px; border-r
     const f = {};
     for (const m of D.members) {
       const h = hist(m, D.set.year, +D.set.per || 500);
-      for (const y in h) (f[y] = f[y] || []).push(stg(h[y]));
+      for (const y in h) (f[y] = f[y] || []).push([m.no, m.name, stg(h[y])]);
     }
-    for (const y in f) f[y].sort(() => Math.random() - 0.5);
+    for (const y in f) f[y].sort((a, b) => a[0] - b[0]);
     return f;
   };
   const FS = new Map();
-  const drawTree = (c, x, y, s) => {
-    const dot = (a, b, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x + a, y + b, r, 0, 7); c.fill(); };
-    if (!s) return dot(0, -4, 4, "#8a5a32");
-    const h = [0, 10, 18, 26, 28][s], r = [0, 6, 11, 15, 16][s];
-    c.fillStyle = "#7a5230"; c.fillRect(x - 1 - s / 2, y - h, 2 + s, h);
-    dot(-r * 0.6, -h, r * 0.75, "#0f6a47"); dot(r * 0.6, -h, r * 0.75, "#17794f"); dot(0, -h - r * 0.6, r, "#2c9461");
-    if (s == 4) [[-8, 0], [7, -5], [0, -14], [10, 4]].forEach((p) => dot(p[0], p[1] - h, 2.6, "#f5a623"));
+  const rng = (a) => () => ((a = (a + 0x6d2b79f5) | 0), (a = Math.imul(a ^ (a >>> 15), a | 1)), (a ^= a + Math.imul(a ^ (a >>> 7), a | 61)), ((a ^ (a >>> 14)) >>> 0) / 4294967296);
+  const blob = (c, x, y, r, lt, dk) => {
+    const g = c.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
+    g.addColorStop(0, lt); g.addColorStop(1, dk);
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
   };
-  const paint = (cv, list, cols, labels, mark) => {
-    const W = 64, H = 82, rows = Math.ceil(list.length / cols) || 1;
-    cv.width = W * cols * 2; cv.height = H * rows * 2;
-    const c = cv.getContext("2d"); c.scale(2, 2);
-    c.fillStyle = "#e8f3e4"; c.fillRect(0, 0, W * cols, H * rows);
+  const drawTree = (c, x, y, s, seed) => {
+    const R = rng((seed || 1) * 7919 + s), v = R();
+    c.fillStyle = "rgba(10,40,20,.3)"; c.beginPath(); c.ellipse(x - 5 - s * 2.5, y + 1.5, 7 + s * 6, 2 + s * 0.9, 0.04, 0, 7); c.fill();
+    if (s == 0) {
+      blob(c, x, y - 1, 6, "#a97c50", "#6b4526");
+      c.fillStyle = "#4d3119"; c.beginPath(); c.ellipse(x, y - 4, 2.2, 3, 0.4, 0, 7); c.fill();
+      return;
+    }
+    const th = [0, 12, 16, 26, 28][s] + v * 3, tw = [0, 1.4, 3, 4.5, 5.2][s];
+    const tg = c.createLinearGradient(x - tw, 0, x + tw, 0);
+    tg.addColorStop(0, "#8b5e34"); tg.addColorStop(0.55, "#6b4423"); tg.addColorStop(1, "#4a2f17");
+    c.fillStyle = tg; c.beginPath(); c.moveTo(x - tw, y); c.quadraticCurveTo(x - tw * 0.5, y - th / 2, x - tw * 0.4, y - th);
+    c.lineTo(x + tw * 0.4, y - th); c.quadraticCurveTo(x + tw * 0.5, y - th / 2, x + tw, y); c.fill();
+    if (s >= 3) { c.strokeStyle = "rgba(40,22,8,.35)"; c.lineWidth = 0.7; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(x - tw * 0.4 + i * tw * 0.3, y - 1); c.lineTo(x - tw * 0.25 + i * tw * 0.22, y - th * 0.8); c.stroke(); } }
+    if (s >= 3) { c.strokeStyle = "#6b4423"; c.lineWidth = 2; c.lineCap = "round"; [[-1, 0.55], [1, 0.7]].forEach((b) => { c.beginPath(); c.moveTo(x, y - th * b[1]); c.lineTo(x + b[0] * 11, y - th * b[1] - 9); c.stroke(); }); }
+    if (s == 1) {
+      [[-1, 0], [1, 0.3]].forEach((l) => blob(c, x + l[0] * 5, y - th - 2 + l[1] * 3, 5, "#9be37a", "#2f9e4f"));
+      return;
+    }
+    const cr = [0, 0, 15, 20, 22][s], cy = y - th - cr * 0.45, n = s == 2 ? 5 : 11, fr = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * 6.283 + v * 6, d = i < n - 3 ? cr * (0.45 + R() * 0.35) : R() * cr * 0.3, r = cr * (0.38 + R() * 0.2);
+      const bx = x + Math.cos(a) * d * 1.15, by = cy + Math.sin(a) * d * 0.8 + (i >= n - 3 ? -cr * 0.25 : 0), top = by < cy ? 1 : 0;
+      blob(c, bx, by, r, top ? "#7fd36a" : "#4fae57", top ? "#2f8f45" : "#17613a");
+      if (s == 4 && i < 8) fr.push([bx + (R() - 0.5) * r, by + (R() - 0.2) * r]);
+    }
+    for (let i = 0; i < n * 7; i++) { const a = R() * 6.283, d = Math.sqrt(R()) * cr * 1.05; c.fillStyle = R() > 0.5 ? "rgba(190,240,120,.45)" : "rgba(10,70,35,.35)"; c.beginPath(); c.arc(x + Math.cos(a) * d * 1.1, cy + Math.sin(a) * d * 0.8, 0.9 + R() * 0.9, 0, 7); c.fill(); }
+    c.fillStyle = "rgba(255,238,150,.17)"; c.beginPath(); c.arc(x - cr * 0.4, cy - cr * 0.5, cr * 0.6, 0, 7); c.fill();
+    c.fillStyle = "rgba(255,255,255,.18)"; for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(x - cr * 0.4 + R() * cr * 0.8, cy - cr * 0.55 + R() * cr * 0.5, 1.4, 0, 7); c.fill(); }
+    fr.forEach((f) => { blob(c, f[0], f[1], 2.6, "#ffb347", "#d9421c"); c.fillStyle = "rgba(255,255,255,.7)"; c.fillRect(f[0] - 1.2, f[1] - 1.4, 1, 1); });
+  };
+  const paint = (cv, list, cols, labels, mark, seeds) => {
+    const W = 64, H = 82, K = 3, rows = Math.ceil(list.length / cols) || 1;
+    cv.width = W * cols * K; cv.height = H * rows * K;
+    const c = cv.getContext("2d"); c.scale(K, K);
     list.forEach((s, i) => {
-      const x = (i % cols) * W + W / 2, y = Math.floor(i / cols) * H + 64;
-      c.fillStyle = "#b7d8a4"; c.fillRect(x - W / 2, y, W, 4);
-      if (i === mark) { c.strokeStyle = "#d9a520"; c.lineWidth = 2; c.strokeRect(x - 29, y - 60, 58, 66); }
-      drawTree(c, x, y, s);
-      if (labels) { c.fillStyle = "#14382a"; c.font = "600 12px sans-serif"; c.textAlign = "center"; c.fillText(labels[i], x, y + 16); }
+      const ox = (i % cols) * W, oy = Math.floor(i / cols) * H, x = ox + W / 2, y = oy + 64;
+      const sk = c.createLinearGradient(0, oy, 0, oy + 64); sk.addColorStop(0, "#bfe3f5"); sk.addColorStop(1, "#f3faee");
+      c.fillStyle = sk; c.fillRect(ox, oy, W, 64);
+      const gr = c.createLinearGradient(0, oy + 60, 0, oy + H); gr.addColorStop(0, "#8fcf74"); gr.addColorStop(1, "#5fa552");
+      c.fillStyle = gr; c.beginPath(); c.moveTo(ox, oy + 62); c.quadraticCurveTo(ox + W / 2, oy + 56, ox + W, oy + 62); c.lineTo(ox + W, oy + H); c.lineTo(ox, oy + H); c.fill();
+      c.strokeStyle = "#4f9a47"; c.lineWidth = 1; for (let k = 0; k < 7; k++) { const gx = ox + 4 + k * 9; c.beginPath(); c.moveTo(gx, oy + 70); c.lineTo(gx - 1.5, oy + 66); c.moveTo(gx, oy + 70); c.lineTo(gx + 1.5, oy + 66); c.stroke(); }
+      if (i === mark) { c.strokeStyle = "#d9a520"; c.lineWidth = 2; c.strokeRect(ox + 2, oy + 2, W - 4, H - 4); }
+      drawTree(c, x, y, s, seeds ? seeds[i] : i + 1);
+      if (labels) { c.fillStyle = "#14382a"; c.font = "600 11px sans-serif"; c.textAlign = "center"; c.fillText(labels[i], x, oy + H - 3); }
     });
   };
   function forestView(r, i) {
@@ -3620,18 +3716,14 @@ a.cdl { display: block; width: 100%; text-align: center; padding: 14px; border-r
   }
   const show = (el) => {
     const S = FS.get(el.dataset.fr), en = LN == "en", y = S.yr, per = (PUB.s && +PUB.s.per) || 500;
-    // প্রকাশিত তালিকা না থাকলে সাইটে লেখা জমার তথ্য থেকে বন আঁকা হয়
-    const all = (S.r.fr || {})[y] || ROSTER.map((m) => stg({ p: per, d: Object.fromEntries(Object.entries(ROSTER_DEP[m[0]] || {}).filter(([k]) => k.startsWith(y))) }));
     let h = S.ys.length > 1 ? `<div class=f style="display:flex;flex-direction:row;flex-wrap:wrap">${S.ys.map((k) => `<button type=button data-fy="${k}" style="flex:1;width:auto;min-width:80px" class="${k == y ? "" : "sec"}" aria-pressed=${k == y}>${yb(k)}</button>`).join("")}</div>` : "";
     const keep = KS;
     KS = mk(+y);
     h += treeView(Object.assign({}, S.r, { d: S.h[y].d, t: sum(S.h[y].d) }));
     KS = keep;
     h += `<h3>${en ? "My forest" : "আমার বন"}</h3><div style="overflow-x:auto"><canvas class=fm style="height:82px;border-radius:12px"></canvas></div><div class=f><button type=button data-fdl>${en ? "Download image" : "ছবি ডাউনলোড"}</button></div>`;
-    h += `<h3>${en ? "Society forest" : "সমিতির বন"}</h3><canvas class=fa style="width:100%;border-radius:12px"></canvas>`;
     el.innerHTML = h;
     paint(el.querySelector(".fm"), S.ys.map((k) => stg(S.h[k])), S.ys.length, S.ys.map((k) => yb(k)), S.ys.indexOf(y));
-    paint(el.querySelector(".fa"), all, 7, null, all.indexOf(stg(S.h[y])));
   };
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-fy],[data-fdl]"), el = b && b.closest("[data-fr]");
@@ -3780,7 +3872,10 @@ a.cdl { display: block; width: 100%; text-align: center; padding: 14px; border-r
     try {
       sv = localStorage.getItem("qb-mc") || "";
     } catch (e) { /* মনে রাখা কোড পড়া যায়নি: ঘর ফাঁকা থাকবে */ }
-    return `<div class=lk><h1>${tab == "tree" ? "সঞ্চয় বৃক্ষ" : "আমার জমা"}</h1><p class=m>আপনার গোপন কোড দিন। কোড অ্যাডমিনের কাছ থেকে নিন।</p><div class=f><input id=mc placeholder="গোপন কোড" aria-label="গোপন কোড" autocapitalize=characters autocomplete=off value="${E(sv)}"></div><label class=rm><input type=checkbox id=mrm ${sv ? "checked" : ""}> এই ডিভাইসে কোড মনে রাখুন</label><p class=m>শুধু নিজের ফোন বা কম্পিউটারে চালু করুন। টিক তুলে "দেখুন" চাপলে সেভ করা কোড মুছে যাবে।</p><button data-a=look>দেখুন</button></div><div id=mr class=u-mt14 aria-live=polite></div>`;
+    const lock = `<div class=lk><h1>${tab == "tree" ? "সঞ্চয় বৃক্ষ" : "আমার জমা"}</h1><p class=m>আপনার গোপন কোড দিন। কোড অ্যাডমিনের কাছ থেকে নিন।</p><div class=f><input id=mc placeholder="গোপন কোড" aria-label="গোপন কোড" autocapitalize=characters autocomplete=off value="${E(sv)}"></div><label class=rm><input type=checkbox id=mrm ${sv ? "checked" : ""}> এই ডিভাইসে কোড মনে রাখুন</label><p class=m>শুধু নিজের ফোন বা কম্পিউটারে চালু করুন। টিক তুলে "দেখুন" চাপলে সেভ করা কোড মুছে যাবে।</p><button data-a=look>দেখুন</button></div><div id=mr class=u-mt14 aria-live=polite></div>`;
+    if (tab != "tree") return lock;
+    const en = LN == "en";
+    return `<div class=f style="display:flex;flex-direction:row">${[["mine", en ? "My forest" : "আমার বন"], ["all", en ? "Society forest" : "সমিতির বন"]].map((o) => `<button type=button class=sec data-tp="${o[0]}" aria-pressed=false style="flex:1;width:auto;min-height:72px">${o[1]}</button>`).join("")}</div><div data-pane=mine hidden>${lock}</div><div data-pane=all hidden></div>`;
   }
   // "আমার জমা": জানুয়ারি–ডিসেম্বর বছরের চার্ট। জমা না থাকলে বা মাস না আসলে ৳০ দেখায়
   function mstat(r) {
@@ -5701,10 +5796,10 @@ async function look() {
           fr = forestAll();
         arch(D.members);
         for (const x of D.members)
-          if (x.code) m[x.no] = await enc({ n: x.name, d: x.dep || {}, t: sum(x.dep), dd: x.dd || {}, f: fdue(x), pr: +x.pr || 0, h: x.h, fr }, x.code, g);
+          if (x.code) m[x.no] = await enc({ n: x.name, d: x.dep || {}, t: sum(x.dep), dd: x.dd || {}, f: fdue(x), pr: +x.pr || 0, h: x.h }, x.code, g);
         // এক্সেলের নিজস্ব সদস্য কোড (যেমন ২২০২২২) দিয়েও "আমার জমা" খোলার জন্য আলাদা ব্লব
         for (const x of D.members)
-          if (x.xc && cd(x.xc) !== cd(x.code)) m[x.no + "x"] = await enc({ n: x.name, d: x.dep || {}, t: sum(x.dep), dd: x.dd || {}, f: fdue(x), pr: +x.pr || 0, h: x.h, fr }, x.xc, g);
+          if (x.xc && cd(x.xc) !== cd(x.code)) m[x.no + "x"] = await enc({ n: x.name, d: x.dep || {}, t: sum(x.dep), dd: x.dd || {}, f: fdue(x), pr: +x.pr || 0, h: x.h }, x.xc, g);
         // প্রকাশের আগে যাচাই: প্রতিটি সদস্যের ডেটা তার কোড দিয়ে আবার খুলে মিলিয়ে দেখা
         for (const x of D.members)
           if (x.code) {
@@ -5719,12 +5814,12 @@ async function look() {
           });
         await q;
         if (LOC) {
-          PUB = { s: stats(D), m, g };
+          PUB = { s: { ...stats(D), fr }, m, g };
           localStorage.setItem("qb-pub", JSON.stringify({ ...PUB, _b: FP }));
           say("প্রকাশিত ✓ (এই ব্রাউজারে)");
         } else {
           const art = await claude.use("artifact");
-          await art.publish(build({ s: stats(D), m, g }));
+          await art.publish(build({ s: { ...stats(D), fr }, m, g }));
         }
         if (issues.length) say("প্রকাশিত ✓ — সতর্কতা: এই এন্ট্রিগুলোতে সমস্যা আছে, দেখে নিন: " + issues.slice(0, 8).join(", ") + (issues.length > 8 ? " …" : ""));
       } catch (err) {
