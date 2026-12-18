@@ -1294,7 +1294,7 @@ details#xc > summary { cursor: pointer; font-weight: 600; padding: 10px 0; min-h
 
 /* ===== Premium UI layer (additive: design tokens + surfaces; no markup, ID or event changes) ===== */
 :root {
-  --bg: #f2f3ee; --sf: #fff; --ink: #14231e; --mu: #5b6a63; --br: #0b5b46; --go: #bf9533; --ln: #dde3dc;
+  --bg: #faf3e0; --sf: #fff; --ink: #14231e; --mu: #5b6a63; --br: #0b5b46; --go: #bf9533; --ln: #eadfc4;
   /* সোনালি রঙ হালকা জমিনে: --go-ui = বার/রেখা/বিন্দু (৩:১+), --go-ink = লেখা (৪.৫:১+); গাঢ় জমিনে --go-ই চলে */
   --go-ui: #a97c0f; --go-hi: #ad8214; --go-ink: #85620a;
   --hero: #0b3d31; --l1: #06251d; --l2: #0d5a45; --sb1: #0b3d31; --sb2: #04170f; --xi: #fff8dc; --xc: #e7f1ea;
@@ -1987,7 +1987,7 @@ footer::before { content: ""; display: block; width: 48px; height: 3px; border-r
    শুধু CSS। JS, HTML, ID, ক্লাস, data-a কিছুই বদলায়নি।
    হালকা থিমের রঙ নতুন ডিজাইন সিস্টেমে; গাঢ় থিমের রঙ আগের মতোই (বেশি specificity-তে আছে)। */
 :root {
-  --bg: #f5f7f6; --sf: #ffffff; --ink: #172b24; --ln: #e5ebe7;
+  --bg: #faf3e0; --sf: #ffffff; --ink: #172b24; --ln: #eadfc4;
   --mu: #5f6f68; /* #75847D সাদা জমিনে ৪.৫:১-এর নিচে পড়ে; পড়ার সুবিধার জন্য সামান্য গাঢ় */
   --br: #0b4938; --go: #d6b56d;
   --hero: #0b4938; --l1: #0b4938; --l2: #126b50;
@@ -2348,8 +2348,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body::before { background: radial-gradient(60vmax 42vmax at 8% -4%, rgba(30,160,110,.2), transparent 62%), radial-gradient(52vmax 40vmax at 104% 28%, rgba(214,181,109,.12), transparent 62%), radial-gradient(64vmax 50vmax at -6% 104%, rgba(60,140,200,.14), transparent 62%); } }
 :root[data-theme="dark"] body::before { background: radial-gradient(60vmax 42vmax at 8% -4%, rgba(30,160,110,.2), transparent 62%), radial-gradient(52vmax 40vmax at 104% 28%, rgba(214,181,109,.12), transparent 62%), radial-gradient(64vmax 50vmax at -6% 104%, rgba(60,140,200,.14), transparent 62%); }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .card, .pn, .yc { background: color-mix(in srgb, var(--sf) 70%, transparent); }
   .card, .pn, .sc, .yc {
-    background: color-mix(in srgb, var(--sf) 70%, transparent);
     -webkit-backdrop-filter: blur(12px) saturate(1.35); backdrop-filter: blur(12px) saturate(1.35);
     border: 1px solid color-mix(in srgb, var(--ln) 45%, rgba(255,255,255,.7));
     box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 6px rgba(8,60,40,.07), 0 20px 42px -20px rgba(8,60,40,.42);
@@ -2358,6 +2358,48 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card, :root:not([data-theme="light"]) .pn, :root:not([data-theme="light"]) .sc, :root:not([data-theme="light"]) .yc { border-color: rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 2px 6px rgba(0,0,0,.3), 0 22px 44px -20px rgba(0,0,0,.75); } }
 }
 @media print { body::before { display: none; } .card, .pn, .sc, .yc { background: var(--sf) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
+
+/* ===== সুন্দর ইনস্টল ও আপডেট আমন্ত্রণ (হোম-স্ক্রিন শর্টকাট সহ) ===== */
+#pwa-b,#pwa-u{position:fixed;left:12px;right:12px;z-index:9999;display:block;max-width:440px;margin:0 auto;padding:16px 16px 14px;border-radius:24px;color:#fff;background:radial-gradient(120% 150% at 0% 0%,#14705a 0%,#0b3d31 55%,#072a22 100%);border:1px solid rgba(243,217,143,.6);box-shadow:0 22px 50px -12px rgba(0,0,0,.55),0 0 0 4px rgba(212,175,55,.12);overflow:hidden;animation:pw-in .5s cubic-bezier(.2,.9,.3,1.15) both}
+#pwa-b{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 92px)}
+#pwa-u{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 12px)}
+@media (min-width:761px){#pwa-b{bottom:20px;left:auto;right:20px;margin:0}#pwa-u{left:auto;right:20px;margin:0}}
+#pwa-b::before,#pwa-u::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#f3d98f,#c9a02c,transparent)}
+#pwa-b::after,#pwa-u::after{content:"";position:absolute;right:-40px;bottom:-60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(243,217,143,.18),transparent 70%);pointer-events:none}
+.pw-top{display:flex;align-items:center;gap:12px;padding-right:26px;position:relative;z-index:1}
+.pw-logo{flex:none;width:54px;height:54px;border-radius:17px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;color:#0b3d31;box-shadow:0 8px 18px rgba(0,0,0,.35),0 0 0 3px rgba(243,217,143,.55);animation:pw-fl 3.2s ease-in-out infinite}
+.pw-logo img{width:100%;height:100%;object-fit:contain;border-radius:15px;padding:3px;box-sizing:border-box}
+.pw-logo.up{background:linear-gradient(135deg,#f6e08a,#c9a02c);font-size:26px}
+.pw-tx{flex:1;min-width:0}
+#pwa-b .pw-tx b,#pwa-u .pw-tx b{display:block;font-size:16px;line-height:1.35;font-weight:700}
+#pwa-b .pw-tx small,#pwa-u .pw-tx small{display:block;margin-top:3px;font-size:12.5px;line-height:1.5;opacity:.85}
+#pwa-b #pwa-x,#pwa-u #pwa-ux{position:absolute;top:-4px;right:-6px;width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;opacity:.8;font-size:14px}
+.pw-ch{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:13px 0 0;padding:0;position:relative;z-index:1}
+.pw-ch li{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.pw-ac{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+#pwa-b .pw-ac button,#pwa-u .pw-ac button{font:inherit;font-size:14px;border:0;border-radius:14px;min-height:46px;padding:0 16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+#pwa-go,#pwa-ug{flex:1;background:linear-gradient(135deg,#f6e08a,#c9a02c);color:#3b2a05;font-weight:700;box-shadow:0 8px 18px -6px rgba(201,160,44,.8);animation:pw-pl 2.4s ease-in-out infinite}
+#pwa-go:active,#pwa-ug:active{transform:scale(.97)}
+.pw-gh{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22)!important}
+#pwa-ug:disabled{opacity:.85;animation:none}
+#pwa-ug.busy::before{content:"";width:15px;height:15px;border-radius:50%;border:2.5px solid rgba(59,42,5,.3);border-top-color:#3b2a05;animation:pw-sp .8s linear infinite}
+.pw-st{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:8px;counter-reset:pws;position:relative;z-index:1}
+.pw-st li{counter-increment:pws;display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.5;background:rgba(255,255,255,.08);border-radius:14px;padding:8px 10px}
+.pw-st li::before{content:counter(pws);flex:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#f6e08a,#c9a02c);color:#3b2a05;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.pw-sh{display:inline-flex;vertical-align:middle;margin:0 2px;padding:3px;border-radius:8px;background:rgba(255,255,255,.16)}
+.pw-sh svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#pwa-t{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);z-index:10001;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#17794f,#0b5b46);color:#fff;font-size:13.5px;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,.35);border:1px solid rgba(243,217,143,.6);white-space:nowrap;animation:pw-in .45s ease both}
+.qx-in{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;margin-top:12px;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--go) 16%,transparent);border:1px solid var(--go);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:left}
+.qx-in svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--br);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qx-in small{display:block;font-weight:400;font-size:12px;color:var(--mu)}
+@keyframes pw-in{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+#pwa-u{animation-name:pw-dn}
+@keyframes pw-dn{from{opacity:0;transform:translateY(-26px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pw-fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes pw-pl{0%,100%{box-shadow:0 8px 18px -6px rgba(201,160,44,.8)}50%{box-shadow:0 8px 26px -2px rgba(246,224,138,.95)}}
+@keyframes pw-sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#pwa-b,#pwa-u,#pwa-t,.pw-logo,#pwa-go,#pwa-ug,#pwa-ug.busy::before{animation:none!important}}
+@media print{#pwa-t{display:none}}
 </style></head><body><div id="root"></div><script id="pub" type="application/json">
 {
 "s": {
@@ -3609,6 +3651,13 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
     if (!night) [[-0.35, 0.1], [-0.05, 0.08], [0.25, 0.07]].forEach((a) => { const g = c.createLinearGradient(sx, sy, sx + a[0] * 260, H * 0.6); g.addColorStop(0, "rgba(255,244,190," + a[1] + ")"); g.addColorStop(1, "rgba(255,244,190,0)"); c.fillStyle = g; c.beginPath(); c.moveTo(sx - 6, sy - 6); c.lineTo(sx + 6, sy - 6); c.lineTo(sx + a[0] * 260 + 60, H * 0.6); c.lineTo(sx + a[0] * 260 - 60, H * 0.6); c.fill(); });
     c = b;
     [["#a9cbd0", 0.5, 0.9, 12], ["#8dbf9f", 0.42, 1.2, 6], ["#6fae80", 0.34, 1.6, 0]].forEach((h, j) => { c.fillStyle = h[0]; c.beginPath(); c.moveTo(0, top + 16); for (let x = 0; x <= W; x += 6) c.lineTo(x, top - 4 - h[3] - (Math.sin(x / (W * 0.15 * h[2]) + j * 2.3) + 1.2) * 15 * h[1]); c.lineTo(W, top + 16); c.fill(); });
+    { // দূরের গ্রাম: মসজিদ-মিনার, কুঁড়েঘর, তাল-নারকেল গাছ
+      const hz = top - 2, vs = Math.min(1.25, W / 360), vc = "#6f9b86", vd = "#5d8a76";
+      const hut = (x) => { c.fillStyle = vd; c.fillRect(x - 4 * vs, hz - 5 * vs, 8 * vs, 5 * vs); c.fillStyle = vc; c.beginPath(); c.moveTo(x - 6.5 * vs, hz - 4.6 * vs); c.lineTo(x, hz - 11 * vs); c.lineTo(x + 6.5 * vs, hz - 4.6 * vs); c.fill(); };
+      const palm = (x) => { c.strokeStyle = vd; c.lineWidth = 1.1 * vs; c.lineCap = "round"; c.beginPath(); c.moveTo(x, hz); c.quadraticCurveTo(x + 1.5 * vs, hz - 10 * vs, x + vs, hz - 21 * vs); c.stroke(); c.lineWidth = 0.9 * vs; for (let j = -2; j <= 2; j++) { c.beginPath(); c.moveTo(x + vs, hz - 21 * vs); c.quadraticCurveTo(x + vs + j * 3 * vs, hz - 26.5 * vs + Math.abs(j) * vs, x + vs + j * 5.2 * vs, hz - 20 * vs + Math.abs(j) * 2.2 * vs); c.stroke(); } };
+      const mosque = (x) => { c.fillStyle = vd; c.fillRect(x - 9 * vs, hz - 8 * vs, 18 * vs, 8 * vs); c.beginPath(); c.arc(x - vs, hz - 8 * vs, 5 * vs, Math.PI, 0); c.fill(); c.fillRect(x + 11 * vs, hz - 22 * vs, 3 * vs, 22 * vs); c.beginPath(); c.arc(x + 12.5 * vs, hz - 22 * vs, 2.2 * vs, Math.PI, 0); c.fill(); c.fillRect(x + 12.2 * vs, hz - 28 * vs, 0.6 * vs, 4 * vs); };
+      [[0.04, palm], [0.1, hut], [0.2, mosque], [0.3, hut], [0.34, palm], [0.38, hut], [0.62, palm], [0.67, hut], [0.72, palm], [0.79, hut], [0.88, hut], [0.93, palm]].forEach((v) => v[1](W * v[0]));
+    }
     c.fillStyle = lg(top - 2, H, [[0, "#b8e08f"], [0.35, "#86c765"], [1, "#4a9347"]]); c.fillRect(0, top - 2, W, H);
     for (let i = 0; i < 26; i++) { c.fillStyle = "rgba(255,250,190," + (0.05 + Q() * 0.07) + ")"; c.beginPath(); c.ellipse(Q() * W, top + 20 + Q() * (H - top), 30 + Q() * 50, 6 + Q() * 12, 0, 0, 7); c.fill(); }
     for (let i = 0; i < 160; i++) { const gx = Q() * W, gy = top + 8 + Q() * (H - top - 8), gh = 3 + (gy - top) / (H - top) * 4; c.strokeStyle = Q() > 0.5 ? "rgba(52,128,58,.55)" : "rgba(120,190,90,.6)"; c.lineWidth = 0.8; c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx - 1.2, gy - gh); c.moveTo(gx, gy); c.lineTo(gx + 1.2, gy - gh + 0.5); c.stroke(); }
@@ -3619,24 +3668,30 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
       g.addColorStop(0, "#4a8f46"); g.addColorStop(0.12, "#c7b184"); g.addColorStop(0.2, "#5fa9cf"); g.addColorStop(0.5, "#9fd8ef"); g.addColorStop(0.8, "#5fa9cf"); g.addColorStop(0.88, "#c7b184"); g.addColorStop(1, "#4a8f46");
       c.fillStyle = g; c.fillRect(x - w - 3, y, 2 * w + 6, 0.9);
     }
+    { // নদীর ঘাট: পাথরের সিঁড়ি, কলসি, বাঁশের খুঁটি
+      const gy = top + 12 + (H - top - 70) * 0.72, gk = 0.55 + 0.7 * 0.72, wx = cx(gy) - hw(gy) * 0.6;
+      for (let j = 0; j < 4; j++) { const sx2 = wx - (4 - j) * 5.2 * gk + 2 * gk, sy2 = gy - 3 * gk + j * 0.9 * gk; c.fillStyle = ["#c9c3b4", "#bdb7a8", "#a9a496", "#8f9a98"][j]; rr(c, sx2, sy2, 5.8 * gk, 9 * gk, 1.2); c.fill(); c.fillStyle = "rgba(60,55,45,.35)"; c.fillRect(sx2, sy2 + 7.2 * gk, 5.8 * gk, 1.8 * gk); }
+      c.strokeStyle = "#7a5a32"; c.lineWidth = 1.4 * gk; c.lineCap = "round"; c.beginPath(); c.moveTo(wx - 27 * gk, gy + 5 * gk); c.lineTo(wx - 27 * gk, gy - 8 * gk); c.stroke();
+      c.fillStyle = "#b5522f"; c.beginPath(); c.ellipse(wx - 22 * gk, gy + 2.5 * gk, 2.6 * gk, 3 * gk, 0, 0, 7); c.fill(); c.fillRect(wx - 23.2 * gk, gy - 1.2 * gk, 2.4 * gk, 1.6 * gk);
+    }
     for (let i = 0; i < 80; i++) Q();
     const pts = [], G = 6, gc = [], ok = (x, y, mx, my) => x > cw * 0.5 && x < W - cw * 0.5 && y > y0 && y < y1 && Math.abs(x - cx(y)) > hw(y) + 22 && !pts.some((q) => Math.abs(q.x - x) < mx && Math.abs(q.y - y) < my);
     for (let g = 0; g < G; g++) {
-      let best = null, bd = -1;
-      for (let n = 0; n < 120; n++) {
+      let best = null, bd = -1; const side = g % 2 ? 1 : -1;
+      for (let n = 0; n < 160; n++) {
         const x = 55 + Q() * (W - 110), y = y0 + 50 + Q() * (y1 - y0 - 100);
-        if (Math.abs(x - cx(y)) < hw(y) + 70) continue;
+        if (Math.abs(x - cx(y)) < hw(y) + 70 || Math.sign(x - cx(y)) !== side) continue;
         const d = gc.reduce((s, q) => Math.min(s, Math.hypot((x - q.x) * 0.8, y - q.y)), 1e9);
-        if (d > bd) { bd = d; best = { x, y }; }
+        if (d > bd) { bd = d; best = { x, y, side }; }
       }
-      gc.push(best || { x: W / 2, y: y0 + 80 + g * 120 });
+      gc.push(best || { x: W / 2, y: y0 + 80 + g * 120, side: 0 });
     }
     all.forEach((m, i) => {
       const g = gc[i % G];
       let spot = null;
-      for (const [mx, my, tries] of [[56, 30, 160], [44, 26, 160], [30, 22, 200]]) {
+      for (const [mx, my, tries, st] of [[56, 30, 160, 1], [44, 26, 160, 1], [30, 22, 200, 0]]) {
         const c2 = Array.from({ length: tries }, () => { const a = Q() * 6.283, r = Math.sqrt(Q()) * (mx > 50 ? 105 : 190); return { x: g.x + Math.cos(a) * r * 1.1, y: g.y + Math.sin(a) * r * 0.85 }; }).sort((u, v) => Math.hypot(u.x - g.x, u.y - g.y) - Math.hypot(v.x - g.x, v.y - g.y));
-        spot = c2.find((q) => ok(q.x, q.y, mx, my));
+        spot = c2.find((q) => ok(q.x, q.y, mx, my) && (!st || !g.side || Math.sign(q.x - cx(q.y)) === g.side));
         if (spot) break;
       }
       if (!spot) for (let n = 0; n < 400 && !spot; n++) { const x = cw * 0.5 + Q() * (W - cw), y = y0 + Q() * (y1 - y0); if (ok(x, y, 26, 18)) spot = { x, y }; }
@@ -3646,18 +3701,28 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
     const dec = [];
     for (let i = 0; i < 22; i++) { const y = y0 + Q() * (y1 - y0), x = Q() * W; if (Math.abs(x - cx(y)) > hw(y) + 8) dec.push({ x, y, bush: Q() > 0.25, seed: i }); }
     if (night) { c.globalCompositeOperation = "source-atop"; c.fillStyle = "rgba(8,18,60,.6)"; c.fillRect(0, 0, W, H); c.globalCompositeOperation = "source-over"; }
+    const hf = (n) => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); }, occ = [], crit = [], butter = [];
+    const spot = (sd, mx, my) => { for (let t = 0; t < 80; t++) { const x = W * (0.08 + 0.84 * hf(sd * 7.1 + t * 1.3)), y = y0 + (y1 - y0) * (0.08 + 0.84 * hf(sd * 13.7 + t * 2.9)); if (ok(x, y, mx, my) && !occ.some((q) => Math.abs(q.x - x) < 44 && Math.abs(q.y - y) < 24)) { occ.push({ x, y }); return { x, y }; } } return null; };
+    if (!night) {
+      [["goat", 11, 0], ["goat", 23, 1], ["cow", 37, 0], ["goat", 53, 1], ["cow", 71, 1]].forEach((a) => { const sp = spot(a[1], 44, 24); if (sp) crit.push({ kind: a[0], x: sp.x, y: sp.y, k: 0.68 + 0.46 * ((sp.y - y0) / (y1 - y0)), alt: a[2], ph: a[1] * 0.37 }); });
+      [[0.62, 1], [0.3, -1]].forEach((g, gi) => { const yy = y0 + (y1 - y0) * g[0]; for (let j = 0; j < 3; j++) crit.push({ kind: "duck", x: cx(yy) + g[1] * (hw(yy) * 0.98 + 5) + (j - 1) * 8 * g[1], y: yy + (j % 2) * 3, k: 0.68 + 0.46 * g[0], ph: gi * 2 + j * 0.8, alt: j == 2 ? 1 : 0 }); });
+      for (let i = 0; i < 7; i++) butter.push([W * (0.08 + 0.84 * hf(i * 3.7 + 1)), y0 + (y1 - y0) * (0.1 + 0.8 * hf(i * 5.3 + 2)), i * 1.9, ["#ff9f43", "#f6e05e", "#74b9ff", "#ff7aa8", "#ffffff", "#b894ff", "#ff9f43"][i]]);
+    }
     const trees = [], prevS = (() => { if (cv._prevS !== undefined) return cv._prevS; let v = null; try { if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) v = JSON.parse(localStorage.getItem("qb_fs_" + (cv.dataset.fy || "")) || "null"); } catch (e) {} cv._prevS = v; return v; })();
-    try { localStorage.setItem("qb_fs_" + (cv.dataset.fy || ""), JSON.stringify(Object.fromEntries(all.map((a) => [a[0], a[2]])))); } catch (e) {}
     const sprite = (st, seed, k) => { const dm = TD[st], r = Math.min(K, 2.2) * k, im = document.createElement("canvas"); im.width = Math.ceil(dm[0] * r); im.height = Math.ceil(dm[1] * r); const x = im.getContext("2d"); x.scale(r, r); drawTree(x, dm[2], dm[3], st, seed); if (night) { x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = "source-atop"; x.fillStyle = "rgba(14,24,84,.46)"; x.fillRect(0, 0, im.width, im.height); } im._d = dm; return im; };
     const mk = (o, k) => { const st = o.m[2], seed = o.m[0], tr = { x: o.x, y: o.y, k, s: st, ph: (seed * 2.399) % 6.283, img: sprite(st, seed, k), prev: null }, pv = prevS && prevS[seed]; if (pv != null && pv < st) tr.prev = sprite(pv, seed, k); return tr; };
     c = d;
     pts.concat(dec).sort((a, b) => a.y - b.y).forEach((o) => {
       const t = (o.y - y0) / (y1 - y0), k = 0.68 + 0.46 * t;
-      c.save(); c.translate(o.x, o.y); c.scale(k, k);
       if (o.m) trees.push(mk(o, k));
-      else if (o.bush) { c.fillStyle = "rgba(10,40,20,.25)"; c.beginPath(); c.ellipse(-3, 1, 15, 3, 0, 0, 7); c.fill(); [[-7, -4, 6], [5, -5, 7], [-1, -9, 6]].forEach((b) => blob(c, b[0], b[1], b[2], "#7cc667", "#2b7d45")); }
-      else { c.fillStyle = "rgba(10,40,20,.25)"; c.beginPath(); c.ellipse(-2, 1, 8, 2, 0, 0, 7); c.fill(); blob(c, 0, -3, 5, "#c9c9c0", "#7d7d76"); }
-      c.restore();
+      else {
+        const im = document.createElement("canvas"), r = Math.min(K, 2.2) * k; im.width = Math.ceil(40 * r); im.height = Math.ceil(30 * r);
+        const x = im.getContext("2d"); x.scale(r, r); x.translate(24, 22);
+        if (o.bush) { x.fillStyle = "rgba(10,40,20,.25)"; x.beginPath(); x.ellipse(-3, 1, 15, 3, 0, 0, 7); x.fill(); [[-7, -4, 6], [5, -5, 7], [-1, -9, 6]].forEach((b2) => blob(x, b2[0], b2[1], b2[2], "#7cc667", "#2b7d45")); }
+        else { x.fillStyle = "rgba(10,40,20,.25)"; x.beginPath(); x.ellipse(-2, 1, 8, 2, 0, 0, 7); x.fill(); blob(x, 0, -3, 5, "#c9c9c0", "#7d7d76"); }
+        if (night) { x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = "source-atop"; x.fillStyle = "rgba(14,24,84,.46)"; x.fillRect(0, 0, im.width, im.height); }
+        im._d = [40, 30, 24, 22]; trees.push({ x: o.x, y: o.y, k, s: -1, ph: 0, img: im, prev: null });
+      }
       if (o.m) {
         const w = cw - 6, ln = [""]; c.font = "600 9px sans-serif";
         String(o.m[1]).split(" ").forEach((q) => { const l = ln[ln.length - 1]; if (!l || c.measureText(l + " " + q).width <= w) ln[ln.length - 1] = l ? l + " " + q : q; else ln.push(q); });
@@ -3675,8 +3740,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
     const v = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75); v.addColorStop(0, "rgba(10,40,25,0)"); v.addColorStop(1, night ? "rgba(2,6,30,.5)" : "rgba(10,40,25,.22)"); c.fillStyle = v; c.fillRect(0, 0, W, H);
     // ---- অ্যানিমেশন: ভাসমান মেঘ, বহমান পানি, উড়ন্ত পাখি; রাতে তারা ও জোনাকি ----
     const m = cv.getContext("2d"), id = (cv._sid = (cv._sid || 0) + 1), S = rng(5), still = !!window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const stars = Array.from({ length: 80 }, () => [S() * W, S() * (top - 14), 0.5 + S() * 1.1, S() * 6]), cl = [[0.1, 28, 1, 6], [0.55, 56, 0.8, 4], [0.8, 20, 1.15, 8], [0.3, 76, 0.7, 5]];
-    const ff = Array.from({ length: 30 }, () => [S() * W, top + 24 + S() * (H - top - 70), S() * 6, 0.5 + S() * 0.8]);
+    const stars = Array.from({ length: 150 }, () => [S() * W, S() * (top - 14), 0.5 + S() * 1.1, S() * 6]), cl = [[0.1, 28, 1, 6], [0.55, 56, 0.8, 4], [0.8, 20, 1.15, 8], [0.3, 76, 0.7, 5]];
+    const ff = Array.from({ length: 80 }, (_, i) => { const y = top + 24 + S() * (H - top - 70), x = i < 30 ? S() * W : cx(y) + (S() - 0.5) * (hw(y) * 2 + 120); return [x, y, S() * 6, 0.5 + S() * 0.8]; });
     const puff = (x, y, s) => [[0, 0, 12], [13, 3, 10], [-13, 4, 9], [4, -5, 9]].forEach((q) => { const g = m.createRadialGradient(x + q[0] * s, y + q[1] - 3, 1, x + q[0] * s, y + q[1], q[2] * s); g.addColorStop(0, night ? "rgba(140,160,215,.55)" : "rgba(255,255,255,.95)"); g.addColorStop(1, night ? "rgba(60,80,140,.25)" : "rgba(236,244,250,.7)"); m.fillStyle = g; m.beginPath(); m.arc(x + q[0] * s, y + q[1], q[2] * s, 0, 7); m.fill(); });
     const dcx = (y) => (W * 0.17 * Math.cos((y - top) / 90)) / 90, by = (u) => top + 12 + (H - top - 70) * u, nb = [[0.1, 1, 0.015, -1], [0.46, 1, 0.015, -1], [0.8, -1, 0.015, 1]], moors = [[0.16, -1], [0.34, 1], [0.52, -1], [0.7, 1], [0.88, -1]];
     const dayBoat = (x, y, k, ang, tt, i) => {
@@ -3763,9 +3828,110 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
       m.fillStyle = "#222"; m.beginPath(); m.arc(2.8 * k, -0.3 * k, 0.4 * k, 0, 7); m.fill(); m.restore();
       if (q < 0.18 || q > 0.82) { m.fillStyle = "rgba(255,255,255,.75)"; const ex = q < 0.18 ? x0 - dir * 7 * k : x0 + dir * 7 * k; for (let j = 0; j < 3; j++) { m.beginPath(); m.arc(ex + (j - 1) * 2 * k, y0 - (1 + (j % 2)) * 2 * k, 0.6 * k, 0, 7); m.fill(); } }
     });
-    const water = (tt) => { lily(tt); egret(tt); fish(tt); };
+    // ---- নতুন: সাঁকো, জেলে, মাছরাঙা, গরু-ছাগল-হাঁস ----
+    const skin = "#c68b59", stickCol = night ? "#3f3120" : "#7a5a32";
+    const hatAt = (hx, hy, q) => { m.fillStyle = "#ead28c"; m.strokeStyle = "#a8853a"; m.lineWidth = 0.4; m.beginPath(); m.moveTo(hx - 5.5 * q, hy + 1); m.quadraticCurveTo(hx, hy - 1.4 * q, hx + 5.5 * q, hy + 1); m.lineTo(hx, hy - 5 * q); m.closePath(); m.fill(); m.stroke(); };
+    const bridge = () => {
+      const u = 0.36, y = by(u), k = 0.55 + 0.7 * u, x = cx(y), h2 = hw(y) * 0.74, ar = (t) => y - 5 * k * (1 - t * t);
+      m.save(); m.lineCap = "round"; m.lineJoin = "round";
+      m.fillStyle = "rgba(10,40,60,.22)"; m.beginPath(); m.ellipse(x, y + 5.5 * k, h2, 2.2 * k, 0, 0, 7); m.fill();
+      m.strokeStyle = stickCol; m.lineWidth = 1.5 * k;
+      [-1, -0.5, 0, 0.5, 1].forEach((t) => { const px = x + t * h2; m.beginPath(); m.moveTo(px - 2.2 * k, y + 5.5 * k); m.lineTo(px, ar(t)); m.lineTo(px + 2.2 * k, y + 5.5 * k); m.stroke(); });
+      const path = (off) => { m.beginPath(); for (let j = 0; j <= 20; j++) { const t = j / 10 - 1; m[j ? "lineTo" : "moveTo"](x + t * h2, ar(t) - off * k); } };
+      path(0); m.strokeStyle = night ? "#5a482c" : "#a67f3e"; m.lineWidth = 4.2 * k; m.stroke();
+      path(0); m.strokeStyle = night ? "#78613a" : "#d2ac62"; m.lineWidth = 2.6 * k; m.stroke();
+      m.strokeStyle = night ? "rgba(40,28,14,.6)" : "rgba(110,76,30,.55)"; m.lineWidth = 0.6 * k;
+      for (let j = -9; j <= 9; j++) { const t = j / 10, px = x + t * h2, py = ar(t); m.beginPath(); m.moveTo(px, py - 1.6 * k); m.lineTo(px, py + 1.6 * k); m.stroke(); }
+      path(8); m.strokeStyle = stickCol; m.lineWidth = 1.2 * k; m.stroke();
+      m.lineWidth = 0.9 * k; [-1, -0.6, -0.2, 0.2, 0.6, 1].forEach((t) => { const px = x + t * h2; m.beginPath(); m.moveTo(px, ar(t)); m.lineTo(px, ar(t) - 8 * k); m.stroke(); });
+      m.restore();
+    };
+    const netman = (tt) => {
+      if (night) return;
+      const u = 0.5, y = by(u), k = 0.55 + 0.7 * u, x = cx(y) + hw(y) * 0.68, p = (tt % 11) / 11;
+      const hx = p < 0.55 ? -4 : p < 0.62 ? 3 : p < 0.72 ? -9 : -6, hy = p < 0.55 ? -10 : p < 0.62 ? -14 : p < 0.72 ? -15 : -11;
+      m.save(); m.translate(x, y); m.scale(k, k); m.lineCap = "round";
+      m.fillStyle = "rgba(10,40,60,.22)"; m.beginPath(); m.ellipse(0, 0.5, 6, 1.6, 0, 0, 7); m.fill();
+      m.fillStyle = "#3f6fb5"; m.beginPath(); m.moveTo(-3.2, -9); m.lineTo(3.2, -9); m.lineTo(4.2, 0); m.lineTo(-4.2, 0); m.fill();
+      m.fillStyle = "#c95d3f"; rr(m, -3.2, -17, 6.4, 8.4, 2); m.fill();
+      m.strokeStyle = "#c95d3f"; m.lineWidth = 1.6; m.beginPath(); m.moveTo(0, -15); m.lineTo(hx, hy); m.stroke();
+      if (p < 0.62) { m.fillStyle = "#8a8f94"; m.beginPath(); m.ellipse(hx - 0.5, hy + 1, 2.4, 1.8, 0, 0, 7); m.fill(); }
+      m.fillStyle = skin; m.beginPath(); m.arc(0, -19.8, 2.3, 0, 7); m.fill(); hatAt(0, -21, 1); m.restore();
+      if (p >= 0.62 && p < 0.9) {
+        const q = (p - 0.62) / 0.28, f = Math.min(1, q * 3), tx = cx(y) - hw(y) * 0.05, ty = y + 2 * k, sx2 = x - 9 * k, sy2 = y - 15 * k, nx = sx2 + (tx - sx2) * f, ny = sy2 + (ty - sy2) * f - Math.sin(f * Math.PI) * 9 * k, r = k * (2 + 9 * f), al = q < 0.5 ? 0.9 : 0.9 * (1 - (q - 0.5) * 2);
+        m.strokeStyle = "rgba(80,70,60," + al + ")"; m.lineWidth = 0.9; m.beginPath(); m.ellipse(nx, ny, r, r * 0.5, 0, 0, 7); m.stroke();
+        m.lineWidth = 0.5; m.beginPath(); for (let j = 0; j < 8; j++) { const a2 = j * 0.785; m.moveTo(nx, ny); m.lineTo(nx + Math.cos(a2) * r, ny + Math.sin(a2) * r * 0.5); } m.stroke();
+        m.fillStyle = "rgba(60,60,60," + al + ")"; for (let j = 0; j < 8; j++) { const a2 = j * 0.785; m.beginPath(); m.arc(nx + Math.cos(a2) * r, ny + Math.sin(a2) * r * 0.5, 0.7 * k, 0, 7); m.fill(); }
+      }
+    };
+    const rodman = (tt) => {
+      if (night) return;
+      const u = 0.72, y = by(u), gk = 0.55 + 0.7 * u, wx = cx(y) - hw(y) * 0.6, sx2 = wx - 11 * gk, sy2 = y - 0.5 * gk, p = (tt % 13) / 13, bite = p > 0.84 && p < 0.9, pull = p >= 0.9 && p < 0.97, bob = Math.sin(tt * 2) * 0.4 + (bite ? 2.2 : 0), tipY = bite ? -21 : -17;
+      m.save(); m.translate(sx2, sy2); m.scale(gk, gk); m.lineCap = "round";
+      m.fillStyle = "rgba(10,40,60,.2)"; m.beginPath(); m.ellipse(2, 1, 7, 1.6, 0, 0, 7); m.fill();
+      m.strokeStyle = "#3f6fb5"; m.lineWidth = 2.6; m.beginPath(); m.moveTo(0, -2); m.lineTo(6, -2.5); m.lineTo(6.6, 3); m.stroke();
+      m.fillStyle = "#3a8f6a"; rr(m, -2.8, -10, 5.6, 8.4, 2); m.fill();
+      m.strokeStyle = "#3a8f6a"; m.lineWidth = 1.5; m.beginPath(); m.moveTo(1, -8); m.lineTo(4.5, -6.5); m.stroke();
+      m.fillStyle = skin; m.beginPath(); m.arc(0.6, -12.6, 2.2, 0, 7); m.fill(); hatAt(0.6, -13.8, 1);
+      m.strokeStyle = "#7a5a32"; m.lineWidth = 0.9; m.beginPath(); m.moveTo(4.5, -6.5); m.quadraticCurveTo(11, tipY + 4, 17, tipY); m.stroke();
+      const fx = 22, fy = 4 + bob;
+      if (pull) { const q = (p - 0.9) / 0.07, qx = fx - 6 * q, qy = 4 - 18 * q; m.strokeStyle = "rgba(60,60,60,.6)"; m.lineWidth = 0.4; m.beginPath(); m.moveTo(17, tipY); m.lineTo(qx, qy); m.stroke(); m.fillStyle = "#dfe7ea"; m.beginPath(); m.ellipse(qx, qy + 1.5, 1.2, 3, Math.sin(q * 14) * 0.5, 0, 7); m.fill(); }
+      else { m.strokeStyle = "rgba(60,60,60,.6)"; m.lineWidth = 0.4; m.beginPath(); m.moveTo(17, tipY); m.lineTo(fx, fy - 1); m.stroke(); m.fillStyle = "#e0463a"; m.beginPath(); m.arc(fx, fy - 1, 1.1, 0, 7); m.fill(); m.fillStyle = "#fff"; m.beginPath(); m.arc(fx, fy - 2, 0.6, 0, 7); m.fill(); }
+      if (bite) { const r = (p - 0.84) / 0.06; m.strokeStyle = "rgba(255,255,255,.65)"; m.lineWidth = 0.5; m.beginPath(); m.ellipse(fx, fy + 0.8, 2 + 4 * r, 1 + 1.6 * r, 0, 0, 7); m.stroke(); }
+      m.restore();
+    };
+    const kingf = (tt) => {
+      if (night) return;
+      const u = 0.24, y = by(u), k = 0.55 + 0.7 * u, px = cx(y) + hw(y) * 0.66, wx = px - hw(y) * 0.5, p = (tt % 14) / 14, perchY = y - 11 * k;
+      m.save(); m.strokeStyle = "#6f5330"; m.lineWidth = 1.3 * k; m.lineCap = "round"; m.beginPath(); m.moveTo(px, y + k); m.lineTo(px, perchY); m.moveTo(px, perchY + 3 * k); m.lineTo(px - 3 * k, perchY + k); m.stroke(); m.restore();
+      let bx = px, bY = perchY - 1.5 * k, pitch = 0, fishIn = false, dir = -1;
+      if (p >= 0.6 && p < 0.7) { const q = (p - 0.6) / 0.1; bx = px + (wx - px) * q; bY = perchY + (y + k - perchY) * q * q; pitch = 0.9 * q; }
+      else if (p >= 0.7 && p < 0.82) { const r = (p - 0.7) / 0.12; m.strokeStyle = "rgba(255,255,255," + 0.7 * (1 - r) + ")"; m.lineWidth = 0.7; for (let j = 0; j < 2; j++) { m.beginPath(); m.ellipse(wx, y + k, (2 + 8 * r + j * 2.5) * k, (1 + 3 * r + j) * k * 0.5, 0, 0, 7); m.stroke(); } return; }
+      else if (p >= 0.82 && p < 0.92) { const q = (p - 0.82) / 0.1; bx = wx + (px - wx) * q; bY = y + k + (perchY - 1.5 * k - y - k) * Math.sqrt(q); pitch = -0.5; fishIn = true; dir = 1; }
+      else m.save(), m.restore();
+      m.save(); m.translate(bx, bY); m.scale(dir * k, k); m.rotate(pitch);
+      m.fillStyle = "#1f8fd6"; m.beginPath(); m.ellipse(0, 0, 3.4, 1.9, 0, 0, 7); m.fill();
+      m.fillStyle = "#f2902c"; m.beginPath(); m.ellipse(0.4, 0.8, 2.6, 1.1, 0, 0, 7); m.fill();
+      m.fillStyle = "#1f8fd6"; m.beginPath(); m.arc(3, -1, 1.7, 0, 7); m.fill();
+      m.fillStyle = "#f2902c"; m.beginPath(); m.arc(3, -0.4, 0.8, 0, 7); m.fill();
+      m.fillStyle = "#222"; m.beginPath(); m.moveTo(4.4, -1.4); m.lineTo(8.6, -0.7); m.lineTo(4.4, -0.2); m.fill();
+      m.fillStyle = "#1778b3"; m.beginPath(); m.moveTo(-3, -0.4); m.lineTo(-6, 0.6); m.lineTo(-3, 1); m.fill();
+      m.fillStyle = "#fff"; m.beginPath(); m.arc(3.6, -1.4, 0.4, 0, 7); m.fill();
+      if (fishIn) { m.fillStyle = "#dfe7ea"; m.beginPath(); m.ellipse(8.2, -0.2, 2, 0.8, 0.3, 0, 7); m.fill(); }
+      m.restore();
+    };
+    const grazer = (e, tt) => {
+      const ph = e.ph, wob = Math.sin(tt * 0.15 + ph) * 6 * e.k, face = Math.cos(tt * 0.15 + ph) >= 0 ? 1 : -1, gz = Math.max(0, Math.sin(tt * 0.7 + ph)), cow = e.kind == "cow", S = cow ? 1.5 : 1, body = cow ? (e.alt ? "#f1ece2" : "#7a5236") : (e.alt ? "#ece6d8" : "#8d6a49");
+      m.save(); m.translate(e.x + wob, e.y); m.scale(e.k * 0.95 * S * face, e.k * 0.95 * S); m.lineCap = "round";
+      m.fillStyle = "rgba(10,40,20,.22)"; m.beginPath(); m.ellipse(0, 0.4, 8, 1.8, 0, 0, 7); m.fill();
+      m.strokeStyle = "#5a4030"; m.lineWidth = 1.1; m.beginPath(); [-4.5, -2.6, 3, 5].forEach((lx) => { m.moveTo(lx, -4.2); m.lineTo(lx, 0); }); m.stroke();
+      m.fillStyle = body; m.beginPath(); m.ellipse(0, -6.5, 7, 3.6, 0, 0, 7); m.fill();
+      if (cow) { m.fillStyle = e.alt ? "#7a5236" : "#f1ece2"; m.beginPath(); m.ellipse(-2, -7, 2.6, 1.8, 0.3, 0, 7); m.fill(); m.beginPath(); m.ellipse(3, -6, 2, 1.5, 0, 0, 7); m.fill(); }
+      m.strokeStyle = body; m.lineWidth = 0.9; m.beginPath(); m.moveTo(-6.6, -8); m.lineTo(-8.4 + Math.sin(tt * 3 + ph) * 0.8, -5.5); m.stroke();
+      m.lineWidth = 2.6; m.beginPath(); m.moveTo(5, -8); m.lineTo(7.6 + gz * 0.8, -9.4 + gz * 5.2); m.stroke();
+      m.fillStyle = body; m.beginPath(); m.ellipse(8.8 + gz, -9.4 + gz * 6.4, 2.9, 1.8, 0.3 + gz * 0.9, 0, 7); m.fill();
+      m.fillStyle = "#5a4030"; m.beginPath(); m.ellipse(7.2 + gz, -10.8 + gz * 6, 1.4, 0.7, -0.6, 0, 7); m.fill();
+      m.strokeStyle = "#e8e0c8"; m.lineWidth = 0.7; m.beginPath(); m.moveTo(7.8 + gz, -11 + gz * 6.2); m.quadraticCurveTo(7.2 + gz, -13.4 + gz * 6, 5.8 + gz, -13 + gz * 6); m.stroke();
+      if (!cow) { m.strokeStyle = body; m.beginPath(); m.moveTo(10.4 + gz, -8.2 + gz * 6.3); m.lineTo(10.2 + gz, -6.8 + gz * 6.2); m.stroke(); }
+      m.restore();
+    };
+    const duck = (e, tt) => {
+      const mv = Math.sin(tt * 0.25 + e.ph), dir = Math.cos(tt * 0.25 + e.ph) > 0 ? 1 : -1, k = e.k * 0.9, bob = Math.abs(Math.sin(tt * 6 + e.ph * 3)) * 0.5, sw2 = Math.sin(tt * 6 + e.ph * 3) * 1.2, wc = e.alt ? "#b08a5a" : "#fbfbf8";
+      m.save(); m.translate(e.x + mv * 6 * e.k, e.y); m.scale(k * dir, k); m.lineCap = "round";
+      m.fillStyle = "rgba(10,40,20,.2)"; m.beginPath(); m.ellipse(0, 0.3, 5, 1.2, 0, 0, 7); m.fill();
+      m.strokeStyle = "#f09a2e"; m.lineWidth = 0.8; m.beginPath(); m.moveTo(-1, -2.2); m.lineTo(-1 + sw2, 0); m.moveTo(1, -2.2); m.lineTo(1 - sw2, 0); m.stroke();
+      m.fillStyle = wc; m.beginPath(); m.moveTo(-4, -4.6 - bob); m.lineTo(-7, -7 - bob); m.lineTo(-4, -3.2 - bob); m.fill();
+      m.beginPath(); m.ellipse(0, -4 - bob, 4.6, 3, 0, 0, 7); m.fill();
+      m.fillStyle = "rgba(0,0,0,.1)"; m.beginPath(); m.ellipse(-0.4, -4.2 - bob, 2.6, 1.4, 0, 0, 7); m.fill();
+      m.fillStyle = wc; m.beginPath(); m.arc(3.8, -7.4 - bob, 1.8, 0, 7); m.fill();
+      m.fillStyle = "#f09a2e"; m.beginPath(); m.moveTo(5.3, -7.8 - bob); m.lineTo(7.6, -7 - bob); m.lineTo(5.3, -6.5 - bob); m.fill();
+      m.fillStyle = "#222"; m.beginPath(); m.arc(4.2, -7.9 - bob, 0.35, 0, 7); m.fill(); m.restore();
+    };
+    crit.forEach((e) => { e.fn = e.kind == "duck" ? duck : grazer; });
+    const ents = trees.concat(crit).sort((a2, b2) => a2.y - b2.y);
+    const water = (tt) => { lily(tt); egret(tt); fish(tt); kingf(tt); netman(tt); rodman(tt); };
     const gust = (tt) => 0.65 + 0.35 * Math.sin(tt * 0.37) + 0.15 * Math.sin(tt * 0.91);
-    const swayOf = (tr, tt) => (tr.s == 0 ? 0 : [0, 0.07, 0.05, 0.04, 0.038][tr.s] * gust(tt) * (Math.sin(tt * 1.15 + tr.ph) * 0.75 + Math.sin(tt * 2.7 + tr.ph * 2) * 0.25));
+    const swayOf = (tr, tt) => (tr.s <= 0 ? 0 : [0, 0.07, 0.05, 0.04, 0.038][tr.s] * gust(tt) * (Math.sin(tt * 1.15 + tr.ph) * 0.75 + Math.sin(tt * 2.7 + tr.ph * 2) * 0.25));
     const put = (tr, img, sw, sc, al) => { const dm = img._d, k = tr.k; m.save(); m.globalAlpha *= al; m.translate(tr.x, tr.y); m.transform(1, 0, sw, 1, 0, 0); m.scale(sc, sc); m.drawImage(img, -dm[2] * k, -dm[3] * k, dm[0] * k, dm[1] * k); m.restore(); };
     const cand = trees.filter((t) => t.s >= 3), birdsOn = night ? [] : cand.filter((_, i) => i % Math.max(1, Math.floor(cand.length / 5)) == 0).slice(0, 5);
     birdsOn.forEach((tr) => {
@@ -3778,7 +3944,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
     const land = (tt) => {
       m.setTransform(1, 0, 0, 1, 0, 0); m.drawImage(D, 0, 0); m.setTransform(K, 0, 0, K, 0, 0);
       const gt = cv._g0 == null ? -1 : tt - cv._g0, gk = Math.min(1, Math.max(0, (gt - 0.8) / 2.6)), e3 = 1 - Math.pow(1 - gk, 3);
-      trees.forEach((tr) => {
+      if (gk >= 1 && !cv._saved) { cv._saved = 1; try { localStorage.setItem("qb_fs_" + (cv.dataset.fy || ""), JSON.stringify(Object.fromEntries(all.map((a) => [a[0], a[2]])))); } catch (e) {} }
+      ents.forEach((tr) => {
+        if (tr.fn) { tr.fn(tr, tt); return; }
         const sw = swayOf(tr, tt);
         if (tr.prev && gk < 1) {
           put(tr, tr.prev, sw, 1, Math.max(0, 1 - gk * 1.6)); put(tr, tr.img, sw, 0.55 + 0.45 * e3 + Math.sin(gk * Math.PI) * 0.06, Math.min(1, gk * 1.6));
@@ -3811,6 +3979,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
         m.fillStyle = "#e8a020"; m.beginPath(); m.moveTo(5.2, hy - 0.4); m.lineTo(7.4, hy + 0.5); m.lineTo(5.2, hy + 0.8); m.fill();
         m.fillStyle = "#fff"; m.beginPath(); m.arc(4.2, hy - 0.5, 0.45, 0, 7); m.fill(); m.restore();
       });
+      butter.forEach((b2) => { const x = b2[0] + Math.sin(tt * 0.5 + b2[2]) * 22 + Math.sin(tt * 1.7 + b2[2] * 2) * 5, y = b2[1] + Math.cos(tt * 0.8 + b2[2] * 1.3) * 10 - 6, fl = Math.abs(Math.sin(tt * 14 + b2[2] * 3)); m.fillStyle = b2[3]; m.beginPath(); m.ellipse(x - 1.6, y - 0.6, 1.8 * fl + 0.4, 2.2, -0.4, 0, 7); m.fill(); m.beginPath(); m.ellipse(x + 1.6, y - 0.6, 1.8 * fl + 0.4, 2.2, 0.4, 0, 7); m.fill(); m.fillStyle = "#3b2a1a"; m.fillRect(x - 0.3, y - 2, 0.6, 4.2); });
       m.setTransform(1, 0, 0, 1, 0, 0); m.drawImage(N, 0, 0); m.setTransform(K, 0, 0, K, 0, 0);
       if (fog) {
         for (let j = 0; j < 5; j++) { const yy = top + 8 + j * ((H - top) / 5) + Math.sin(tt * 0.07 + j) * 6, xc = W * (0.5 + 0.55 * Math.sin(tt * 0.03 + j * 1.7)); m.save(); m.translate(xc, yy); m.scale(1, 0.2); const g = m.createRadialGradient(0, 0, 0, 0, 0, W * 0.6); g.addColorStop(0, night ? "rgba(170,190,230,.2)" : "rgba(255,255,255,.34)"); g.addColorStop(1, "rgba(255,255,255,0)"); m.fillStyle = g; m.fillRect(-W * 0.65, -W * 0.65, W * 1.3, W * 1.3); m.restore(); }
@@ -3837,6 +4006,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
       water(tt);
       if (night) moors.forEach((q, i) => { const y = by(q[0]) + Math.sin(tt * 1.1 + i) * 0.5, x = cx(y) + q[1] * hw(y) * 0.62; boat(x, y, 0.7 + 1.0 * q[0], Math.atan2(1, dcx(y)), false, tt, i); });
       else nb.forEach((q, i) => { const u = (((q[0] + q[1] * tt * q[2]) % 1) + 1) % 1, y = by(u), x = cx(y) + q[3] * hw(y) * 0.3 + Math.sin(tt * 0.5 + i * 2) * hw(y) * 0.05; m.globalAlpha = Math.min(1, u * 10, (1 - u) * 10); boat(x, y, 0.55 + 0.7 * u, Math.atan2(q[1], dcx(y) * q[1]), true, tt, i); m.globalAlpha = 1; });
+      if (night) nb.slice(0, 2).forEach((q, i) => { const u = (((q[0] + q[1] * tt * q[2]) % 1) + 1) % 1, y = by(u), x = cx(y) + q[3] * hw(y) * 0.3, kk = 0.7 + u; m.globalAlpha = Math.min(1, u * 10, (1 - u) * 10); boat(x, y, kk, Math.atan2(q[1], dcx(y) * q[1]), true, tt, i + 3); m.globalCompositeOperation = "lighter"; const rg = m.createRadialGradient(x, y + 12 * kk, 0, x, y + 12 * kk, 14 * kk); rg.addColorStop(0, "rgba(255,200,110,.3)"); rg.addColorStop(1, "rgba(255,170,80,0)"); m.fillStyle = rg; m.beginPath(); m.ellipse(x, y + 12 * kk, 5 * kk, 14 * kk, 0, 0, 7); m.fill(); m.globalCompositeOperation = "source-over"; m.globalAlpha = 1; });
+      bridge();
       land(tt);
       if (!night) for (let i = 0; i < 3; i++) { const x = ((i * 110 + tt * (16 + i * 4)) % (W + 80)) - 40, y = 30 + i * 17 + Math.sin(tt * 1.4 + i) * 4, f = Math.sin(tt * 9 + i * 2) * 3; m.strokeStyle = "rgba(40,55,65,.75)"; m.lineWidth = 1; m.beginPath(); m.moveTo(x - 6, y - f); m.quadraticCurveTo(x - 3, y - 3, x, y); m.quadraticCurveTo(x + 3, y - 3, x + 6, y - f); m.stroke(); }
       if (night) { m.globalCompositeOperation = "lighter"; ff.forEach((q) => { const x = q[0] + Math.sin(tt * 0.6 + q[2]) * 16, y = q[1] + Math.cos(tt * 0.45 + q[2] * 1.7) * 10, a = 0.2 + 0.8 * Math.max(0, Math.sin(tt * 1.6 * q[3] + q[2])), g = m.createRadialGradient(x, y, 0, x, y, 7); g.addColorStop(0, "rgba(225,255,140," + a + ")"); g.addColorStop(1, "rgba(225,255,140,0)"); m.fillStyle = g; m.beginPath(); m.arc(x, y, 7, 0, 7); m.fill(); }); m.globalCompositeOperation = "source-over"; }
@@ -4069,15 +4240,35 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
     const gone = () => { const b = document.getElementById("pwa-b"); if (b) b.remove(); };
     const snooze = () => { gone(); try { localStorage.setItem(Q, String(Date.now())); } catch (e) {} };
     const recent = () => { try { return Date.now() - (+localStorage.getItem(Q) || 0) < 7 * 864e5; } catch (e) { return false; } };
-    const offer = (kind) => {
-      if (app || recent() || document.getElementById("pwa-b")) return;
-      const b = document.createElement("div"); b.id = "pwa-b";
-      b.innerHTML = `<span class=pwa-i>📲</span><div><b>${en() ? "Install as an app" : "অ্যাপ হিসেবে ইনস্টল করুন"}</b><small>${kind == "ios" ? (en() ? "Tap Share, then “Add to Home Screen”" : "শেয়ার বোতামে ট্যাপ করে “Add to Home Screen” বেছে নিন") : (en() ? "Open from your home screen, works offline too" : "হোম স্ক্রিন থেকে খুলুন, নেট কম থাকলেও চলবে")}</small></div>${kind == "ios" ? "" : `<button type=button id=pwa-go>${en() ? "Install" : "ইনস্টল"}</button>`}<button type=button id=pwa-x aria-label="${en() ? "Close" : "বন্ধ"}">✕</button>`;
+    const shareSvg = `<svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 15V3M8.5 6.5 12 3l3.5 3.5"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>`;
+    const logoHtml = () => `<span class=pw-logo aria-hidden=true>${typeof LOGO == "string" && LOGO ? `<img src="${LOGO}" alt="">` : "Q"}</span>`;
+    // kind: "a" = ইনস্টল বোতাম, "ios" = ধাপে ধাপে নির্দেশ, "man" = অন্য ব্রাউজারের নির্দেশ; force = আরও মেনু থেকে চাপলে ৭ দিনের বিরতি মানে না
+    const offer = (kind, force) => {
+      if (app || (!force && recent()) || document.getElementById("pwa-b")) return;
+      const e = en(), b = document.createElement("div"); b.id = "pwa-b"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", e ? "Install QUBORA" : "QUBORA ইনস্টল");
+      const steps = kind == "ios"
+        ? (e ? [`Tap the Share button ${`<span class=pw-sh>${shareSvg}</span>`} below`, "Choose “Add to Home Screen”", "Tap “Add” on the top right — done!"] : [`নিচের শেয়ার বোতামে <span class=pw-sh>${shareSvg}</span> ট্যাপ করুন`, "তালিকা থেকে “Add to Home Screen” বেছে নিন", "ওপরে ডানে “Add” চাপুন — হয়ে গেল!"])
+        : (e ? ["Open the browser menu (⋮)", "Tap “Install app” or “Add to Home screen”", "Confirm “Install” — done!"] : ["ব্রাউজারের মেনু (⋮) খুলুন", "“Install app” বা “Add to Home screen” চাপুন", "“Install” নিশ্চিত করুন — হয়ে গেল!"]);
+      const chips = e ? ["⚡ Opens in one tap", "📴 Works with weak internet", "📱 Full screen"] : ["⚡ এক ট্যাপে চালু", "📴 নেট কম হলেও চলে", "📱 পুরো স্ক্রিনে"];
+      b.innerHTML = `<div class=pw-top>${logoHtml()}<div class=pw-tx><b>${e ? "Keep QUBORA on your home screen" : "QUBORA-কে হোম স্ক্রিনে রাখুন"}</b><small>${e ? "Open it like an app — no store, no download." : "অ্যাপের মতো এক ট্যাপেই খুলুন — স্টোর বা ডাউনলোড লাগবে না।"}</small></div><button type=button id=pwa-x aria-label="${e ? "Close" : "বন্ধ"}">✕</button></div>`
+        + (kind == "a" ? `<ul class=pw-ch>${chips.map((c) => `<li>${c}</li>`).join("")}</ul><div class=pw-ac><button type=button id=pwa-go>📲 ${e ? "Add to Home Screen" : "হোম স্ক্রিনে যোগ করুন"}</button><button type=button id=pwa-l class=pw-gh>${e ? "Later" : "পরে"}</button></div>`
+          : `<ol class=pw-st>${steps.map((x) => `<li><span>${x}</span></li>`).join("")}</ol><div class=pw-ac><button type=button id=pwa-l class=pw-gh style="flex:1">${e ? "Got it" : "বুঝেছি"}</button></div>`);
       document.body.appendChild(b);
       b.querySelector("#pwa-x").onclick = snooze;
+      const l = b.querySelector("#pwa-l"); if (l) l.onclick = snooze;
       const g = b.querySelector("#pwa-go");
-      if (g) g.onclick = async () => { if (!ev) return gone(); ev.prompt(); try { await ev.userChoice; } catch (e) {} ev = null; gone(); };
+      if (g) g.onclick = async () => { if (!ev) return gone(); ev.prompt(); try { await ev.userChoice; } catch (x) {} ev = null; gone(); };
     };
+    // "আরও" মেনুর "হোম স্ক্রিনে যোগ করুন" বোতাম
+    document.addEventListener("click", (x) => {
+      const t = x.target.closest && x.target.closest("[data-a=pwa]");
+      if (!t) return;
+      x.preventDefault(); x.stopPropagation();
+      const sv = document.querySelector(".qx-sh.on .qx-sv"); if (sv) sv.click();
+      gone();
+      if (ev) { ev.prompt(); ev.userChoice.catch(() => {}).then(() => { ev = null; }); } else offer(ios ? "ios" : "man", true);
+    }, true);
+    const toast = (m) => { const o = document.getElementById("pwa-t"); if (o) o.remove(); const t = document.createElement("div"); t.id = "pwa-t"; t.setAttribute("role", "status"); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3800); };
     const net = () => {
       let b = document.getElementById("pwa-o");
       if (navigator.onLine) { if (b) b.remove(); return; }
@@ -4087,7 +4278,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); ev = e; offer("a"); });
     window.addEventListener("appinstalled", () => { ev = null; gone(); });
     window.addEventListener("online", net); window.addEventListener("offline", net);
-    const go = () => { net(); if (ios && !app && /safari/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent)) setTimeout(() => offer("ios"), 4000); };
+    const go = () => { net(); try { if (sessionStorage.getItem("qb-upd")) { sessionStorage.removeItem("qb-upd"); toast(en() ? "✅ Updated — the new version is ready" : "✅ আপডেট সম্পন্ন — নতুন সংস্করণ চালু হয়েছে"); } } catch (x) {} if (ios && !app && /safari/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent)) setTimeout(() => offer("ios"), 4000); };
     document.readyState == "loading" ? document.addEventListener("DOMContentLoaded", go) : go();
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", () => {
       const sw = navigator.serviceWorker, had = !!sw.controller;
@@ -4098,10 +4289,16 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
           const b = document.createElement("div");
           b.id = "pwa-u";
           b.setAttribute("role", "status");
-          b.innerHTML = `<span class=pwa-i>🔄</span><div><b>${en() ? "A new version is available" : "নতুন সংস্করণ এসেছে"}</b><small>${en() ? "Update to get the latest data and features" : "আপডেট করলে সর্বশেষ তথ্য ও ফিচার পাবেন"}</small></div><button type=button id=pwa-ug>${en() ? "Update" : "আপডেট করুন"}</button><button type=button id=pwa-ux aria-label="${en() ? "Close" : "বন্ধ"}">✕</button>`;
+          const e = en();
+          b.innerHTML = `<div class=pw-top><span class="pw-logo up" aria-hidden=true>✨</span><div class=pw-tx><b>${e ? "A new version is here" : "নতুন সংস্করণ এসেছে"}</b><small>${e ? "Update now for the latest features and data — it takes just a few seconds." : "নতুন ফিচার ও সর্বশেষ তথ্য পেতে এখনই আপডেট করুন — মাত্র কয়েক সেকেন্ড লাগবে।"}</small></div><button type=button id=pwa-ux aria-label="${e ? "Close" : "বন্ধ"}">✕</button></div><div class=pw-ac><button type=button id=pwa-ug>🔄 ${e ? "Update now" : "এখনই আপডেট"}</button><button type=button id=pwa-ul class=pw-gh>${e ? "Later" : "পরে"}</button></div>`;
           document.body.appendChild(b);
           b.querySelector("#pwa-ux").onclick = () => b.remove();
-          b.querySelector("#pwa-ug").onclick = () => { b.querySelector("#pwa-ug").disabled = true; try { w.postMessage({ type: "skip" }); } catch (e) { location.reload(); } };
+          b.querySelector("#pwa-ul").onclick = () => b.remove();
+          b.querySelector("#pwa-ug").onclick = () => {
+            const u = b.querySelector("#pwa-ug"); u.disabled = true; u.classList.add("busy"); u.textContent = e ? "Updating…" : "আপডেট হচ্ছে…";
+            try { w.postMessage({ type: "skip" }); } catch (x) { location.reload(); }
+            setTimeout(() => location.reload(), 5000);
+          };
         };
         const watch = (w) => w.addEventListener("statechange", () => { if (w.state == "installed" && sw.controller) show(w); });
         if (reg.waiting && sw.controller) show(reg.waiting);
@@ -4111,7 +4308,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
         document.addEventListener("visibilitychange", () => { if (!document.hidden) chk(); });
         setInterval(chk, 30 * 60 * 1000);
         let rl = false;
-        sw.addEventListener("controllerchange", () => { if (rl || !had) return; rl = true; location.reload(); });
+        sw.addEventListener("controllerchange", () => { if (rl || !had) return; rl = true; try { sessionStorage.setItem("qb-upd", "1"); } catch (x) {} location.reload(); });
       }).catch(() => {});
     });
   })();
@@ -5364,8 +5561,9 @@ async function look() {
         cls = (k, x) => `class="${x || ""}${cur == k ? " on" : ""}"${cur == k ? " aria-current=page" : ""}`,
         lk = (k) => `<a href="#${k}" ${cls(k)}>${ic(I[k])}<span>${L(k)}</span></a>`,
         sl = (k) => `<a href="#${k}" data-a=mclose ${cls(k)}>${ic(I[k])}<span>${L(k)}</span></a>`,
+        inApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone,
         mo = ["card", "rules", "loan", "admin"].includes(cur);
-      return `<nav class=btm aria-label="${en ? "Bottom menu" : "নিচের মেনু"}">${["home", "me", "tree"].map(lk).join("")}<a href="#more" data-a=more role=button aria-haspopup=dialog aria-expanded=false class="${mo ? "on" : ""}">${ic(I.more)}<span>${L("more")}</span></a></nav><div class=qx-sh aria-hidden=true><div class=qx-sv data-a=more></div><div class=qx-sp role=dialog aria-label="${L("more")}"><i class=qx-gb></i><div class=qx-g3>${["card", "rules", "loan"].map(sl).join("")}</div><div class=qx-ls><button type=button data-a=lang>${ic(I.lang)}<span>${en ? "বাংলা" : "English"}</span></button><button type=button data-a=theme aria-label="${thl()}">${ic(dk() ? I.sun : I.theme)}<span>${thl()}</span></button></div><a href="#admin" data-a=mclose class="qx-ad${cur == "admin" ? " on" : ""}">${ic(I.admin)}<span>${L("admin")}</span></a></div></div>`;
+      return `<nav class=btm aria-label="${en ? "Bottom menu" : "নিচের মেনু"}">${["home", "me", "tree"].map(lk).join("")}<a href="#more" data-a=more role=button aria-haspopup=dialog aria-expanded=false class="${mo ? "on" : ""}">${ic(I.more)}<span>${L("more")}</span></a></nav><div class=qx-sh aria-hidden=true><div class=qx-sv data-a=more></div><div class=qx-sp role=dialog aria-label="${L("more")}"><i class=qx-gb></i><div class=qx-g3>${["card", "rules", "loan"].map(sl).join("")}</div><div class=qx-ls><button type=button data-a=lang>${ic(I.lang)}<span>${en ? "বাংলা" : "English"}</span></button><button type=button data-a=theme aria-label="${thl()}">${ic(dk() ? I.sun : I.theme)}<span>${thl()}</span></button></div>${inApp ? "" : `<button type=button data-a=pwa class=qx-in><svg viewBox="0 0 24 24" aria-hidden=true><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/></svg><span>${en ? "Add to Home Screen" : "হোম স্ক্রিনে যোগ করুন"}<small>${en ? "Open QUBORA like an app" : "অ্যাপের মতো এক ট্যাপে খুলুন"}</small></span></button>`}<a href="#admin" data-a=mclose class="qx-ad${cur == "admin" ? " on" : ""}">${ic(I.admin)}<span>${L("admin")}</span></a></div></div>`;
     },
     moreToggle = (f) => {
       const sh = document.querySelector(".qx-sh");
